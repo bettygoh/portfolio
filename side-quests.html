@@ -15,10 +15,35 @@
 .ig-ic{flex:0 0 auto;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--bg);color:var(--accent);border:1px solid var(--line-soft)}
 .ig-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
 .ig-handle{font-family:var(--font-head);font-weight:500;font-size:clamp(17px,1.6vw,20px);letter-spacing:-0.01em}
+.ig-eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
 .ig-sub{font-size:14.5px;line-height:1.5;color:var(--ink-soft);text-wrap:pretty}
 .ig-go{flex:0 0 auto;margin-left:auto;color:var(--ink-soft);transition:transform .35s var(--ease),color .35s var(--ease)}
 .ig-card:hover .ig-go{transform:translateX(4px);color:var(--accent)}
 @media (max-width:560px){.ig-card{flex-wrap:wrap}.ig-go{margin-left:0}}
+/* ---- Instagram profile + photo grid ---- */
+.igp{max-width:880px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(22px,3vw,32px)}
+.igp-head{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);flex-wrap:wrap}
+.igp-av{position:relative;flex:0 0 auto;width:clamp(72px,9vw,96px);aspect-ratio:1;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34);text-decoration:none}
+.igp-av-in{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface);border:3px solid var(--bg);font-family:var(--font-head);font-weight:500;font-size:clamp(26px,3vw,34px);color:var(--ink);letter-spacing:-.02em}
+.igp-av-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.igp-id{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 220px}
+.igp-handle{font-family:var(--font-head);font-weight:500;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.igp-sub{font-size:15px;line-height:1.5;color:var(--ink-soft);text-wrap:pretty;margin:0}
+.igp-actions{display:flex;gap:10px;flex-wrap:wrap}
+.igp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14.5px;font-weight:500;text-decoration:none;transition:border-color .35s var(--ease),background .35s var(--ease),color .35s var(--ease)}
+.igp-btn:hover{border-color:var(--ink)}
+.igp-btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.igp-btn.solid:hover{background:transparent;color:var(--ink)}
+.igp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(4px,.6vw,8px);border-radius:16px;overflow:hidden}
+.igp-tile{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--bg-2);text-decoration:none}
+.igp-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.igp-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.igp-ov{position:absolute;inset:0;z-index:2;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.32);opacity:0;transition:opacity .35s var(--ease)}
+.igp-tile:hover .igp-ov,.igp-tile:focus-visible .igp-ov{opacity:1}
+.igp-tile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.igp-foot{display:flex;justify-content:center}
+@media (prefers-reduced-motion:no-preference){.igp-tile img{transition:transform .8s var(--ease)}.igp-tile:hover img{transform:scale(1.04)}}
+@media (max-width:560px){.igp-grid{border-radius:12px}.igp-actions{width:100%}.igp-btn{flex:1 1 auto;justify-content:center}}
 </style>
 <template id="__bundler_thumbnail" data-bg-color="#0c0e14">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
@@ -68,21 +93,38 @@
   <div class="wrap">
     <a class="back load-up" href="index.html" style="--ld:0ms">← Back home</a>
     <h1 class="load-up" style="--ld:80ms">Side <span class="em">quests</span></h1>
-    <p class="load-up" style="--ld:160ms">I run abide.clo, a small shop selling merchandise.<br />Coming soon in Sept 2026!</p>
+    <p class="load-up" style="--ld:160ms">I started a Christian apparel brand inspired by scripture, with pieces made as everyday reminders to abide in Christ and remain in His Word.</p>
   </div>
 </header>
 
-<!-- ===================== INSTAGRAM ===================== -->
+<!-- ===================== INSTAGRAM: abide.clo ===================== -->
+<!-- Live feed: paste your Behold JSON feed URL into data-feed below (e.g. https://feeds.behold.so/XXXX).
+     Until then, photos come from assets/abide/ig-1.jpg … ig-6.jpg (and avatar.jpg); missing ones show a soft placeholder. -->
 <section class="section-pad curves-down" style="padding-top: 0; padding-bottom: clamp(56px, 9vh, 104px)">
   <div class="wrap">
-    <a class="ig-card reveal" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener">
-      <span class="ig-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span>
-      <span class="ig-copy">
-        <span class="ig-handle">@abide.clo</span>
-        <span class="ig-sub">Follow along on Instagram for drops, behind-the-scenes and launch news.</span>
-      </span>
-      <span class="ig-go" aria-hidden="true">→</span>
-    </a>
+    <div class="igp reveal" id="igFeed" data-feed="https://feeds.behold.so/fvN55ae12sOVk7Npjg3o">
+      <div class="igp-head">
+        <a class="igp-av" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram">
+          <span class="igp-av-in"><span aria-hidden="true">a</span><img src="assets/abide/avatar.jpg" alt="" onerror="this.remove()" /></span>
+        </a>
+        <div class="igp-id">
+          <a class="igp-handle" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener">@abide.clo</a>
+          <p class="igp-sub">Follow along for drops, behind-the-scenes and launch news.</p>
+        </div>
+        <div class="igp-actions">
+          <a class="igp-btn solid" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener">Follow ↗</a>
+        </div>
+      </div>
+      <div class="igp-grid">
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 1"><span class="igp-ph" aria-hidden="true">Photo 1</span><img src="assets/abide/ig-1.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 2"><span class="igp-ph" aria-hidden="true">Photo 2</span><img src="assets/abide/ig-2.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 3"><span class="igp-ph" aria-hidden="true">Photo 3</span><img src="assets/abide/ig-3.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 4"><span class="igp-ph" aria-hidden="true">Photo 4</span><img src="assets/abide/ig-4.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 5"><span class="igp-ph" aria-hidden="true">Photo 5</span><img src="assets/abide/ig-5.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 6"><span class="igp-ph" aria-hidden="true">Photo 6</span><img src="assets/abide/ig-6.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
+      </div>
+      <div class="igp-foot"><a class="igp-btn" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener">See more on Instagram ↗</a></div>
+    </div>
   </div>
 </section>
 
@@ -160,6 +202,38 @@
     });
   });
   setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(hardShow), 1400);
+</script>
+
+<script>
+  // Live Instagram feed for @abide.clo via a Behold JSON feed. Leaves the page as-is if no feed URL is set or the fetch fails.
+  (function () {
+    var box = document.getElementById('igFeed');
+    var url = box && box.getAttribute('data-feed');
+    if (!url) return;
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (feed) {
+      var posts = (feed && feed.posts) || [];
+      var pick = function (p) {
+        var s = p.sizes || {};
+        return (s.medium && s.medium.mediaUrl) || (s.large && s.large.mediaUrl) || p.thumbnailUrl || p.mediaUrl;
+      };
+      if (feed.profilePictureUrl) {
+        var av = box.querySelector('.igp-av-in');
+        var old = av.querySelector('img'); if (old) old.remove();
+        var a = new Image(); a.alt = ''; a.src = feed.profilePictureUrl; av.appendChild(a);
+      }
+      box.querySelectorAll('.igp-tile').forEach(function (tile, i) {
+        var p = posts[i];
+        if (!p) { tile.hidden = true; return; }
+        var src = pick(p); if (!src) return;
+        var img = tile.querySelector('img');
+        if (!img) { img = new Image(); img.loading = 'lazy'; tile.insertBefore(img, tile.querySelector('.igp-ov')); }
+        img.onerror = null; img.src = src; img.alt = '';
+        if (p.permalink) tile.href = p.permalink;
+        var cap = (p.prunedCaption || p.caption || '').trim();
+        tile.setAttribute('aria-label', cap ? 'abide.clo on Instagram: ' + cap.slice(0, 120) : 'abide.clo on Instagram, post ' + (i + 1));
+      });
+    }).catch(function () {});
+  })();
 </script>
 
 <script src="project-gate.js"></script>
