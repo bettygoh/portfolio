@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" data-motion="off">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redesigning ReadSG for Season 2 | Betty Goh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..700&family=Inter:wght@400..700&family=Open+Sans:wght@400;600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="assets/betty-favicon-sans.svg" />
+<link rel="stylesheet" href="portfolio.css" />
+<style>
+  .case-list { gap: clamp(56px, 8vw, 104px); }
+  .case { display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 24px); min-height: 0; padding: 0; border-radius: 0; background: transparent; color: var(--ink); overflow: visible; }
+  .case:hover { transform: none; box-shadow: none; }
+  .case-copy { gap: 0; }
+  .case-top { max-width: 64ch; gap: 8px; align-items: flex-start; text-align: left; margin-inline: 0; }
+  .case:hover .case-eyebrow, .case:hover .case-title { transform: none; }
+  .case-eyebrow { color: var(--accent-press); opacity: 1; letter-spacing: 0.14em; }
+  .case-title { font-family: var(--font-head); font-weight: 500; color: var(--ink); font-size: 40px; line-height: 1.12; letter-spacing: -0.015em; }
+  .case-desc, .case-tags, .case-go { display: none; }
+  .case-media { position: relative; margin: 0; border: 1px solid var(--line); border-radius: clamp(18px, 2vw, 28px); background: var(--bg-2); overflow: hidden; }
+  .case-media img.case-slot { position: static; inset: auto; width: 100%; height: auto; display: block; }
+  .case:hover .case-media img.case-slot { transform: scale(1.02); }
+  body { --accent: #7A2E2E; --accent-press: #5E2222; }
+  .cs-cover-slot { display: block; width: 100%; height: auto; aspect-ratio: 16/9; margin-top: clamp(28px, 5vw, 52px); border-radius: 24px; overflow: hidden; background: transparent; }
+  .cs-figure-slot { display: block; width: 100%; aspect-ratio: 16/10; border-radius: 16px; overflow: hidden; }
+  .launched-pill { display: inline-flex; align-items: center; font-family: var(--font-head); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: #1a7a3e; background: color-mix(in oklab, #1a7a3e 12%, var(--surface)); border: 1px solid color-mix(in oklab, #1a7a3e 30%, var(--line)); border-radius: 999px; padding: 1px 12px; margin-bottom: 0; }  #readsg-challenge-section { border-top: none; padding-top: 56px !important; }
+  .visit-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 500; font-size: 15px; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease); }
+  .visit-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .visit-btn:hover { background: var(--bg-2); border-color: color-mix(in oklab, var(--ink) 22%, var(--line)); }
+  .visit-btn:active { background: color-mix(in oklab, var(--ink) 8%, var(--bg-2)); }
+  .visit-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .sol-list { display: flex; flex-direction: column; gap: clamp(48px, 6vw, 88px); }
+  .sol { display: flex; flex-direction: column; gap: clamp(18px, 2.2vw, 26px); max-width: 72ch; }
+  .sol-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sol-num { font-family: var(--font-head); font-weight: 500; font-size: 13px; letter-spacing: 0.14em; color: var(--accent-press); }
+  .sol-title { font-family: var(--font-head); font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.18; letter-spacing: -0.01em; margin: 0; color: var(--ink); }
+  .sol-body { margin: 0; color: var(--ink-soft); font-size: 17px; line-height: 1.6; max-width: none; text-wrap: pretty; }
+  .sol-copy { align-self: stretch; }
+  .sol-media { margin: 0; border: 1px solid var(--line); border-radius: clamp(14px, 1.6vw, 20px); background: var(--bg-2); overflow: hidden; }
+  .sol-media { align-self: stretch; }
+  .sol-media image-slot, .sol-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
+  .sol-media img { display: block; width: 100%; height: auto; }
+  
+
+  img.case-slot, img.cs-cover-slot, .sol-media img, .cs-figure img { opacity: 0; transition: opacity .5s ease; }
+  img.case-slot.ld, img.cs-cover-slot.ld, .sol-media img.ld, .cs-figure img.ld { opacity: 1; }
+  .season-pill { display: inline-flex; align-items: center; font-family: var(--font-head); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: var(--ink); background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+  .todo { background: color-mix(in oklab, #f5c518 30%, transparent); border-radius: 4px; padding: 0 4px; color: var(--ink); }
+  .launching-pill { display: inline-flex; align-items: center; font-family: var(--font-head); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: #b8590a; background: color-mix(in oklab, #b8590a 12%, var(--surface)); border: 1px solid color-mix(in oklab, #b8590a 30%, var(--line)); border-radius: 999px; padding: 1px 12px; margin-bottom: 0; }
+  .stat-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, .85fr); margin: 12px 0 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); overflow: hidden; }
+  .cs-prose .ps-hero { margin: 4px 0 24px; }
+  html[data-theme="dark"] .cs-prose .ps-list li::before, html[data-theme="dark"] .sol-num { color: oklch(0.74 0.09 25); }
+  .cs-prose .ps-num { margin: 0; font-family: var(--font-head); font-weight: 500; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cs-prose .ps-num em { font-style: normal; color: var(--ink); }
+  .cs-prose .ps-arrow { font-size: .6em; vertical-align: .15em; color: var(--ink-soft); opacity: .6; }
+  .cs-prose .ps-lbl { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink-soft); max-width: 34ch; }
+  .ps-hero .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cs-prose .ps-list { margin: 0 0 8px; padding: 0; list-style: none; counter-reset: ps; display: flex; flex-direction: column; gap: 12px; }
+  .cs-prose .ps-list li { counter-increment: ps; padding-left: 30px; }
+  .cs-prose .ps-list li::before { content: counter(ps); left: 2px; top: 0; width: auto; height: auto; border-radius: 0; background: none; opacity: 1; color: var(--accent-press); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cs-prose .ps-list strong { color: var(--ink); font-weight: 600; }
+  .stat { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat b { display: block; font-family: var(--font-head); font-weight: 500; font-size: clamp(19px, 1.75vw, 26px); letter-spacing: -0.02em; color: var(--ink); line-height: 1.1; white-space: nowrap; }
+  .cs-prose .stat span { display: block; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+  .slide, .slide * { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; }
+  .slide { margin: 0; container-type: inline-size; border-radius: clamp(14px, 1.6vw, 20px); overflow: hidden; border: 1px solid var(--line); background: #f3f3f3; color: #1b2733; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .slide-pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; opacity: 1 !important; margin: 0; border-radius: 0; }
+  .slide-in { aspect-ratio: 16 / 9; box-sizing: border-box; padding: 5.5cqw 6cqw 4.2cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .sl-eye { margin: 0 0 1cqw; font-size: 1.25cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #5b8def; }
+  .sl-title { margin: 0; font-size: 4.4cqw; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; color: #111827; }
+  .sl-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8cqw; }
+  .sl-card { display: flex; flex-direction: column; padding: 2.3cqw 2.6cqw; background: #fff; border: max(1.5px, .14cqw) solid; border-radius: 1.3cqw; }
+  .sl-card.good { border-color: #1f8a4c; }
+  .sl-card.bad { border-color: #c8372d; }
+  .sl-tag { font-size: 1.15cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .sl-card.good .sl-tag, .sl-card.good .sl-num b, .sl-card.good .sl-foot { color: #1f8a4c; }
+  .sl-card.bad .sl-tag, .sl-card.bad .sl-num b, .sl-card.bad .sl-foot { color: #c8372d; }
+  .sl-num { display: flex; align-items: baseline; gap: 1cqw; margin: .6cqw 0 1.4cqw; font-size: 2.1cqw; font-weight: 600; }
+  .sl-num b { font-size: 6.4cqw; line-height: 1; font-weight: 700; }
+  .sl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8cqw; }
+  .sl-list li { display: flex; align-items: center; gap: 1cqw; font-size: 1.75cqw; }
+  .sl-list li::before { content: none !important; }
+  .sl-list svg { flex: 0 0 auto; width: 1.6cqw; height: 1.6cqw; color: #1f8a4c; }
+  .sl-txt { margin: 0; font-size: 1.75cqw; line-height: 1.4; color: #1b2733; }
+  .sl-foot { margin: auto 0 0; padding-top: 1.6cqw; font-size: 1.65cqw; font-weight: 700; line-height: 1.35; }
+  .sl-bottom { display: flex; align-items: baseline; justify-content: space-between; gap: 2cqw; }
+  .sl-note { margin: 0; font-size: 1.6cqw; color: #3c4650; }
+  .sl-src { margin: 0; font-size: 1.2cqw; color: #6b7480; white-space: nowrap; }
+  @container (max-width: 560px) {
+    .slide-in { aspect-ratio: auto; padding: 24px 20px; gap: 18px; }
+    .sl-eye { font-size: 11px; margin-bottom: 6px; } .sl-title { font-size: 24px; }
+    .sl-cards { grid-template-columns: 1fr; gap: 12px; } .sl-card { padding: 16px 18px; border-radius: 12px; }
+    .sl-tag { font-size: 11px; } .sl-num { font-size: 15px; gap: 8px; margin: 4px 0 10px; } .sl-num b { font-size: 40px; }
+    .sl-list li, .sl-txt { font-size: 14.5px; } .sl-list { gap: 6px; } .sl-list svg { width: 14px; height: 14px; }
+    .sl-foot { font-size: 14px; padding-top: 12px; } .sl-bottom { flex-direction: column; gap: 8px; } .sl-note { font-size: 13.5px; } .sl-src { font-size: 12px; }
+  }
+  /* weekly streak demo, rebuilt from the Claude Design prototype */
+  .skd { padding: clamp(18px, 3vw, 32px); }
+  .skd-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; }
+  .skd-phone { width: 360px; height: 760px; flex: none; border-radius: 36px; border: 8px solid #012353; background: #fff; overflow: hidden; display: flex; flex-direction: column; font-family: "Open Sans", sans-serif; color: #012353; box-sizing: border-box; zoom: .7; }
+  .skd-status { flex: none; height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 28px; font: 600 14px -apple-system, "Helvetica Neue", sans-serif; color: #000; }
+  .skd-sig { display: flex; align-items: flex-end; gap: 2px; } .skd-sig i { width: 3px; background: #000; border-radius: 1px; } .skd-sig i:nth-child(1){height:4px} .skd-sig i:nth-child(2){height:6px} .skd-sig i:nth-child(3){height:8px} .skd-sig i:nth-child(4){height:10px}
+  .skd img { opacity: 1 !important; border-radius: 0 !important; }
+  .skd .skd-scroll img[src*="book"] { opacity: 1 !important; width: 96px !important; height: auto; border-radius: 0 !important; }
+  .skd-scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  .skd-scroll::-webkit-scrollbar { display: none; }
+  .skd .q { font-family: Quicksand, sans-serif; font-weight: 700; }
+  .skd-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 24px; border: 2px solid #0642B6; background: #0642B6; color: #fff; font: 700 15px Quicksand, sans-serif; cursor: pointer; }
+  .skd-btn.sec { background: #fff; color: #0642B6; min-height: 38px; font-size: 14px; }
+  .skd-btn:focus-visible, .skd-ctrl button:focus-visible { outline: 3px solid #FBDD12; outline-offset: 2px; }
+  .skd-ctrl { display: grid; justify-items: start; gap: 12px; max-width: 230px; }
+  .skd-ctrl-t { font: 700 14px Quicksand, sans-serif; color: var(--ink); }
+  .skd-modes { display: grid; gap: 8px; }
+  .skd-ctrl button { min-height: 44px; padding: 8px 16px; border: 2px solid #0642B6; border-radius: 24px; background: #fff; color: #0642B6; font: 700 14px/20px Quicksand, sans-serif; text-align: left; cursor: pointer; }
+  .skd-ctrl button[aria-checked="true"] { background: #0642B6; color: #fff; }
+  .skd-restart { display: flex; align-items: center; gap: 8px; }
+  .skd-restart:hover { background: #E6F3FF !important; }
+  .skd-hint { font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+  .sks-phone { transition: background-color .3s ease; }
+  .sks-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .sks-in { animation: skdGentle 800ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .sks-dot { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; position: relative; }
+  .sks-ok { width: 100%; min-height: 48px; border-radius: 24px; border: 0; font: 700 16px Quicksand, sans-serif; cursor: default; }
+  @keyframes skdGentle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes skdFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes skdFlicker { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.94, 1.1); } }
+  @media (max-width: 480px) { .skd-phone { zoom: .6; } }
+  .skd-day { position: relative; width: 32px; height: 32px; border-radius: 999px; box-sizing: border-box; outline-offset: 2px; display: grid; place-items: center; }
+  .skd-fire { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
+  @keyframes skdScreenFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes skdDotFill { from { background-color: rgba(255,255,255,0.15); } to { background-color: #FFFFFF; } }
+  @keyframes skdYellow { from { background-color: #FFFFFF; } to { background-color: #FFF3A1; } }
+  @keyframes skdFireFade { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+  @keyframes skdTickHide { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes skdFlip { from { transform: translateY(0); } to { transform: translateY(-28px); } }
+  @keyframes skdTickDraw { from { stroke-dashoffset: 14; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .skd * { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; } }
+  /* slide deck carousel */
+  .deck { display: grid; gap: 14px; }
+  .deck-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; align-items: flex-start; overflow-y: hidden; transition: height .3s ease; }
+  .deck-track::-webkit-scrollbar { display: none; }
+  .deck-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; gap: 10px; }
+  .deck-cap { margin: 0; text-align: center; font-size: 14.5px; color: var(--ink-soft); }
+  .deck-nav { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .deck-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); cursor: pointer; }
+  .deck-btn:disabled { opacity: .35; cursor: default; }
+  .deck-btn:focus-visible { outline: 2px solid var(--accent-press); outline-offset: 2px; }
+  .deck-full .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .deck-full { margin: 14px 0 0; text-align: center; font-size: 14px; }
+  .deck-full a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .deck-full a:hover { color: var(--ink); }
+  .deck-full a:focus-visible { outline: 2px solid var(--accent-press); outline-offset: 2px; border-radius: 2px; }
+  .deck-count { min-width: 48px; text-align: center; font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .pr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3cqw; }
+  .pr-card { display: grid; align-content: start; gap: .5cqw; padding: 1.5cqw 1.6cqw; background: #fff; border: max(1px, .1cqw) solid #dfe3e8; border-radius: 1.1cqw; }
+  .pr-card b { font-size: 2.4cqw; line-height: 1; font-weight: 700; color: #5b8def; }
+  .pr-name { font-size: 1.55cqw; font-weight: 700; line-height: 1.25; color: #111827; }
+  .pr-txt { font-size: 1.25cqw; line-height: 1.4; color: #3c4650; }
+  .sc-table { display: grid; background: #fff; border: max(1px, .1cqw) solid #dfe3e8; border-radius: 1.2cqw; overflow: hidden; }
+  .sc-row { display: grid; grid-template-columns: 1fr 1.6fr 1.6fr; align-items: center; gap: 1.4cqw; padding: .75cqw 1.8cqw; border-top: max(1px, .08cqw) solid #edf0f3; font-size: 1.35cqw; }
+  .sc-row.sc-head { border-top: 0; padding-top: 1.1cqw; padding-bottom: 1.1cqw; }
+  .sc-h { font-size: 1.2cqw; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .sc-h.good { color: #1f8a4c; } .sc-h.bad { color: #c8372d; }
+  .sc-p { font-weight: 700; color: #111827; }
+  .sc-cell { display: flex; align-items: center; gap: .8cqw; color: #1b2733; }
+  .sc-lbl { display: none; font-style: normal; font-weight: 600; }
+  .sc-cell svg { flex: 0 0 auto; width: 1.5cqw; height: 1.5cqw; }
+  .sc-cell.ok svg { color: #1f8a4c; } .sc-cell.no svg { color: #c8372d; }
+  .ask-list { display: grid; gap: 1.6cqw; }
+  .ask-item { display: flex; align-items: center; gap: 2cqw; padding: 2cqw 2.4cqw; background: #fff; border: max(1px, .1cqw) solid #dfe3e8; border-radius: 1.2cqw; font-size: 2cqw; line-height: 1.35; color: #111827; }
+  .ask-item b { flex: 0 0 auto; width: 4cqw; height: 4cqw; display: grid; place-items: center; border-radius: 999px; background: #0642B6; color: #fff; font-size: 2cqw; }
+  @container (max-width: 560px) {
+    .pr-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .pr-card { padding: 10px 12px; border-radius: 10px; gap: 4px; }
+    .pr-card b { font-size: 18px; } .pr-name { font-size: 13.5px; } .pr-txt { font-size: 12px; }
+    .sc-row { grid-template-columns: 1fr; gap: 4px; padding: 10px 12px; font-size: 13px; } .sc-row.sc-head { display: none; } .sc-lbl { display: inline; }
+    .sc-cell svg { width: 13px; height: 13px; } .sc-cell { gap: 6px; } .sc-table { border-radius: 10px; }
+    .ask-list { gap: 10px; } .ask-item { font-size: 14.5px; padding: 12px 14px; gap: 12px; border-radius: 10px; } .ask-item b { width: 28px; height: 28px; font-size: 14px; }
+  }
+  /* quest home prototype */
+  .qh-phone { flex: none; box-sizing: border-box; width: 376px; height: 760px; border-radius: 36px; border: 8px solid #012353; overflow: hidden; background: #F0F5FF; zoom: .7; }
+  .qh-wrap { flex-direction: column; align-items: center; gap: 16px; }
+  .qh-hint { max-width: 48ch; text-align: center; text-wrap: balance; }
+  .qh-phone iframe { display: block; width: 360px; height: 744px; border: 0; }
+  @media (max-width: 480px) { .qh-phone { zoom: .6; } }
+  /* retention chart slide */
+  .ret-card { position: relative; flex: 1; min-height: 0; margin: 2cqw 0 1.4cqw; background: #fff; border: max(1px, .1cqw) solid #dfe3e8; border-radius: 1.2cqw; padding: 1.6cqw 2cqw 1cqw; }
+  .ret-chart { width: 100%; height: 100%; }
+  .ret-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .ret-chart text { font-family: "Inter", sans-serif; }
+  .ret-tip { position: absolute; pointer-events: none; opacity: 0; transition: opacity .12s; background: #111827; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; white-space: nowrap; box-shadow: 0 6px 18px -8px rgba(0,0,0,.4); }
+  .ret-tip.on { opacity: 1; }
+  .ret-tip b { font-weight: 600; }
+  .ret-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 6px; vertical-align: 0; }
+  .ret-table { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @container (max-width: 560px) { .ret-card { height: 260px; flex: none; margin: 4px 0 8px; padding: 10px 10px 6px; border-radius: 10px; } }
+  .ph-visual { margin: 0; display: grid; place-items: center; text-align: center; aspect-ratio: 16 / 9; padding: 24px; border: 1.5px dashed color-mix(in oklab, var(--ink) 22%, var(--line)); border-radius: clamp(14px, 1.6vw, 20px); background: var(--bg-2); color: var(--ink-soft); font-size: 14.5px; line-height: 1.5; }
+  .ph-visual b { display: block; font-family: var(--font-head); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .sol-media.ph-visual { border-style: dashed; }
+  .prev-link { font-size: 15.5px; color: var(--ink-soft); }
+  .prev-link a { color: var(--ink); }
+  @media (max-width: 760px) { .stat-grid { grid-template-columns: 1fr; } .stat + .stat { border-left: 0; border-top: 1px solid var(--line); } .ph-visual { aspect-ratio: 4 / 3; } }
+  .cs-prose .qw { list-style: none; padding: 0; margin: 8px 0 0; counter-reset: qw; display: flex; flex-direction: column; gap: 30px; }
+  .cs-prose .qw > li { counter-increment: qw; padding-left: 30px; position: relative; }
+  .cs-prose .qw > li::before { content: counter(qw); position: absolute; left: 2px; top: 0; width: auto; height: auto; border-radius: 0; background: none; opacity: 1; color: var(--accent-press); font-weight: 600; font-variant-numeric: tabular-nums; }
+  html[data-theme="dark"] .cs-prose .qw > li::before { color: oklch(0.74 0.09 25); }
+  .cs-prose .qw > li > p { margin: 0 0 12px; }
+  .cs-prose .qw strong { color: var(--ink); font-weight: 600; }
+  .qw-fig { margin: 0; }
+  .qw-fig img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #f5f5f5; opacity: 1 !important; }
+  .qw-fig figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+  .qw-mid { max-width: 300px; }
+  .qw-stack { display: flex; flex-direction: column; gap: 18px; max-width: 560px; }
+  .qw-fig .qw-lbl { margin: 0 0 6px; font-size: 13px; color: var(--ink-soft); }
+
+  .qw-small { max-width: 340px; }
+  .qw-pair { display: flex; gap: 14px; flex-wrap: wrap; }
+  .qw-pair .qw-banner { flex: 1 1 200px; max-width: 300px; }
+  .qw-pair .qw-banner img { border-radius: 8px; }
+  .bnr-stack { display: flex; flex-direction: column; gap: 14px; max-width: 460px; }
+  .bnr-fig { margin: 0; }
+  .bnr-fig figcaption { font-size: 13px; color: var(--ink-soft); margin: 0 0 6px; }
+  .bnr { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 16px 12px 18px; border-radius: 10px; color: #fff; font-family: "Quicksand", "Inter", system-ui, sans-serif; font-weight: 700; font-size: 14px; line-height: 1.35; }
+  .bnr-txt { position: relative; flex: 1; }
+  .bnr svg { position: relative; flex: none; opacity: .9; }
+  .bnr-old { background: #ad382f; }
+  .bnr-old::before { content: ""; position: absolute; left: -40px; bottom: -46px; width: 120px; height: 110px; border-radius: 50% 60% 40% 55%; background: #77973f; }
+  .bnr-old::after { content: ""; position: absolute; right: -30px; top: -50px; width: 120px; height: 80px; border-radius: 55% 45% 50% 50%; background: #efd256; }
+  .bnr-new { background: #8e2016; justify-content: space-between; }
+  .bnr-new .bnr-txt { flex: none; }
+  .bnr-new img { display: block; height: 34px; width: auto; flex: none; border: 0; border-radius: 0; opacity: 1 !important; }
+  @media (max-width: 480px) { .bnr { font-size: 13px; } .bnr-new img { height: 26px; } }
+  .sp { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .sp-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+  .sp-seg button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+  .sp-seg button[aria-selected="true"] { background: var(--bg, #fff); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .sp-seg button:focus-visible, .sp-link:focus-visible, .sp-btn:focus-visible, .sp-x:focus-visible, .sp-hot:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+  .sp-phone { position: relative; width: 300px; max-width: 100%; height: 600px; border: 1px solid var(--line); border-radius: 28px; background: #f1f5fe; overflow: hidden; }
+  .sp-screen { height: 100%; overflow-y: auto; padding: 26px 18px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; color: #0b2250; scrollbar-width: none; }
+  .sp-screen[hidden] { display: none; }
+  .cs-prose .sp-screen p { margin: 0; color: inherit; line-height: 1.4; }
+  .cs-prose .sp-kick { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 15px; }
+  .sp-char { width: 92px; height: auto; margin: 4px 0 0; border: 0; border-radius: 0; opacity: 1 !important; }
+  .cs-prose .sp-screen .sp-name { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 22px; color: #e07a1f; }
+  .cs-prose .sp-desc { font-family: "Open Sans", sans-serif; font-size: 12.5px; color: #1f2b44; }
+  .sp-link { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 13px; color: #1b3fae; background: none; border: 0; padding: 4px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .sp-row { display: flex; gap: 8px; justify-content: center; }
+  .sp-btn { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 12.5px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 2px solid #1b41af; color: #1b41af; background: #fff; box-shadow: 0 3px 0 #1b41af; cursor: pointer; }
+  .sp-btn-fill { background: #1b41af; color: #fff; box-shadow: 0 3px 0 #3b82f6; }
+  .sp-btn:active, .sp-cta:active { transform: translateY(2px); box-shadow: none; }
+  .cs-prose .sp-h { font-family: "Open Sans", sans-serif; font-weight: 700; font-size: 13px; margin-top: 6px !important; }
+  .sp-books { display: flex; gap: 12px; align-self: stretch; overflow: hidden; }
+  .sp-book { flex: 0 0 auto; white-space: nowrap; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 10px; color: #0b2250; }
+  .sp-book img { height: 96px; width: auto; border: 0; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.15); opacity: 1 !important; }
+  .sp-book u { text-underline-offset: 2px; }
+  .sp-book svg { display: inline; vertical-align: -2px; margin-left: 2px; }
+  .sp-book-cut { width: 30px; overflow: hidden; align-items: flex-start; }
+  .sp-book span { display: inline-flex; align-items: center; gap: 3px; }
+  .sp-cta { align-self: stretch; margin-top: 6px; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 14px; padding: 11px 0; border-radius: 999px; background: #1b41af; color: #fff; box-shadow: 0 3px 0 #3b82f6; }
+  .sp-modal { position: absolute; inset: 0; background: rgba(11, 34, 80, .45); display: flex; align-items: center; justify-content: center; padding: 16px 12px; animation: spIn .2s ease; }
+  .sp-modal[hidden] { display: none; }
+  .sp-sheet { position: relative; max-width: 100%; }
+  .sp-sheet img { display: block; width: auto; max-width: 100%; height: auto; max-height: 568px; border: 0; border-radius: 16px; opacity: 1 !important; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .sp-x { position: absolute; width: 12%; aspect-ratio: 1; border-radius: 50%; border: 0; background: transparent; cursor: pointer; }
+  .sp-hot { position: absolute; border: 0; background: transparent; cursor: pointer; border-radius: 6px; }
+  .sp-toast { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #0b2250; color: #fff; font-size: 12.5px; font-weight: 600; padding: 9px 14px; border-radius: 10px; white-space: nowrap; transition: opacity .2s, transform .2s; z-index: 3; }
+  .sp-toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .cs-prose .sp-hint { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  @keyframes spIn { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .sp-modal { animation: none; } .sp-toast { transition: none; } }
+  .cs-part { margin: 14px auto 0; text-align: center; font-size: 14px; color: var(--ink-soft); }
+  .cs-part a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .cs-next { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(18px,2.2vw,26px); border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); color: var(--ink); text-decoration: none; transition: border-color .3s ease, transform .3s ease; }
+  .cs-next:hover { border-color: var(--ink-soft); transform: translateY(-2px); }
+  .cs-next small { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .cs-next b { display: block; font-family: var(--font-head); font-weight: 500; font-size: clamp(18px,2vw,22px); }
+  .cs-next span.d { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-soft); }
+  .cs-next .arr { flex: none; font-size: 22px; }
+</style>
+<template id="__bundler_thumbnail" data-bg-color="#3a1414">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#3a1414"/>
+    <text x="600" y="380" font-family="Georgia, serif" font-size="80" font-style="italic" fill="#ffffff" text-anchor="middle">ReadSG.</text>
+    <text x="600" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#d9b8b8" text-anchor="middle">BETTY GOH · DEEP DIVE</text>
+  </svg>
+</template>
+</head>
+<body>
+
+
+<nav class="nav scrolled" id="nav">
+  <a class="brand" href="index.html"><span class="brand-text">Betty</span></a>
+  <div class="nav-end">
+    <div class="nav-links" id="navLinks">
+      <div class="nav-item-drop">
+        <a href="work.html" class="nav-drop-trigger">Work <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-drop">
+          <a href="work.html" class="nav-drop-all">All work <span class="arrow">→</span></a>
+          <a href="readsg-season-2.html">ReadSG Season 2.0</a>
+          <a href="readsg-challenge.html">Growing a daily reading habit with the ReadSG Challenge.</a>
+          <a href="personality-quiz.html">Building a personality quiz feature for agencies.</a>
+          <a href="bulk-image-download.html">Letting agencies self-serve image downloads.</a>
+
+
+          <a href="app-store-previews.html">Increasing app downloads with redesigned app store previews.</a>
+          <a href="product-discovery.html">Enhancing product discovery for investors.</a>
+          <a href="design-system.html">Design System 2.0: interface foundations.</a>
+        </div>
+      </div>
+      <a href="side-quests.html">Side quests</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-choice="light" aria-label="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button type="button" data-theme-choice="dark" aria-label="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" data-theme-choice="system" aria-label="System theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <a class="back load-up" href="work.html" style="--ld:0ms">← All work</a>
+    <div style="text-align:center; margin-top:0"><span class="launching-pill">Launching Feb 2027</span></div>
+    <span class="cs-eyebrow load-up" style="--ld:60ms; margin-top:4px">CrowdTaskSG × National Library Board</span>
+    <h1 class="cs-title load-up" style="--ld:120ms">Redesigning ReadSG for Season 2</h1>
+    <p class="cs-lede load-up" style="--ld:200ms">Season 1 launched with strong sign-ups, but readers didn't stick around. Season 2 gives them a simple weekly goal, and it's built so any agency can reuse it, not just NLB.</p>
+    <p class="cs-part load-up" style="--ld:240ms">Part 2 of the ReadSG story. <a href="readsg-challenge.html">Read part 1: Season 1.0</a></p>
+    <div class="cs-meta load-up" style="--ld:280ms">
+      <div class="m"><span class="k">Timeline</span><span class="v">Sep – Dec 2026</span></div>
+      <div class="m"><span class="k">Team</span><span class="v">1 PM · 2 SWE · 1 Designer (myself)</span></div>
+      <div class="m"><span class="k">Tools</span><span class="v">Figma · Jira · Claude</span></div>
+    </div>
+    <img src="assets/readsg-s2-cover.webp" alt="The Season 2 weekly streak card: current and best streak, the week's reading days, a Log my reading today button and streak badges" class="cs-cover-slot load-up" style="--ld:340ms" decoding="async" />
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Problem statement</div>
+    <div class="cs-prose">
+      <p>Readers signed up, but they didn't keep reading.</p>
+      <div class="ps-hero">
+        <p class="ps-num">33% <span class="ps-arrow" aria-hidden="true">→</span><span class="sr-only"> to </span> <em>18%</em></p>
+        <p class="ps-lbl">readers logging on 3 or more days a week, in the first four weeks</p>
+      </div>
+      <ol class="ps-list">
+        <li><strong>There was no weekly goal.</strong> Season 1 missions were just a count of reading days, at any pace. Readers could log any time, so there was no reason to read this week instead of later.</li>
+        <li><strong>Logging didn't feel rewarding.</strong> Nothing happened when you logged, so there was little reason to come back.</li>
+        <li><strong>Logging was hard to find.</strong> Readers didn't know where to log, and it took too many steps.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Design challenge</div>
+    <div class="cs-prose">
+      <p>How might we give readers a simple weekly goal, and make logging quick and rewarding, so they keep coming back?</p>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Objectives</div>
+    <div class="cs-prose">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div>
+          <h4 style="margin:0 0 6px;font-family:var(--font-head);font-weight:500;font-size:1.05rem">Primary objective</h4>
+          <ul style="margin:0;padding-left:1.1em">
+            <li>Give readers a simple weekly goal: read on 3 days a week</li>
+            <li>Keep more readers logging 3 days a week than Season 1, which fell to 9%</li>
+            <li>Give lighter readers a reason to keep logging</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;font-family:var(--font-head);font-weight:500;font-size:1.05rem">Platform objective</h4>
+          <ul style="margin:0;padding-left:1.1em">
+            <li>Build the streak once, so any agency can set it up for their own quest</li>
+            <li>Agree on product principles, so the platform can support many agencies without getting messy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>What the data showed</div>
+    <div class="cs-prose">
+      <p>The share of readers logging on 3 or more days a week kept falling: 33% in the first full week, 18% a month later, and 9% by the end of November.</p>
+      <p>New readers stopped starting too. The share who logged their first session fell from 68% to 8%. From October to November, mission completions fell by 71%.</p>
+      <p>The personality quiz had a separate issue. About a third of readers skipped it. 20.7K readers have no archetype, so they all get the default experience.</p>
+    </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block;padding-top:0;border-top:none">
+    <figure class="slide" id="retSlide" aria-label="Chart: the share of readers who logged on 3 or more days a week fell from 33% in the week of 7 September to 9% in the week of 23 November 2026, even as total readers grew from 24,109 to 59,889.">
+      <div class="slide-in">
+        <div><p class="sl-eye">What the data showed</p><h3 class="sl-title">Fewer and fewer readers kept the habit.</h3></div>
+        <div class="ret-card">
+          <div class="ret-chart" id="retChart"></div>
+          <div class="ret-tip" id="retTip" role="status" aria-live="polite"></div>
+        </div>
+        <div class="sl-bottom"><p class="sl-note">Share of all readers who logged on 3 or more days that week. Season 1, weeks of 7 Sep to 23 Nov 2026.</p><p class="sl-src">Source: ReadSG dashboard</p></div>
+      </div>
+      <table class="ret-table"><caption>Weekly readers, Season 1</caption><thead><tr><th>Week</th><th>Joined so far</th><th>Read 3+ days</th><th>Share</th></tr></thead><tbody id="retRows"></tbody></table>
+    </figure>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Quick wins first</div>
+    <div class="cs-prose" style="min-width:0">
+      <p>While we planned Season 2, I looked for small fixes we could ship to Season 1 straight away.</p>
+      <ol class="qw"><li><p><strong>Mapped the journey from the NLB app.</strong> I walked through how readers get from the NLB app to logging a session. It took 7 to 8 steps, so I noted the problems and a suggested fix at each step.</p><figure class="qw-fig"><img src="assets/qw-journey.webp" width="3200" height="2451" loading="lazy" decoding="async" alt="Journey map of the NLB app to the ReadSG quest page, with screens linked by arrows and sticky notes of problems and suggestions."></figure></li><li><p><strong>A clearer way to share quiz results.</strong> The share links were small text that was easy to miss. We turned them into one Share button, and added a Download results button beside it.</p><div class="sp" id="sp">
+        <div class="sp-seg" role="tablist" aria-label="Show the result screen before or after">
+          <button type="button" role="tab" aria-selected="true" data-v="before">Before</button>
+          <button type="button" role="tab" aria-selected="false" data-v="after">After</button>
+        </div>
+        <div class="sp-phone">
+          <div class="sp-screen" data-screen="before">
+            <p class="sp-kick">Based on your answers, we think that you are</p>
+              <img class="sp-char" src="assets/sp-kulfi.webp" width="144" height="153" alt="Kulfi reader type character, a yellow kulfi reading a book">
+              <p class="sp-name">Kulfi</p>
+              <p class="sp-desc">Aspirational, a little chaotic. Every flavour of life calls to you, which is why the book is still half-finished!</p>
+            <button type="button" class="sp-link" data-open="results">Share result</button>
+            <p class="sp-h">Find Books for Your Reader Type</p>
+              <div class="sp-books" aria-hidden="true">
+                <span class="sp-book"><img src="assets/sp-book1.webp" alt=""><span><u>10 ways to share</u><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span>
+                <span class="sp-book"><img src="assets/sp-book2.webp" alt=""><span><u>indistractable</u><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span>
+                <span class="sp-book sp-book-cut"><img src="assets/sp-book3.webp" alt=""><u>Show your work!</u></span>
+              </div>
+            <span class="sp-cta">Continue quest</span>
+            <button type="button" class="sp-link" data-open="share">Share quiz</button>
+          </div>
+          <div class="sp-screen" data-screen="after" hidden>
+            <p class="sp-kick">Based on your answers, we think that you are</p>
+              <img class="sp-char" src="assets/sp-kulfi.webp" width="144" height="153" alt="Kulfi reader type character, a yellow kulfi reading a book">
+              <p class="sp-name">Kulfi</p>
+              <p class="sp-desc">Aspirational, a little chaotic. Every flavour of life calls to you, which is why the book is still half-finished!</p>
+            <div class="sp-row">
+              <button type="button" class="sp-btn" data-toast="1">Download results</button>
+              <button type="button" class="sp-btn sp-btn-fill" data-open="share">Share <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+            </div>
+            <p class="sp-h">Find Books for Your Reader Type</p>
+              <div class="sp-books" aria-hidden="true">
+                <span class="sp-book"><img src="assets/sp-book1.webp" alt=""><span><u>10 ways to share</u><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span>
+                <span class="sp-book"><img src="assets/sp-book2.webp" alt=""><span><u>indistractable</u><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span>
+                <span class="sp-book sp-book-cut"><img src="assets/sp-book3.webp" alt=""><u>Show your work!</u></span>
+              </div>
+            <span class="sp-cta">Continue quest</span>
+          </div>
+          <div class="sp-modal" data-modal="results" hidden role="dialog" aria-modal="true" aria-label="Your results">
+            <div class="sp-sheet"><img src="assets/sp-modal-results.webp" width="456" height="1177" alt="Results modal: Kulfi, book suggestions, a QR code, a Download image link, a quiz link and share icons."><button type="button" class="sp-x" style="left:84%;top:1.6%" aria-label="Close"></button><button type="button" class="sp-hot" data-toast="1" style="left:27%;top:63.9%;width:46%;height:3%" aria-label="Download image"></button></div>
+          </div>
+          <div class="sp-modal" data-modal="share" hidden role="dialog" aria-modal="true" aria-label="Share quiz">
+            <div class="sp-sheet"><img src="assets/sp-modal-share.webp" width="529" height="755" alt="Share quiz modal: copy link field and share icons for WhatsApp, Telegram, Facebook, X, Reddit and email."><button type="button" class="sp-x" style="left:85.5%;top:3%" aria-label="Close"></button></div>
+          </div>
+          <div class="sp-toast" role="status" aria-live="polite"></div>
+        </div>
+        <p class="sp-hint">Tap the share links and buttons to try it.</p>
+      </div></li><li><p><strong>A banner that looks like a quiz.</strong> The old banner was an abstract pattern, so people didn&rsquo;t know it was a personality quiz. The new one shows the reader type characters and asks &ldquo;What&rsquo;s your Reader Personality?&rdquo;</p><div class="bnr-stack">
+        <figure class="bnr-fig"><figcaption>Before</figcaption><div class="bnr bnr-old"><span class="bnr-txt">Start here! Take this quiz to discover your reader profile now</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></figure>
+        <figure class="bnr-fig"><figcaption>After</figcaption><div class="bnr bnr-new"><span class="bnr-txt">What&rsquo;s your Reader Personality?</span><img src="assets/qw-chicks.png" width="510" height="168" alt="Four reader type characters with question marks"></div></figure>
+      </div></li><li><p><strong>Log today&rsquo;s reading from the top.</strong> A common complaint was that people couldn&rsquo;t find where to log. We added a &ldquo;Log my reading today!&rdquo; button at the top of the quest page. It disappears once they&rsquo;ve logged for the day.</p><figure class="qw-fig qw-mid"><img src="assets/qw-log.webp" width="700" height="1427" loading="lazy" decoding="async" alt="Quest page on a phone with a Log my reading today! button above Learn more, at the top of the page."></figure></li><li><p><strong>Activity cards that look tappable.</strong> In the mission sheet, the Daily Reading Log card didn&rsquo;t look like something you could tap. We added an arrow so people know it opens.</p><figure class="qw-fig qw-small"><img src="assets/qw-card.webp" width="720" height="630" loading="lazy" decoding="async" alt="Mission sheet for Read 15 Mins for 15 Sessions, Activities tab, with the Daily Reading Log card now showing a right arrow."></figure></li></ol>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Scaling to other agencies</div>
+    <div class="cs-prose">
+      <p>While Season 2 was being planned, the wider CrowdTaskSG team was working on a self-serve agency portal so any agency could set up a quest in minutes. Season 1 had a lot of custom work built only for NLB, and that got in the way. Every custom feature was one more thing to build, test and maintain.</p>
+      <p>I organised a working session with delivery managers, product, and engineering to agree on what the platform should and shouldn't allow. We agreed on <strong>one basic weekly streak that every agency can use</strong>, with <strong>three settings agencies can change, instead of nine</strong>. Lives, levels and custom cycle lengths are on hold until the data shows we need them.</p>
+    </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block;padding-top:0;border-top:none">
+    <div class="deck" id="deck" aria-roledescription="carousel" aria-label="Key slides from my weekly streak proposal">
+      <div class="deck-track" id="deckTrack"><div class="deck-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><figure class="slide slide-pic"><a href="assets/streak-apps-slide.webp" target="_blank" rel="noopener" aria-label="Open the streak screens slide full size (opens in a new tab)"><img src="assets/streak-apps-slide.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide: streak screens from Duolingo, Strava and LinkedIn. Duolingo shows a 1-day streak across the week, Strava shows a 6-week streak, and LinkedIn Queens shows a 1-day win streak with streak freezes and day milestones."></a></figure><p class="deck-cap">How Duolingo, Strava and LinkedIn show their streaks.</p></div><div class="deck-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><figure class="slide" aria-label="Slide from the weekly streak proposal: 3 settings, or 9 that can clash.">
+      <div class="slide-in">
+        <div>
+          <p class="sl-eye">What we proposed</p>
+          <h3 class="sl-title">3 settings, or 9 that can clash.</h3>
+        </div>
+        <div class="sl-cards">
+          <div class="sl-card good">
+            <span class="sl-tag">What we built</span>
+            <div class="sl-num"><b>3</b>settings for agencies</div>
+            <ul class="sl-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Days needed each week</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Weekly reward</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bonus for reading all 7 days</li>
+            </ul>
+            <p class="sl-foot">None of them can clash.</p>
+          </div>
+          <div class="sl-card bad">
+            <span class="sl-tag">Full version</span>
+            <div class="sl-num"><b>9</b>settings for agencies</div>
+            <p class="sl-txt">Adds lives, levels and custom cycle lengths on top.</p>
+            <p class="sl-foot">They can clash. For example, needing 6 days in a 5-day cycle.</p>
+          </div>
+        </div>
+        <div class="sl-bottom">
+          <p class="sl-note">Every extra setting means more checks, error messages, testing and support.</p>
+          <p class="sl-src">ReadSG · Weekly streak proposal</p>
+        </div>
+      </div>
+    </figure><p class="deck-cap">Why fewer settings: with 9, they can contradict each other.</p></div><div class="deck-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><figure class="slide" aria-label="Slide: the weekly streak and the full version checked against each principle. The weekly streak meets all 7; the full version meets 1.">
+        <div class="slide-in">
+          <div><p class="sl-eye">The streak mechanism</p><h3 class="sl-title">The weekly streak passes every principle.</h3></div>
+          <div class="sc-table"><div class="sc-row sc-head"><span></span><span class="sc-h good">Weekly streak (our proposal)</span><span class="sc-h bad">Lives + levels + custom cycles</span></div><div class="sc-row"><span class="sc-p">Outcome first</span><span class="sc-cell ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><i class="sc-lbl">Weekly streak: </i>Matches the 3 of 7 days goal</span></span><span class="sc-cell ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><i class="sc-lbl">Full version: </i>Matches the 3 of 7 days goal</span></span></div><div class="sc-row"><span class="sc-p">One sentence</span><span class="sc-cell ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><i class="sc-lbl">Weekly streak: </i>“Read 3 days a week to keep your streak”</span></span><span class="sc-cell no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span><i class="sc-lbl">Full version: </i>Lives, levels and cycles all need explaining</span></span></div><div class="sc-row"><span class="sc-p">One goal, one rule</span><span class="sc-cell ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><i class="sc-lbl">Weekly streak: </i>One counter</span></span><span class="sc-cell no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span><i class="sc-lbl">Full version: </i>Lives repeat the 3 of 7 rule</span></span></div><div class="sc-row"><span class="sc-p">Build once, reuse</span><span class="sc-cell ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><i class="sc-lbl">Weekly streak: </i>Works for any agency’s weekly habit</span></span><span class="sc-cell no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span><i class="sc-lbl">Full version: </i>Built around NLB</span></span></div><div class="sc-row"><span class="sc-p">Templates first</span><span class="sc-cell ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><i class="sc-lbl">Weekly streak: </i>3 settings</span></span><span class="sc-cell no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span><i class="sc-lbl">Full version: </i>About 9 settings</span></span></div><div class="sc-row"><span class="sc-p">Gains, not losses</span><span class="sc-cell ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><i class="sc-lbl">Weekly streak: </i>Counts days read</span></span><span class="sc-cell no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span><i class="sc-lbl">Full version: </i>Counts lives lost</span></span></div><div class="sc-row"><span class="sc-p">Simple first</span><span class="sc-cell ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><i class="sc-lbl">Weekly streak: </i>Foundation first</span></span><span class="sc-cell no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span><i class="sc-lbl">Full version: </i>Everything at once</span></span></div></div>
+          <div class="sl-bottom"><span></span><p class="sl-src">ReadSG · Weekly streak proposal</p></div>
+        </div>
+      </figure><p class="deck-cap">Checking the weekly streak and the full version against our product principles.</p></div></div>
+      <div class="deck-nav">
+        <button type="button" class="deck-btn" id="deckPrev" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="deck-count" id="deckCount" aria-live="polite">1 / 3</span>
+        <button type="button" class="deck-btn" id="deckNext" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="deck-full"><a href="assets/readsg-season-2-proposal.pdf" target="_blank" rel="noopener">View the full deck<span class="sr-only"> (opens in a new tab)</span> ↗</a></p>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Solution</div>
+    <div class="cs-prose">
+      <p>I led the design from start to finish. I wrote the weekly streak proposal, ran the session to agree what the platform should allow, and designed the streak card, the celebration screens and the new quest home.</p>
+    </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block;padding-top:0;border-top:none">
+    <div class="sol-list">
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">01</span>
+          <h3 class="sol-title">Weekly streak card</h3>
+        </div>
+        <figure class="sol-media skd" id="skd">
+          <div class="skd-wrap">
+            <div class="skd-phone">
+              <div class="skd-status" aria-hidden="true"><span>9:41</span><span class="skd-sig"><i></i><i></i><i></i><i></i></span></div>
+              <div class="skd-scroll" id="skdScroll" aria-live="polite"></div>
+            </div>
+            <div class="skd-ctrl">
+              <span class="skd-ctrl-t">Scenario</span>
+              <div role="radiogroup" aria-label="Scenario" class="skd-modes" id="skdModes">
+                <button type="button" role="radio" data-m="2">Day 2 · Logged</button>
+                <button type="button" role="radio" data-m="3">Day 3 · 2 → 3 weeks</button>
+                <button type="button" role="radio" data-m="12">Day 3 · 1 → 2 weeks</button>
+              </div>
+              <button type="button" class="skd-restart" id="skdRestart"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2v3h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Start again</button>
+              <span class="skd-hint">Pick a scenario, then tap <b>Go back to Quest</b> to watch the card update.</span>
+            </div>
+          </div>
+        </figure>
+        <div class="sol-copy">
+          <p class="sol-body">Read on 3 days in a Mon–Sun week to earn a streak. Read all 7 days for bonus coins. 4 streaks earns a lucky draw entry.</p>
+          <p class="sol-body">My first proposal used a normal streak: miss a week and it goes back to 0. After talking it through with NLB, we changed it to a count that never goes down. Missing a week stops your count from going up, but you keep what you've earned. Readers still aim for 3 days a week, but one bad week doesn't wipe out their progress.</p>
+        </div>
+        <div class="sol-copy">
+          <p class="sol-body">The animation is where the rule clicks. When someone logs their 3rd day, the streak goes up straight away, not at the end of the week, and the card plays a short celebration. The timing matters: the reward shows up while they're still logging, not after they've closed the app. When they read all 7 days, the card plays a longer celebration and shows their bonus coins.</p>
+        </div>
+      </div>
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">02</span>
+          <h3 class="sol-title">Celebrating each log</h3>
+        </div>
+        <figure class="sol-media skd" id="sks">
+          <div class="skd-wrap">
+            <div class="skd-phone sks-phone" id="sksPhone">
+              <div class="skd-status" aria-hidden="true"><span>9:41</span><span class="skd-sig"><i></i><i></i><i></i><i></i></span></div>
+              <div class="sks-screen" id="sksScreen" aria-live="polite"></div>
+            </div>
+            <div class="skd-ctrl">
+              <span class="skd-ctrl-t">Screen</span>
+              <div role="radiogroup" aria-label="Screen" class="skd-modes" id="sksModes">
+                <button type="button" role="radio" data-m="d1">1 day this week</button>
+                <button type="button" role="radio" data-m="d2">2 days this week</button>
+                <button type="button" role="radio" data-m="wk">1 week streak</button>
+                <button type="button" role="radio" data-m="w4">4 week streak</button>
+                <button type="button" role="radio" data-m="d7">7 days this week</button>
+              </div>
+              <button type="button" class="skd-restart" id="sksReplay"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2v3h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay animation</button>
+            </div>
+          </div>
+        </figure>
+        <div class="sol-copy">
+          <p class="sol-body">Every time someone logs a reading session, they see a screen that celebrates it. On a normal day, it shows how many days they've read this week, with Ollie, our mascot, cheering them on.</p>
+          <p class="sol-body">When they hit a streak, the screen turns blue and the days light up with fire. Bigger moments, like a 4-week streak or a perfect week, also show what they've earned.</p>
+        </div>
+      </div>
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">03</span>
+          <h3 class="sol-title">Quest highlight section</h3>
+        </div>
+        <figure class="sol-media skd">
+          <div class="skd-wrap qh-wrap">
+            <div class="qh-phone"><iframe src="assets/quest-home.html" title="Quest home prototype: hero, Log my reading today button, and the Welcome carousel" loading="lazy"></iframe></div>
+            <span class="skd-hint qh-hint">Scroll the screen, and swipe the Welcome cards to see the quiz, lucky draw and streak cards.</span>
+          </div>
+        </figure>
+        <div class="sol-copy">
+          <p class="sol-body">A carousel at the top of the quest home that shows each reader their top 3 things to do, based on where they are. It fixes two Season 1 problems: the log button was hard to find (up to 7 taps from the NLB app home), and readers missed the personality quiz, even with a red banner.</p>
+        </div>
+      </div>
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">04</span>
+          <h3 class="sol-title">Putting it all together</h3>
+        </div>
+        <figure class="sol-media skd">
+          <div class="skd-wrap qh-wrap">
+            <div class="qh-phone"><iframe src="assets/quest-home-season-2.html" title="Season 2 quest home prototype: highlights, weekly streak card, Read together milestones, missions and tasks" loading="lazy"></iframe></div>
+            <span class="skd-hint qh-hint">Scroll through the full Season 2 quest home.</span>
+          </div>
+        </figure>
+        <div class="sol-copy">
+          <p class="sol-body">This is the Season 2 quest home with everything in place: the highlights at the top, the weekly streak card, and the missions and tasks below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>How we&rsquo;ll measure success</div>
+    <div class="cs-prose">
+      <p>Season 2 launches in Feb 2027. These are the numbers we&rsquo;ll check against Season 1:</p>
+      <ul>
+        <li><strong>Readers logging on 3 or more days a week.</strong> Season 1 fell to 9%. We want Season 2 to stay above that.</li>
+        <li><strong>New readers who log their first session.</strong> Season 1 fell to 8%. The quest highlights should make the first log easier to find.</li>
+        <li><strong>Taps to log a reading session.</strong> Season 1 took up to 7 taps from the NLB app home. Season 2 should take fewer.</li>
+        <li><strong>Readers reaching streak milestones.</strong> How many readers get to 4, 8 and 12 weeks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>What I&rsquo;ve learnt</div>
+    <div class="cs-prose">
+      <ul>
+        <li><strong>Say no, but give a better option.</strong> Agencies often come in with a feature already in mind. I learnt to ask what they're really trying to achieve, explain the trade-offs, and show them what the platform can already do. That's how we agreed early on what to build, cut nine settings down to three, and kept Season 2 focused.</li>
+        <li><strong>Look at who is dropping off, not just how many.</strong> Season 1 looked fine overall, but it was losing the readers it was built for. The fix had to start with finding that gap.</li>
+        <li><strong>Agree as a team before the meeting.</strong> Early on, we went into meetings with NLB without a shared view, and it felt like we weren't on the same page. Now we sync first, so we walk in with one solution we all back, plus a few options.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<section class="section-pad" style="padding-top:0">
+  <div class="wrap">
+    <div style="border-top:1px solid var(--line);padding-top:clamp(48px,6vw,88px)"><div data-project-carousel></div></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>© 2026 Betty Goh · Designed in Singapore 🇸🇬</span>
+  <a href="index.html">Back to home ↑</a>
+</footer>
+
+<script src="theme-toggle.js"></script>
+<script src="project-carousel.js"></script>
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle) {
+    const setOpen = (open) => { nav.classList.toggle('open', open); navToggle.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    navToggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    navLinks.addEventListener('click', (e) => { if (e.target.tagName === 'A') setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  }
+  const loadEls = document.querySelectorAll('.load-up, .load-fade');
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('loaded')));
+  setTimeout(() => {
+    document.body.classList.add('loaded');
+    loadEls.forEach((el) => { if (getComputedStyle(el).opacity === '0') { el.style.transition = 'none'; el.style.opacity = '1'; el.style.transform = 'none'; el.style.filter = 'none'; } });
+  }, 1500);
+  const reveals = document.querySelectorAll('.reveal');
+  const reveal = (el) => el.classList.add('in');
+  const hardShow = (el) => { el.style.transition = 'none'; el.classList.add('in'); el.style.opacity = '1'; el.style.transform = 'none'; };
+  let io;
+  try {
+    io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } catch (err) { reveals.forEach(hardShow); }
+  requestAnimationFrame(() => { reveals.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight * 0.92) hardShow(el); }); });
+  setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(hardShow), 1400);
+</script>
+<script>(function(){function mark(i){i.classList.add("ld")}document.querySelectorAll("img.case-slot,img.cs-cover-slot,.sol-media img,.cs-figure img").forEach(function(i){if(i.complete&&i.naturalWidth)mark(i);else i.addEventListener("load",function(){mark(i)},{once:true});i.addEventListener("error",function(){mark(i)},{once:true})})})();</script>
+<script src="project-gate.js"></script>
+<script>
+(function () {
+  var root = document.getElementById('skd'); if (!root) return;
+  var sc = document.getElementById('skdScroll'), modesEl = document.getElementById('skdModes');
+  var FIRE = 'M82.28 60.37 C87.66 64.75 90.79 71.29 90.79 78.27 C90.79 91.01 80.47 101.33 67.73 101.33 C54.99 101.33 44.67 91.01 44.67 78.27 C44.67 73.15 46.34 68.42 49.16 64.59 C49.80 69.11 50.72 70.64 51.16 71.63 C52.84 75.45 58.04 72.92 55.91 68.97 C47.79 53.85 57.99 39.97 73.66 34.67 C73.66 34.67 67.79 47.76 82.28 60.37Z';
+  var fire = function (size, color) { return '<svg width="' + size + '" height="' + size + '" viewBox="34 34 68 68" aria-hidden="true"><path d="' + FIRE + '" fill="' + color + '"/></svg>'; };
+  var coin = '<img src="assets/ct-coin.svg" alt="" width="24" height="24" style="width:24px!important;height:24px">';
+  var xp = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#6E4BD8"/><path d="M12 5.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#fff"/></svg>';
+  var st = { mode: 2, step: 'done', landed: false, unitSwap: false }, iv = null, uT = null;
+  var E = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+  function doneScreen() {
+    return '<div style="padding:36px 16px;display:grid;justify-items:center;gap:12px;text-align:center">' +
+      '<img src="assets/streak-book.webp" alt="" width="96" height="77" style="width:96px;height:auto">' +
+      '<div class="q" style="font-size:26px;line-height:34px;color:#0642B6">Session logged!</div>' +
+      '<div class="q" style="font-size:17px;line-height:24px;color:#0642B6">You made time to read today!</div>' +
+      '<div style="font-size:14px;line-height:22px">Keep it up! One step closer to building a great habit!</div>' +
+      '<div style="display:grid;justify-items:center;gap:8px;padding:10px 0"><div style="font-size:14px;font-weight:700">You\u2019ve earned:</div>' +
+      '<div class="q" style="display:flex;align-items:center;gap:8px;font-size:16px">' + coin + '+ 10 COINS</div>' +
+      '<div class="q" style="display:flex;align-items:center;gap:8px;font-size:16px">' + xp + '+ 100 XP</div></div>' +
+      '<button type="button" class="skd-btn" data-go>Go back to Quest</button>' +
+      '<div style="font-size:12px;line-height:18px;color:#484848">If coins are awarded, they will take up to 3 working days to be reflected in your account.</div></div>';
+  }
+
+  function card() {
+    var quest = st.step === 'quest', play = quest && st.landed;
+    var mode = st.mode, n = mode === 2 ? 2 : 3, streak = n === 3, ti = n - 1, from = mode === 12 ? 1 : 2;
+    var L = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], DN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var days = L.map(function (l, i) {
+      var read = i < ti, today = i === ti, on = read || today, dl = 1300 + i * 150;
+      var pending = today && quest && !play;
+      var fill = today && play ? 'skdDotFill 500ms ' + E + ' 200ms both' : null;
+      var flash = streak && on && play ? 'skdYellow 400ms ' + E + ' ' + dl + 'ms forwards' : null;
+      var anim = [fill, flash].filter(Boolean).join(', ') || 'none';
+      var bg = pending ? 'rgba(255,255,255,0.15)' : on ? '#FFFFFF' : 'rgba(255,255,255,0.15)';
+      var inner = on ? '<span style="display:grid;opacity:' + (pending ? 0 : 1) + ';animation:' + (flash ? 'skdTickHide 150ms ease-out ' + (dl - 150) + 'ms both' : 'none') + '"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3" fill="none" stroke="#0642B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="' + (today ? '14' : 'none') + '" style="animation:' + (today && play ? 'skdTickDraw 400ms ease-out 500ms both' : 'none') + '"/></svg></span>' +
+        '<span class="skd-fire" style="animation:' + (flash ? 'skdFireFade 400ms ' + E + ' ' + (dl + 100) + 'ms both' : 'none') + '">' + fire(20, '#E06500') + '</span>' : '';
+      return '<div style="display:grid;justify-items:center;gap:4px"><span class="skd-day" role="img" aria-label="' + DN[i] + (today ? ', today, read' : read ? ', read' : ', upcoming') + '" style="background:' + bg + ';outline:' + (today ? '2px solid #FFFFFF' : 'none') + ';animation:' + anim + '">' + inner + '</span>' +
+        '<span class="q" style="font-size:11px;line-height:16px;color:' + (today ? '#FBDD12' : '#FFFFFF') + '">' + l + '</span></div>';
+    }).join('');
+    var roll = streak && play, rollAnim = roll ? 'skdFlip 600ms ' + E + ' 2100ms both' : 'none';
+    var k = roll ? from + 1 : from, lbl = k + (k === 1 ? ' week' : ' weeks'), unit = from === 1 && !st.unitSwap ? 'week' : 'weeks';
+    var num = function (al) { return '<span aria-label="' + lbl + '" class="q" style="display:inline-flex;font-size:20px;line-height:28px' + (al ? ';justify-content:flex-end' : '') + '"><span aria-hidden="true" style="display:block;height:28px;overflow:hidden"><span style="display:grid;animation:' + rollAnim + '"><span>' + from + '</span><span>' + (from + 1) + '</span></span></span><span aria-hidden="true" class="skd-unit" style="white-space:pre"> ' + unit + '</span></span>'; };
+    return '<div data-streak-card role="group" aria-label="Weekly reading, ' + n + ' of 7 days read" style="border-radius:16px;background:#0642B6;color:#fff;padding:16px;display:grid;gap:16px">' +
+      '<div style="display:flex;align-items:center;gap:12px"><span style="flex:none;display:grid">' + fire(30, '#FBDD12') + '</span>' +
+      '<div style="flex:1;min-width:0;display:grid">' + num(false) + '<span style="font-size:12px;line-height:18px">Current streak</span></div>' +
+      '<div style="display:grid;justify-items:end;text-align:right">' + num(true) + '<span style="font-size:12px;line-height:18px">Best streak</span></div></div>' +
+      '<div style="display:grid;gap:2px"><span class="q" style="font-size:18px;line-height:26px">Weekly reading</span><span style="font-size:13.5px;line-height:20px">Read on any 3 days each week to grow your streak. Read all 7 days for bonus coins. Reach 4 weeks to qualify for the lucky draw.</span></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px">' + days + '</div></div>';
+  }
+
+  function questScreen() {
+    var bell = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
+    var menu = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    var slot = '<div style="flex:0 0 220px;height:132px;border-radius:16px;background:#fff"></div>';
+    return '<div style="background:#F0F5FF;animation:skdScreenFade 300ms ease-out both">' +
+      '<div style="background:#F2F2F2;padding:4px 16px;font-size:10.5px;line-height:18px;color:#484848">A Singapore Government Agency Website</div>' +
+      '<div style="height:56px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#0642B6"><span class="q" style="font-size:17px;color:#012353">CrowdTaskSG</span><span style="display:flex;gap:14px">' + bell + menu + '</span></div>' +
+      '<div style="height:84px;background:#0642B6;display:grid;place-items:center"><div style="display:grid;justify-items:center;gap:2px;color:#fff"><div class="q" style="font-size:30px;line-height:30px;letter-spacing:1px">READ SG</div><div class="q" style="font-size:12px;line-height:18px;background:#fff;color:#0642B6;padding:0 8px;border-radius:4px">CHALLENGE</div></div></div>' +
+      '<div style="background:#fff;padding:22px 16px 18px;display:grid;justify-items:center;gap:14px;text-align:center"><div class="q" style="font-size:22px;line-height:30px">ReadSG Challenge</div><div style="font-size:14.5px;line-height:24px">Read more, be more. Read at least 15 minutes a day and help make daily reading a habit across Singapore.</div><span class="skd-btn sec">Learn more</span></div>' +
+      '<div style="padding:22px 0 8px;display:grid;gap:14px"><div style="padding:0 16px"><div class="q" style="font-size:22px;line-height:30px">Welcome</div><div style="font-size:14px">Here\u2019s how to get started.</div></div><div style="display:flex;gap:12px;overflow:hidden;padding:0 16px">' + slot + slot + '</div></div>' +
+      '<div style="padding:28px 16px" id="skdCardBox">' + card() + '</div><div style="height:420px"></div></div>';
+  }
+
+  function render() {
+    sc.innerHTML = st.step === 'done' ? doneScreen() : questScreen();
+    Array.prototype.forEach.call(modesEl.querySelectorAll('[data-m]'), function (b) { b.setAttribute('aria-checked', String(+b.getAttribute('data-m') === st.mode)); });
+  }
+  function reset(mode) {
+    clearInterval(iv); clearTimeout(uT);
+    if (mode) st.mode = mode;
+    st.step = 'done'; st.landed = false; st.unitSwap = false; sc.scrollTop = 0; render();
+  }
+  function goQuest() {
+    st.step = 'quest'; st.landed = false; render(); sc.scrollTop = 0;
+    requestAnimationFrame(function () {
+      var el = sc.querySelector('[data-streak-card]'); if (!el) return;
+      var y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 16;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      sc.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      clearInterval(iv); var t0 = Date.now();
+      iv = setInterval(function () {
+        if (Math.abs(sc.scrollTop - y) < 2 || Date.now() - t0 > 2500) {
+          clearInterval(iv); st.landed = true;
+          var box = document.getElementById('skdCardBox'); if (box) box.innerHTML = card();
+          clearTimeout(uT); uT = setTimeout(function () {
+            st.unitSwap = true;
+            Array.prototype.forEach.call(sc.querySelectorAll('.skd-unit'), function (u) { u.textContent = ' weeks'; });
+          }, 2100);
+        }
+      }, 50);
+    });
+  }
+  sc.addEventListener('click', function (e) { if (e.target.closest('[data-go]')) goQuest(); });
+  modesEl.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) reset(+b.getAttribute('data-m')); });
+  document.getElementById('skdRestart').addEventListener('click', function () { reset(); });
+  render();
+})();
+</script>
+<script>
+(function () {
+  var root = document.getElementById('sks'); if (!root) return;
+  var phone = document.getElementById('sksPhone'), scr = document.getElementById('sksScreen'), modesEl = document.getElementById('sksModes');
+  var FIRE = 'M82.28 60.37 C87.66 64.75 90.79 71.29 90.79 78.27 C90.79 91.01 80.47 101.33 67.73 101.33 C54.99 101.33 44.67 91.01 44.67 78.27 C44.67 73.15 46.34 68.42 49.16 64.59 C49.80 69.11 50.72 70.64 51.16 71.63 C52.84 75.45 58.04 72.92 55.91 68.97 C47.79 53.85 57.99 39.97 73.66 34.67 C73.66 34.67 67.79 47.76 82.28 60.37Z', E = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  var fire = function (size, color) { return '<svg width="' + size + '" height="' + size + '" viewBox="34 34 68 68" aria-hidden="true"><path d="' + FIRE + '" fill="' + color + '"/></svg>'; };
+  var voucher = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>';
+  var L = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], mode = 'd1', anim = null, libState = 0, waiting = [];
+  var gi = function (d) { return 'animation:skdGentle 800ms ' + E + ' ' + d + 'ms both'; };
+
+  function loadOllie(cb) {   // the Lottie player and Ollie's animation load only when this demo is used
+    if (libState === 2) return cb();
+    waiting.push(cb); if (libState === 1) return; libState = 1;
+    var a = document.createElement('script'); a.src = 'assets/lottie_light.min.js';
+    a.onload = function () { var b = document.createElement('script'); b.src = 'assets/ollie-celebrate.js'; b.onload = function () { libState = 2; waiting.splice(0).forEach(function (f) { f(); }); }; document.head.appendChild(b); };
+    document.head.appendChild(a);
+  }
+  function playOllie(el) {
+    if (anim) { anim.destroy(); anim = null; }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    loadOllie(function () { if (!el.isConnected || !window.lottie || !window.OLLIE_CELEBRATE) return;
+      anim = window.lottie.loadAnimation({ container: el, renderer: 'svg', loop: false, autoplay: true, animationData: JSON.parse(JSON.stringify(window.OLLIE_CELEBRATE)) }); });
+  }
+
+  function daysScreen() {
+    var n = mode === 'd1' ? 1 : 2;
+    var dots = L.map(function (l, i) {
+      var on = i < n, today = i === n - 1;
+      return '<div style="display:grid;justify-items:center;gap:8px"><span class="q" style="font-size:14px;line-height:20px;color:' + (on ? '#0642B6' : '#AAAAAA') + '">' + l + '</span>' +
+        '<span class="sks-dot" style="background:' + (on ? '#0642B6' : '#E6F3FF') + ';animation:' + (today ? 'skdFadeIn 400ms ' + E + ' 800ms both' : 'none') + '">' +
+        (on ? '<svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14" style="animation:' + (today ? 'skdTickDraw 400ms ' + E + ' 900ms both' : 'none') + '"/></svg>' : '') + '</span></div>';
+    }).join('');
+    return '<div style="flex:1;display:flex;flex-direction:column;padding:0 16px 32px;text-align:center;animation:skdScreenFade 300ms ease-out both">' +
+      '<div style="flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:24px">' +
+      '<span aria-hidden="true" id="sksOllie" style="display:block;width:200px;height:200px;margin:-64px 0 -24px"></span>' +
+      '<span class="q" style="font-size:96px;line-height:96px;color:#0642B6;' + gi(250) + '">' + n + '</span>' +
+      '<span class="q" style="font-size:28px;line-height:36px;color:#0642B6;' + gi(350) + '">' + (n === 1 ? 'day this week' : 'days this week') + '</span>' +
+      '<span style="max-width:280px;font-size:16px;line-height:24px;' + gi(450) + '">Every session counts. Come back tomorrow to keep going.</span>' +
+      '<div style="width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-top:32px;' + gi(550) + '">' + dots + '</div></div>' +
+      '<div style="padding-top:24px;' + gi(700) + '"><button type="button" class="sks-ok" tabindex="-1" style="background:#0642B6;color:#fff">Okay</button></div></div>';
+  }
+  function fireScreen() {
+    var perfect = mode === 'd7', four = mode === 'w4', readN = perfect ? 7 : 3;
+    var dots = L.map(function (l, i) {
+      var on = i < readN, k = Math.min(i, readN - 1);
+      return '<div style="display:grid;justify-items:center;gap:8px"><span class="sks-dot" style="background:' + (on ? '#FFF3A1' : '#012353') + '">' +
+        (on ? '<span style="position:absolute;inset:0;display:grid;place-items:center;animation:skdFireFade 400ms ' + E + ' ' + (800 + k * 80) + 'ms both">' + fire(20, '#E06500') + '</span>' : '') + '</span>' +
+        '<span class="q" style="font-size:12px;line-height:16px;color:' + (on ? '#FBDD12' : 'rgba(255,255,255,0.7)') + '">' + l + '</span></div>';
+    }).join('');
+    var earn = perfect || four ? '<div style="margin-top:32px;display:grid;justify-items:center;gap:4px;' + gi(650) + '"><span style="font-size:16px;line-height:24px">' + (perfect ? 'You\u2019ve earned' : 'Lucky draw') + '</span>' +
+      (perfect ? '<span class="q" style="display:flex;align-items:center;gap:6px;font-size:16px;line-height:24px;color:#FBDD12"><img src="assets/ct-coin.svg" alt="" width="24" height="24" style="width:24px;height:24px">+50 bonus coins</span>'
+               : '<span class="q" style="display:flex;align-items:center;gap:6px;font-size:16px;line-height:24px;color:#FBDD12"><span style="width:24px;height:24px;border-radius:999px;background:#FBDD12;color:#012353;display:grid;place-items:center">' + voucher + '</span>1 lucky draw chance</span>') + '</div>' : '';
+    return '<div style="flex:1;display:flex;flex-direction:column;padding:0 16px 32px;color:#fff;text-align:center;animation:skdScreenFade 300ms ease-out both">' +
+      '<div style="flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:24px">' +
+      '<span aria-hidden="true" style="display:flex;' + gi(100) + '"><span style="display:flex;transform-origin:50% 100%;animation:skdFlicker 1000ms ease-in-out 150ms 4">' + fire(96, '#FBDD12') + '</span></span>' +
+      '<span class="q" style="padding-top:16px;font-size:96px;line-height:96px;' + gi(250) + '">' + (perfect ? '7' : four ? '4' : '1') + '</span>' +
+      '<span class="q" style="font-size:28px;line-height:36px;' + gi(350) + '">' + (perfect ? 'days this week' : 'week streak') + '</span>' +
+      '<span style="max-width:240px;font-size:16px;line-height:24px;' + gi(450) + '">' + (perfect ? 'You read every single day. That\u2019s a perfect week!' : 'You read 3 days this week. Come back tomorrow to keep going.') + '</span>' +
+      '<div style="width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-top:32px;' + gi(550) + '">' + dots + '</div>' + earn + '</div>' +
+      '<div style="padding-top:24px;' + gi(750) + '"><button type="button" class="sks-ok" tabindex="-1" style="background:#FBDD12;color:#012353">Okay</button></div></div>';
+  }
+  function render() {
+    var days = mode === 'd1' || mode === 'd2';
+    phone.style.background = days ? '#FFFFFF' : '#0642B6';
+    phone.querySelector('.skd-status').style.color = days ? '#000000' : '#FFFFFF';
+    Array.prototype.forEach.call(phone.querySelectorAll('.skd-sig i'), function (i) { i.style.background = days ? '#000' : '#fff'; });
+    scr.innerHTML = days ? daysScreen() : fireScreen();
+    Array.prototype.forEach.call(modesEl.querySelectorAll('[data-m]'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-m') === mode)); });
+    var o = document.getElementById('sksOllie'); if (o) playOllie(o); else if (anim) { anim.destroy(); anim = null; }
+  }
+  modesEl.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) { mode = b.getAttribute('data-m'); render(); } });
+  document.getElementById('sksReplay').addEventListener('click', render);
+  // start playing when the demo scrolls into view, so the first animation isn't missed
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); render(); } }, { threshold: 0.35 });
+    io.observe(root);
+  } else render();
+})();
+</script>
+<script>
+(function () {
+  var t = document.getElementById('deckTrack'); if (!t) return;
+  var prev = document.getElementById('deckPrev'), next = document.getElementById('deckNext'), count = document.getElementById('deckCount');
+  var n = t.children.length;
+  function idx() { return Math.round(t.scrollLeft / t.clientWidth); }
+  function fit(i) { var c = t.children[i]; if (c) t.style.height = c.offsetHeight + 'px'; }
+  function sync() { var i = idx(); fit(i); count.textContent = (i + 1) + ' / ' + n; prev.disabled = i <= 0; next.disabled = i >= n - 1; }
+  function go(d) { var j = Math.max(0, Math.min(n - 1, idx() + d)); var a = t.children[idx()], b = t.children[j]; if (a && b) t.style.height = Math.max(a.offsetHeight, b.offsetHeight) + 'px'; t.scrollTo({ left: j * t.clientWidth }); }
+  prev.addEventListener('click', function () { go(-1); }); next.addEventListener('click', function () { go(1); });
+  t.addEventListener('scroll', function () { clearTimeout(t._s); t._s = setTimeout(sync, 60); });
+  t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  t.tabIndex = 0; sync();
+  window.addEventListener('resize', function () { fit(idx()); });
+  Array.prototype.forEach.call(t.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', function () { fit(idx()); }); });
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById('retChart'); if (!box) return;
+  var tip = document.getElementById('retTip');
+  // ReadSG dashboard, weekly retention table (first full week onwards)
+  var D = [['7 Sep',24109,7996],['14 Sep',39387,10255],['21 Sep',45362,10901],['28 Sep',48109,9920],['5 Oct',49547,8744],['12 Oct',50589,8042],
+           ['19 Oct',51817,7324],['26 Oct',53726,6813],['2 Nov',55510,6495],['9 Nov',57394,6098],['16 Nov',58776,5810],['23 Nov',59889,5688]];
+  var C = { joined: '#9aa3ad', kept: '#257de0', grid: '#edf0f3', axis: '#6b7480', ink: '#1b2733' };
+  var fmt = function (n) { return n.toLocaleString('en-SG'); }, pct = function (r) { return Math.round(r[2] / r[1] * 100) + '%'; };
+  document.getElementById('retRows').innerHTML = D.map(function (r) { return '<tr><td>Week of ' + r[0] + '</td><td>' + fmt(r[1]) + '</td><td>' + fmt(r[2]) + '</td><td>' + pct(r) + '</td></tr>'; }).join('');
+  var NS = 'http://www.w3.org/2000/svg', svg, pts = [];
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+  function draw() {
+    box.innerHTML = ''; var W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+    var small = W < 420, fs = small ? 11 : 12.5;
+    var m = { l: small ? 34 : 40, r: small ? 40 : 56, t: 18, b: 26 }, top = 40;
+    svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-hidden': 'true' }, box);
+    var P = D.map(function (r) { return r[2] / r[1] * 100; });
+    var x = function (i) { return m.l + i * (W - m.l - m.r) / (D.length - 1); }, y = function (v) { return m.t + (1 - v / top) * (H - m.t - m.b); };
+    [0, 10, 20, 30, 40].forEach(function (v) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: C.grid, 'stroke-width': 1 });
+      el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end', fill: C.axis, 'font-size': fs }).textContent = v + '%';
+    });
+    (small ? [0, 5, 11] : [0, 3, 6, 9, 11]).forEach(function (i) { el('text', { x: x(i), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === D.length - 1 ? 'end' : 'middle', fill: C.axis, 'font-size': fs }).textContent = D[i][0]; });
+    el('path', { d: P.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join(''), fill: 'none', stroke: C.kept, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+    [0, D.length - 1].forEach(function (i) {
+      el('circle', { cx: x(i), cy: y(P[i]), r: 4, fill: C.kept, stroke: '#fff', 'stroke-width': 2 });
+      el('text', { x: x(i) + (i ? 0 : 8), y: y(P[i]) - 10, 'text-anchor': i ? 'end' : 'start', fill: C.ink, 'font-size': small ? 14 : 16, 'font-weight': 700 }).textContent = Math.round(P[i]) + '%';
+    });
+    var cross = el('line', { y1: m.t, y2: H - m.b, stroke: '#9aa3ad', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0 });
+    var dot = el('circle', { r: 4, fill: C.kept, stroke: '#fff', 'stroke-width': 2, opacity: 0 });
+    var hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' });
+    function show(ev) {
+      var r = box.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var i = Math.max(0, Math.min(D.length - 1, Math.round((px - m.l) / ((W - m.l - m.r) / (D.length - 1))))), d = D[i];
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', 1);
+      dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(P[i])); dot.setAttribute('opacity', 1);
+      tip.innerHTML = '<b>Week of ' + d[0] + ': ' + pct(d) + '</b><br>' + fmt(d[2]) + ' of ' + fmt(d[1]) + ' readers<br>logged on 3+ days';
+      tip.classList.add('on');
+      var bx = box.offsetLeft, tw = tip.offsetWidth, lx = bx + x(i) + 12; if (lx + tw > box.parentNode.clientWidth - 6) lx = bx + x(i) - tw - 12;
+      tip.style.left = lx + 'px'; tip.style.top = (box.offsetTop + m.t + 4) + 'px';
+    }
+    function hide() { tip.classList.remove('on'); cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); }
+    hit.addEventListener('mousemove', show); hit.addEventListener('touchstart', show, { passive: true }); hit.addEventListener('touchmove', show, { passive: true });
+    hit.addEventListener('mouseleave', hide); hit.addEventListener('touchend', function () { setTimeout(hide, 1600); });
+  }
+  draw();
+  if ('ResizeObserver' in window) new ResizeObserver(function () { clearTimeout(box._t); box._t = setTimeout(draw, 80); }).observe(box);
+})();
+</script>
+<script>
+(function(){var w=document.getElementById('sp');if(!w)return;var tabs=w.querySelectorAll('.sp-seg button'),scr=w.querySelectorAll('.sp-screen'),mods=w.querySelectorAll('.sp-modal'),toast=w.querySelector('.sp-toast'),tt,last=null;
+function closeAll(){mods.forEach(function(m){m.hidden=true;});if(last){last.focus();last=null;}}
+function open(n,from){closeAll();var m=w.querySelector('[data-modal="'+n+'"]');m.hidden=false;m.scrollTop=0;last=from;m.querySelector('.sp-x').focus();}
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);});scr.forEach(function(s){s.hidden=s.dataset.screen!==t.dataset.v;s.scrollTop=0;});mods.forEach(function(m){m.hidden=true;});last=null;});});
+w.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.open,b);});});
+w.querySelectorAll('.sp-x').forEach(function(b){b.addEventListener('click',closeAll);});
+mods.forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)closeAll();});});
+w.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+w.querySelectorAll('[data-toast]').forEach(function(b){b.addEventListener('click',function(){toast.textContent='Image downloaded';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on');},2500);});});
+})();
+</script>
+</body>
+</html>

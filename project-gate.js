@@ -1,7 +1,7 @@
 // Password gate for protected case studies. Intercepts links to a gated page
 // and, on the gated page itself, blocks the content until unlocked.
 (function () {
-  const GATED = { 'readsg-challenge.html': 'readsg' };
+  const GATED = { 'readsg-season-2.html': 'readsg' };
   const KEY = 'bg-gate-unlocked';
   const norm = (s) => (s || '').trim().toLowerCase();
 

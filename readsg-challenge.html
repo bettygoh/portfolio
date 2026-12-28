@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Growing a daily reading habit with the ReadSG Challenge — Betty Goh</title>
+<title>Growing a daily reading habit with the ReadSG Challenge | Betty Goh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..700&family=Open+Sans:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="assets/betty-favicon-sans.svg" />
 <link rel="stylesheet" href="portfolio.css" />
 <style>
@@ -25,7 +25,7 @@
   body { --accent: #7A2E2E; --accent-press: #5E2222; }
   .cs-cover-slot { display: block; width: 100%; height: auto; aspect-ratio: 16/9; margin-top: clamp(28px, 5vw, 52px); border-radius: 24px; overflow: hidden; background: transparent; }
   .cs-figure-slot { display: block; width: 100%; aspect-ratio: 16/10; border-radius: 16px; overflow: hidden; }
-  .launched-pill { display: inline-flex; align-items: center; font-family: var(--font-head); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: #b8590a; background: color-mix(in oklab, #b8590a 12%, var(--surface)); border: 1px solid color-mix(in oklab, #b8590a 30%, var(--line)); border-radius: 999px; padding: 1px 12px; margin-bottom: 0; }  #readsg-challenge-section { border-top: none; padding-top: 56px !important; }
+  .launched-pill { display: inline-flex; align-items: center; font-family: var(--font-head); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: #1a7a3e; background: color-mix(in oklab, #1a7a3e 12%, var(--surface)); border: 1px solid color-mix(in oklab, #1a7a3e 30%, var(--line)); border-radius: 999px; padding: 1px 12px; margin-bottom: 0; }  #readsg-challenge-section { border-top: none; padding-top: 56px !important; }
   .visit-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 500; font-size: 15px; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease); }
   .visit-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
   .visit-btn:hover { background: var(--bg-2); border-color: color-mix(in oklab, var(--ink) 22%, var(--line)); }
@@ -45,12 +45,153 @@
 
   img.case-slot, img.cs-cover-slot, .sol-media img, .cs-figure img { opacity: 0; transition: opacity .5s ease; }
   img.case-slot.ld, img.cs-cover-slot.ld, .sol-media img.ld, .cs-figure img.ld { opacity: 1; }
+
+  .s1q-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .s1q-phone { position: relative; width: 360px; max-width: 100%; height: 720px; max-height: 80vh; border: 1px solid var(--line); border-radius: 32px; background: #f1f5fe; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(11,34,80,.35); }
+  .s1q-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .s1q, .s1q * { box-sizing: border-box; }
+  .s1q { font-family: "Open Sans", sans-serif; color: #0b2250; background: #f1f5fe; text-align: left; }
+  .s1q img { display: block; border: 0; border-radius: 0; opacity: 1 !important; max-width: none; }
+  .s1q .q { font-family: "Quicksand", sans-serif; font-weight: 700; }
+  .s1q-status { display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 22px 0 26px; background: #f0f0f0; font: 600 13px/1 -apple-system, "Inter", sans-serif; color: #111; }
+  .s1q-mast { display: flex; gap: 8px; padding: 6px 14px 8px; background: #f0f0f0; font-size: 10.5px; line-height: 1.4; color: #222; }
+  .s1q-mast img { width: 16px; height: auto; margin-top: 1px; }
+  .s1q-mast span { display: block; color: #1b66c9; margin-top: 2px; }
+  .s1q-head { display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 14px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.05); position: relative; z-index: 1; }
+  .s1q-logo { display: flex; align-items: center; gap: 6px; }
+  .s1q-logo img { width: 30px; height: 30px; border-radius: 7px; }
+  .s1q-logo small { display: block; font: 700 7.5px/1 "Quicksand", sans-serif; letter-spacing: .06em; color: #b5428d; margin-bottom: 1px; }
+  .s1q-logo b { display: block; font: 700 18px/1 "Quicksand", sans-serif; color: #222; letter-spacing: -.01em; }
+  .s1q-icons { display: flex; gap: 22px; align-items: center; color: #1b41af; }
+  .s1q-banner { height: 92px; overflow: hidden; background: #1b3fe0; }
+  .s1q-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .s1q-card { position: relative; margin-top: -14px; background: #f1f5fe; border-radius: 16px 16px 0 0; padding: 38px 14px 8px; text-align: center; }
+  .s1q-circle { width: 118px; height: 118px; margin: 0 auto; }
+  .s1q-card .h { margin-top: 18px; font: 700 22px/1.2 "Quicksand", sans-serif; color: #111; }
+  .s1q-card .d { margin: 14px auto 0; max-width: 290px; font-size: 14.5px; line-height: 1.85; color: #111; }
+  .s1q-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 182px; height: 36px; padding: 0 18px; border-radius: 18px; font: 700 14.5px/1 "Quicksand", sans-serif; }
+  .s1q-btn.fill { margin-top: 18px; background: #1b41af; color: #fff; box-shadow: 0 3px 0 #3b82f6; }
+  .s1q-btn.line { margin-top: 16px; min-width: 112px; background: #fff; color: #1b41af; border: 2px solid #1b41af; box-shadow: 0 3px 0 #1b41af; }
+  .s1q-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 24px 12px 0; }
+  .s1q-stat { position: relative; min-height: 116px; padding: 16px 15px 14px; border-radius: 14px; background: #d6e2fc; }
+  .s1q-stat img { height: 22px; width: auto; }
+  .s1q-stat b { display: block; margin-top: 16px; font: 700 18px/1.1 "Quicksand", sans-serif; color: #111; letter-spacing: .01em; }
+  .s1q-stat span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.6; color: #444; }
+  .s1q-stat.y { background: #f7cf56; }
+  .s1q-moon { width: 24px; height: 24px; border-radius: 50%; background: #fbe9a3; position: relative; overflow: hidden; }
+  .s1q-moon::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: -6px; height: 22px; border-radius: 50%; background: #f7cf56; }
+  .s1q-stat.y em { display: block; margin-top: 50px; font: 700 14px/1 "Quicksand", sans-serif; font-style: normal; color: #d67930; opacity: .85; }
+  .s1q-stat.y strong { display: block; margin-top: 10px; font: 600 15.5px/1 "Quicksand", sans-serif; color: #7a4a17; }
+  .s1q-stat.y svg { position: absolute; right: 16px; top: 50%; transform: translateY(-4px); }
+  .s1q-promo { display: flex; align-items: center; gap: 10px; margin: 30px 12px 0; padding: 10px 14px 10px 16px; border-radius: 22px; background: #193fe4; color: #fff; }
+  .s1q-promo .t { flex: 1; font: 700 15px/1.75 "Quicksand", sans-serif; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .s1q-sec { padding: 46px 12px 0; }
+  .s1q-sec .h { font: 700 22px/1.2 "Quicksand", sans-serif; color: #0b2250; }
+  .s1q-sec .s { margin-top: 12px; font-size: 14px; line-height: 1.55; color: #0b2250; max-width: 240px; }
+  .s1q-ms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+  .s1q-m { position: relative; display: flex; flex-direction: column; min-height: 168px; padding: 12px 12px 12px; border-radius: 18px; background: linear-gradient(180deg, #0a1580, #070354); color: #fff; overflow: hidden; }
+  .s1q-m img { width: 32px; height: 32px; }
+  .s1q-m .t { margin: 12px 0 0; font: 700 14px/1.4 "Quicksand", sans-serif; }
+  .s1q-m .meta { margin-top: 4px; font-size: 12px; color: rgba(255,255,255,.75); }
+  .s1q-m .row { display: flex; justify-content: space-between; margin-top: auto; padding-top: 14px; font: 700 11.5px/1 "Quicksand", sans-serif; letter-spacing: .03em; }
+  .s1q-bar { height: 4px; margin-top: 8px; border-radius: 2px; background: #524e86; overflow: hidden; }
+  .s1q-bar i { display: block; height: 100%; background: #fff; border-radius: 2px; }
+  .s1q-m.lock > *:not(.s1q-lock) { opacity: .25; }
+  .s1q-m.lock { background: #0a2066; }
+  .s1q-lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; font: 700 12.5px/1.5 "Quicksand", sans-serif; padding: 0 16px; }
+  .s1q-lock img { width: 22px; height: auto; }
+  .s1q-tools { display: flex; justify-content: space-between; margin-top: 22px; }
+  .s1q-tool { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 22px; border: 2px solid #1b41af; box-shadow: 0 4px 0 #1b41af; background: #fff; color: #1b41af; font: 700 14px/1 "Quicksand", sans-serif; }
+  .s1q-task { position: relative; margin-top: 22px; padding: 18px 18px 16px; border: 2px solid #1b41af; border-radius: 16px; background: #fff; }
+  .s1q-task + .s1q-task { margin-top: 18px; }
+  .s1q-kind { display: flex; align-items: center; gap: 6px; font: 600 13px/1 "Quicksand", sans-serif; letter-spacing: .04em; color: #0b2250; }
+  .s1q-kind img { width: 12px; height: auto; }
+  .s1q-rib { position: absolute; right: -2px; top: 16px; padding: 6px 12px 6px 18px; background: #3d2a7a; color: #fff; font: 600 11px/1 "Quicksand", sans-serif; letter-spacing: .04em; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%); }
+  .s1q-chip { display: inline-block; margin-top: 14px; padding: 4px 9px; border-radius: 10px; background: #e8f3fe; color: #1b41af; font: 600 12.5px/1.2 "Quicksand", sans-serif; }
+  .s1q-task .t { margin: 10px 0 0; font: 700 16.5px/1.5 "Quicksand", sans-serif; color: #0b2250; }
+  .s1q-rw { display: flex; align-items: center; gap: 12px; margin-top: 6px; font: 700 13px/1 "Quicksand", sans-serif; color: #1b41af; }
+  .s1q-rw span { display: inline-flex; align-items: center; gap: 6px; }
+  .s1q-rw img { width: 20px; height: auto; }
+  .s1q-rw i { width: 1px; height: 18px; background: #e2e6ef; }
+  .s1q-resp { display: flex; align-items: center; gap: 6px; margin-top: 42px; font: 700 12.5px/1 "Open Sans", sans-serif; color: #0b2250; }
+  .s1q-track { height: 5px; margin: 6px 0 0 26px; border-radius: 3px; background: #f2f2f2; overflow: hidden; }
+  .s1q-track i { display: block; height: 100%; background: #296239; border-radius: 3px; }
+  .s1q-end { margin-top: 18px; font: 700 13.5px/1 "Quicksand", sans-serif; color: #1b41af; }
+  .s1q-pages { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 30px 0 34px; font: 500 14px/1 "Quicksand", sans-serif; }
+  .s1q-sel { display: inline-flex; align-items: center; gap: 24px; height: 42px; padding: 0 16px; border: 2px solid #0b2250; border-radius: 20px; font-weight: 600; }
+  .s1q-foot { background: #1e2225; color: #fff; padding: 30px 16px 26px; font-size: 14px; }
+  .s1q-foot .lg { display: flex; align-items: center; gap: 8px; }
+  .s1q-foot .lg img { width: 34px; height: 34px; border-radius: 7px; filter: grayscale(1) brightness(1.6); }
+  .s1q-foot .lg small { display: block; font: 700 8px/1 "Quicksand", sans-serif; letter-spacing: .06em; margin-bottom: 1px; }
+  .s1q-foot .lg b { display: block; font: 700 20px/1 "Quicksand", sans-serif; }
+  .s1q-foot .l1 { margin-top: 24px; display: grid; gap: 20px; font-size: 14px; padding-bottom: 22px; border-bottom: 1px solid #6a6a6a; }
+  .s1q-foot .l2 { margin-top: 20px; display: grid; gap: 14px; font-size: 12px; }
+  .s1q-foot .fine { margin-top: 26px; font-size: 12px; line-height: 1.6; }
+  .s1q-foot .sgt { margin-top: 6px; font: 800 15px/1 "Inter", sans-serif; letter-spacing: -.01em; display: flex; align-items: center; gap: 4px; }
+  .s1q-foot .sgt em { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 2px solid #fff; border-radius: 50%; font-size: 9px; }
+  .s1q-gift { position: absolute; right: 8px; top: 52%; width: 56px; height: auto; pointer-events: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.18)); z-index: 2; border: 0; border-radius: 0; opacity: 1 !important; }
+  .s1q-hint { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .cs-part { margin: 14px auto 0; text-align: center; font-size: 14px; color: var(--ink-soft); }
+  .cs-part a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .cs-next { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(18px,2.2vw,26px); border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); color: var(--ink); text-decoration: none; transition: border-color .3s ease, transform .3s ease; }
+  .cs-next:hover { border-color: var(--ink-soft); transform: translateY(-2px); }
+  .cs-next small { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .cs-next b { display: block; font-family: var(--font-head); font-weight: 500; font-size: clamp(18px,2vw,22px); }
+  .cs-next span.d { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-soft); }
+  .cs-next .arr { flex: none; font-size: 22px; }
+  button.s1q-m { font: inherit; text-align: left; border: 0; cursor: pointer; width: 100%; }
+  button.s1q-m:focus-visible { outline: 2px solid #f5a03b; outline-offset: 2px; }
+  .s1q-sheet-wrap { position: absolute; inset: 0; z-index: 5; }
+  .s1q-sheet-wrap[hidden] { display: none; }
+  .s1q-dim { position: absolute; inset: 0; background: rgba(40,52,90,.55); animation: s1qFade .25s ease; }
+  .s1q-sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 76%; display: flex; flex-direction: column; border-radius: 26px 26px 0 0; background: linear-gradient(180deg,#0a1580,#070354); color: #fff; font-family: "Quicksand", sans-serif; animation: s1qUp .32s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+  @keyframes s1qUp { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes s1qFade { from { opacity: 0; } to { opacity: 1; } }
+  .s1q-grab { width: 50px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35); margin: 12px auto 0; flex: none; }
+  .s1q-sh-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 0; flex: none; }
+  .s1q-sh-top img { width: 34px; height: 34px; border: 0; border-radius: 0; opacity: 1 !important; }
+  .s1q-x { width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(255,255,255,.35); display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .s1q-sh-t { padding: 10px 16px 0; font: 700 18px/1.25 "Quicksand", sans-serif; flex: none; }
+  .s1q-tabs { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 14px; border-bottom: 1px solid rgba(255,255,255,.12); flex: none; }
+  .s1q-tabs button { font: 700 14px/1 "Quicksand", sans-serif; color: #fff; background: none; border: 0; padding: 10px 0 11px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .s1q-tabs button[aria-selected="true"] { border-bottom-color: #f5a03b; }
+  .s1q-panes { flex: 1; overflow-y: auto; padding: 14px 16px 22px; }
+  .s1q-pane[hidden] { display: none; }
+  .s1q-ab { font: 400 13px/1.75 "Open Sans", sans-serif; margin: 0 0 14px; }
+  .s1q-ab.b { font-weight: 700; }
+  .s1q-cyc { position: relative; width: 104px; height: 104px; margin: 6px auto 0; }
+  .s1q-ring { width: 100%; height: 100%; }
+  .s1q-cyc .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .s1q-cyc .c span { font: 600 10.5px/1 "Quicksand", sans-serif; letter-spacing: .04em; }
+  .s1q-cyc .c b { font: 700 19px/1 "Quicksand", sans-serif; margin-top: 4px; }
+  .s1q-chips { display: flex; gap: 6px; margin-top: 18px; }
+  .s1q-chips .ch { display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 999px; font: 700 13px/1 "Quicksand", sans-serif; background: rgba(255,255,255,.1); color: rgba(255,255,255,.45); }
+  .s1q-chips .ch.on { background: #fff; color: #1b41af; }
+  .s1q-cc { margin-top: 12px; padding: 14px 14px 16px; border-radius: 16px; background: rgba(255,255,255,.09); }
+  .s1q-cc .h2 { font: 700 14px/1 "Quicksand", sans-serif; }
+  .s1q-cc .rd { display: flex; justify-content: space-between; margin-top: 16px; font: 500 12px/1 "Quicksand", sans-serif; }
+  .s1q-cc .rd b { font-weight: 700; }
+  .s1q-cc .segs { display: grid; grid-template-columns: repeat(5,1fr); gap: 4px; margin-top: 10px; }
+  .s1q-cc .segs i { height: 5px; border-radius: 3px; background: rgba(255,255,255,.3); }
+  .s1q-cc .segs i.f { background: #fff; }
+  .s1q-cc .bonus { margin-top: 16px; padding: 12px 12px 13px; border-radius: 12px; background: rgba(160,110,140,.32); }
+  .s1q-cc .bt { font: 700 11.5px/1 "Quicksand", sans-serif; letter-spacing: .05em; color: #f5a03b; }
+  .s1q-cc .bv { display: flex; gap: 12px; margin-top: 10px; font: 700 14px/1 "Quicksand", sans-serif; }
+  .s1q-cc .bv span, .s1q-act .ap span { display: inline-flex; align-items: center; gap: 5px; }
+  .s1q-cc .bv img, .s1q-act .ap img { width: 20px; height: auto; border: 0; border-radius: 0; opacity: 1 !important; }
+  .s1q-act { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 1.5px solid #fff; border-radius: 14px; background: rgba(255,255,255,.1); }
+  .s1q-act .at { font: 700 14px/1 "Quicksand", sans-serif; }
+  .s1q-act .ap { display: flex; gap: 6px; margin-top: 10px; }
+  .s1q-act .ap span { padding: 4px 9px 4px 5px; border-radius: 999px; font: 700 12.5px/1 "Quicksand", sans-serif; }
+  .s1q-act .pc { background: #fff8dc; color: #8a5a12; }
+  .s1q-act .px { background: #fff; color: #3d2a7a; }
+  @media (prefers-reduced-motion: reduce) { .s1q-sheet, .s1q-dim { animation: none; } }
 </style>
 <template id="__bundler_thumbnail" data-bg-color="#3a1414">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
     <rect width="1200" height="800" fill="#3a1414"/>
     <text x="600" y="380" font-family="Georgia, serif" font-size="80" font-style="italic" fill="#ffffff" text-anchor="middle">ReadSG.</text>
-    <text x="600" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#d9b8b8" text-anchor="middle">BETTY GOH — DEEP DIVE</text>
+    <text x="600" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#d9b8b8" text-anchor="middle">BETTY GOH · DEEP DIVE</text>
   </svg>
 </template>
 </head>
@@ -65,12 +206,15 @@
         <a href="work.html" class="nav-drop-trigger">Work <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav-drop">
           <a href="work.html" class="nav-drop-all">All work <span class="arrow">→</span></a>
+          <a href="readsg-season-2.html">ReadSG Season 2.0</a>
           <a href="readsg-challenge.html">Growing a daily reading habit with the ReadSG Challenge.</a>
+          <a href="personality-quiz.html">Building a personality quiz feature for agencies.</a>
+          <a href="bulk-image-download.html">Letting agencies self-serve image downloads.</a>
 
 
           <a href="app-store-previews.html">Increasing app downloads with redesigned app store previews.</a>
           <a href="product-discovery.html">Enhancing product discovery for investors.</a>
-          <a href="design-system.html">Design System 2.0 — interface foundations.</a>
+          <a href="design-system.html">Design System 2.0: interface foundations.</a>
         </div>
       </div>
       <a href="side-quests.html">Side quests</a>
@@ -88,15 +232,15 @@
 <header class="cs-hero">
   <div class="wrap">
     <a class="back load-up" href="work.html" style="--ld:0ms">← All work</a>
-    <div style="text-align:center; margin-top:0"><span class="launched-pill">Launching on 6th Sept 2026</span></div>
-    <span class="cs-eyebrow load-up" style="--ld:60ms; margin-top:4px">CrowdTaskSG, National Library Board, 2026</span>
+    <div style="text-align:center; margin-top:0"><span class="launched-pill">Launched on 6th Sept 2026</span></div>
+    <span class="cs-eyebrow load-up" style="--ld:60ms; margin-top:4px">Part 1 · Season 1.0 · CrowdTaskSG, National Library Board</span>
     <h1 class="cs-title load-up" style="--ld:120ms">Growing a daily reading habit with the ReadSG Challenge</h1>
-    <p class="cs-lede load-up" style="--ld:200ms">The ReadSG Challenge is NLB's national reading initiative that invites Singaporeans to rediscover the joy of reading through a simple daily reading habit. All it takes is 15 minutes a day to build a reading habit — that's about the time between three MRT stops, waiting for your bus, or enjoying your morning coffee. Small moments add up to big stories.</p>
+    <p class="cs-lede load-up" style="--ld:200ms">The ReadSG Challenge is NLB's national reading initiative that invites Singaporeans to rediscover the joy of reading through a simple daily reading habit. All it takes is 15 minutes a day to build a reading habit. That's about the time between three MRT stops, waiting for your bus, or enjoying your morning coffee. Small moments add up to big stories.</p>
     <div class="load-up" style="--ld:240ms;display:none;justify-content:center;margin-top:24px;margin-bottom:24px" data-hidden-section="visit-button"><a class="visit-btn" href="https://www.crowdtask.gov.sg/quest/readsg-challenge" target="_blank" rel="noopener">Visit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5"/></svg></a></div>
 
     <div class="cs-meta load-up" style="--ld:280ms">
       <div class="m"><span class="k">Timeline</span><span class="v">Jun – Aug 2026</span></div>
-      <div class="m"><span class="k">Team</span><span class="v">1 PM, 1 SWE, 1 UX</span></div>
+      <div class="m"><span class="k">Team</span><span class="v">1 PM · 1 SWE · 1 Designer (myself)</span></div>
       <div class="m"><span class="k">Tools</span><span class="v">Figma · Claude</span></div>
     </div>
     <img src="assets/readsg-cover.png" alt="ReadSG Challenge quest page" class="cs-cover-slot load-up" style="--ld:340ms" decoding="async" />
@@ -107,7 +251,7 @@
   <section class="cs-section reveal" style="padding-bottom:0">
     <div class="cs-label"><span class="dot"></span>Problem statement</div>
     <div class="cs-prose">
-      <p>In the busyness of daily life, reading can easily become an occasional activity rather than a consistent habit. While NLB's Read for Books campaign sees strong participation, encouraging adults to sustain daily reading — and remain engaged beyond the campaign period — remains a challenge.</p>
+      <p>In the busyness of daily life, reading can easily become an occasional activity rather than a consistent habit. While NLB's Read for Books campaign sees strong participation, encouraging adults to sustain daily reading, and remain engaged beyond the campaign period, remains a challenge.</p>
       <p>From a platform perspective, this presented an opportunity to explore how CrowdTaskSG could go beyond driving one-off campaign participation and help encourage sustained reading behaviours and longer-term engagement with NLB programmes.</p>
     </div>
   </section>
@@ -205,7 +349,7 @@
   <section class="cs-section reveal">
     <div class="cs-label"><span class="dot"></span>Process</div>
     <div class="cs-prose">
-      <p>To align the team early, we used <strong>Claude</strong> to co-work our way from idea to something clickable — generating a JSX prototype first, then an HTML build we could put in front of stakeholders in days instead of weeks.</p>
+      <p>To align the team early, we used <strong>Claude</strong> to co-work our way from idea to something clickable, generating a JSX prototype first, then an HTML build we could put in front of stakeholders in days instead of weeks.</p>
       <p>The prototype showcased the <strong>full vision of the CrowdTaskSG platform</strong>, not just the next sprint. From there we worked backwards, deciding which features were realistic to deliver for the <strong>NLB launch</strong> and which belonged in later phases.</p>
     </div>
   </section>
@@ -213,21 +357,140 @@
   <section class="cs-section reveal" style="border-top:none;padding-top:0">
     <div class="cs-label"><span class="dot"></span>Prototype</div>
     <div class="cs-prose">
-      <p>This prototype was built in Claude Cowork as part of a vision exercise — envisioning the end goal and future state of CrowdTaskSG, and the platform capabilities we would want to build to get there. The ReadSG Challenge quest page came out of that exercise: a way to make the direction tangible rather than described.</p>
+      <p>This prototype was built in Claude Cowork as part of a vision exercise, envisioning the end goal and future state of CrowdTaskSG, and the platform capabilities we would want to build to get there. The ReadSG Challenge quest page came out of that exercise: a way to make the direction tangible rather than described.</p>
     </div>
   </section>
 
   <section class="cs-section reveal" style="display:block;padding-top:0">
     <figure style="display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0">
       <iframe src="prototypes/readsg-quest-page.html" title="ReadSG Challenge quest page prototype" loading="lazy" style="width:100%;max-width:430px;height:min(620px,72vh);border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
-      <figcaption style="font-size:.85rem;opacity:.7">Live prototype — scroll and tap inside the frame.</figcaption>
+      <figcaption style="font-size:.85rem;opacity:.7">Live prototype: scroll and tap inside the frame.</figcaption>
     </figure>
   </section>
 
   <section class="cs-section reveal">
     <div class="cs-label"><span class="dot"></span>Solution</div>
     <div class="cs-prose">
+      <p>This is the Season 1 quest page as it is live now.</p>
+
     </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block;padding-top:0;border-top:none">
+    <div class="s1q-wrap">
+        <div class="s1q-phone">
+          <div class="s1q-scroll" tabindex="0" aria-label="ReadSG Challenge quest page, Season 1. Scroll to see the whole page.">
+            <div class="s1q">
+              <div class="s1q-status"><span>9:41</span><svg width="58" height="12" viewBox="0 0 58 12" aria-hidden="true"><g fill="#111"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M27 4.5a8 8 0 0 1 10 0l-1.3 1.4a6 6 0 0 0-7.4 0zm2.4 2.6a4.5 4.5 0 0 1 5.2 0L32 10z"/><rect x="40" y="1" width="16" height="10" rx="3" fill="none" stroke="#111" stroke-width="1.2"/><rect x="42" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+              <div class="s1q-mast"><img src="assets/s1-lion.webp" alt=""><div>A Singapore Government Agency Website. Beware of government impersonation scams.<span>How to identify &#8964;</span></div></div>
+              <div class="s1q-head">
+                <div class="s1q-logo"><img src="assets/s1-ctlogo.webp" alt=""><div><small>GOVTECH</small><b>CrowdTaskSG</b></div></div>
+                <div class="s1q-icons" aria-hidden="true">
+                  <svg width="20" height="22" viewBox="0 0 20 22"><path fill="currentColor" d="M10 0a1.6 1.6 0 0 1 1.6 1.6v.6A7 7 0 0 1 17 9v5l2.2 2.6c.5.6.1 1.4-.7 1.4H1.5c-.8 0-1.2-.8-.7-1.4L3 14V9a7 7 0 0 1 5.4-6.8v-.6A1.6 1.6 0 0 1 10 0zm-2.6 19h5.2a2.6 2.6 0 0 1-5.2 0z"/></svg>
+                  <svg width="22" height="18" viewBox="0 0 22 18"><g fill="currentColor"><rect width="22" height="3" rx="1.5"/><rect y="7.5" width="22" height="3" rx="1.5"/><rect y="15" width="22" height="3" rx="1.5"/></g></svg>
+                </div>
+              </div>
+              <div class="s1q-banner"><img src="assets/s1-banner.webp" alt=""></div>
+              <div class="s1q-card">
+                <img class="s1q-circle" src="assets/s1-rsgcircle.webp" alt="ReadSG Challenge logo">
+                <div class="h">ReadSG Challenge</div>
+                <div class="d">Read more, Be more. Read at least 15 minutes a day and help make daily reading a habit across Singapore.</div>
+                <span class="s1q-btn fill">Log my reading today</span><br>
+                <span class="s1q-btn line">Learn more</span>
+              </div>
+              <div class="s1q-stats">
+                <div class="s1q-stat"><img src="assets/s1-ppl.webp" alt=""><b>24,473,685</b><span>mins read together</span></div>
+                <div class="s1q-stat"><img src="assets/s1-person.webp" alt=""><b>435</b><span>mins read by you</span></div>
+                <div class="s1q-stat"><img src="assets/s1-book.webp" alt=""><b>0</b><span>reading sessions this month</span></div>
+                <div class="s1q-stat y"><div class="s1q-moon"></div><em>You are</em><strong>Kulfi</strong><svg width="10" height="18" viewBox="0 0 10 18" aria-hidden="true"><path d="M1.5 1.5 8.5 9l-7 7.5" fill="none" stroke="#d67930" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="s1q-sec">
+                <div class="h">All missions (2)</div>
+                <div class="s">Complete activities to finish missions and earn bonus rewards.</div>
+                <div class="s1q-ms">
+                  <button type="button" class="s1q-m s1q-open" data-sheet="m1" aria-haspopup="dialog"><img src="assets/s1-ring.webp" alt=""><div class="t">Read 15 Mins for 15 Sessions</div><div class="meta">3 cycles &bull; 1 activity</div><div class="row"><span>PROGRESS</span><span>9/15</span></div><div class="s1q-bar"><i style="width:60%"></i></div></button>
+                  <div class="s1q-m lock"><img src="assets/s1-tile.webp" alt=""><div class="t">Keep Reading: Make It a Habit</div><div class="meta">1 activity</div><div class="row"><span>PROGRESS</span><span>0/15</span></div><div class="s1q-bar"><i style="width:0"></i></div><div class="s1q-lock"><img src="assets/s1-lock.webp" alt="">Complete the first mission to unlock</div></div>
+                </div>
+              </div>
+              <div class="s1q-sec">
+                <div class="h">Tasks available (6)</div>
+                <div class="s1q-tools">
+                  <span class="s1q-tool"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M1 1h12L8.4 7v5L5.6 13.5V7z"/></svg>Filter</span>
+                  <span class="s1q-tool"><svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0l4.5 5h-9zM5 14 .5 9h9z"/></svg>Sort</span>
+                </div>
+                <div class="s1q-task">
+                  <div class="s1q-kind"><img src="assets/s1-pin.webp" alt="">TASK</div>
+                  <span class="s1q-rib">CLOSING IN 3 DAYS</span>
+                  <span class="s1q-chip">Others</span>
+                  <div class="t">Visit the Kobo x NLB Sit-n-Read Node at City Square Mall!</div>
+                  <div class="s1q-rw"><span><img src="assets/s1-coin.webp" alt="">40 COINS</span><i></i><span><img src="assets/s1-xp.webp" alt="">100 XP</span></div>
+                  <div class="s1q-resp"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g fill="#0b2250"><circle cx="6" cy="3.5" r="3"/><circle cx="14" cy="3.5" r="3"/><path d="M0 13c0-3 2.5-5 6-5s6 2 6 5zM10 13c.3-2.4 1.7-4.2 4-4.8 3 .3 5.6 2 6 4.8z"/></g></svg>241 / 5,000 responses collected</div>
+                  <div class="s1q-track"><i style="width:4.8%"></i></div>
+                  <div class="s1q-end">End date: 31 Dec 2026</div>
+                </div>
+                <div class="s1q-task">
+                  <div class="s1q-kind"><img src="assets/s1-pin.webp" alt="">TASK</div>
+                  <span class="s1q-rib">CLOSING IN 3 DAYS</span>
+                  <span class="s1q-chip">Others</span>
+                  <div class="t">Visit the Sci-Fi Pop-Up Library at Parkway Parade!</div>
+                  <div class="s1q-rw"><span><img src="assets/s1-coin.webp" alt="">40 COINS</span><i></i><span><img src="assets/s1-xp.webp" alt="">100 XP</span></div>
+                  <div class="s1q-end">End date: 31 Dec 2026</div>
+                </div>
+                <div class="s1q-pages">
+                  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#b9bcc3"/><path d="M15 8l-5 5 5 5M10 13h8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Page</span><span class="s1q-sel">01 <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="#0b2250"/></svg></span><span>of 2</span>
+                  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#0b2250"/><path d="M11 8l5 5-5 5M16 13H8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div class="s1q-foot">
+                <div class="lg"><img src="assets/s1-ctlogo.webp" alt=""><div><small>GOVTECH</small><b>CrowdTaskSG</b></div></div>
+                <div class="l1"><div>About Us</div><div>FAQ</div><div>Contact Us &#8599;</div><div>For Public Officers</div></div>
+                <div class="l2"><div>Terms of Use</div><div>Privacy Statement</div><div>Report Vulnerability &#8599;</div></div>
+                <div class="fine">Developed by Government Digital Products<br>A Division of Government Technology Agency</div>
+                <div class="fine" style="margin-top:20px">In support of</div>
+                <div class="sgt"><em>SG</em>TOGETHER</div>
+                <div class="fine">Last updated on 17 Dec 2026<br>&copy; 2026 Government of Singapore</div>
+              </div>
+            </div>
+          </div>
+          <div class="s1q-sheet-wrap" data-sheet-wrap="m1" hidden>
+            <div class="s1q-dim" data-close></div>
+            <div class="s1q-sheet" role="dialog" aria-modal="true" aria-label="Read 15 Mins for 15 Sessions">
+              <div class="s1q-grab"></div>
+              <div class="s1q-sh-top"><img src="assets/s1-ring.webp" alt=""><button type="button" class="s1q-x" data-close aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+              <div class="s1q-sh-t">Read 15 Mins for 15 Sessions</div>
+              <div class="s1q-tabs" role="tablist">
+                <button type="button" role="tab" data-tab="about" aria-selected="false">About</button>
+                <button type="button" role="tab" data-tab="progress" aria-selected="true">Progress</button>
+                <button type="button" role="tab" data-tab="activities" aria-selected="false">Activities</button>
+              </div>
+              <div class="s1q-panes">
+                <div class="s1q-pane" data-pane="about" hidden>
+                  <div class="s1q-ab">Turn 15 minutes into a daily reading habit. Log one reading session per day and unlock bonus rewards.</div>
+                  <div class="s1q-ab">Every 5 sessions completes a cycle. Complete all 3 cycles to finish this mission.</div>
+                  <div class="s1q-ab">Come back each day to keep progressing. Once you complete all 3 cycles, the next mission will unlock the next day.</div>
+                  <div class="s1q-ab b">Complete this mission by 7 October 2026 for a chance to win a Kobo Clara Colour e-reader in our lucky draw*!</div>
+                  <div class="s1q-ab b">*Terms &amp; Conditions apply.</div>
+                </div>
+                <div class="s1q-pane" data-pane="progress">
+                  <div class="s1q-cyc"><svg class="s1q-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="9" stroke-dasharray="96.7 8" stroke-dashoffset="0" transform="rotate(-87 60 60)"/><circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="96.7 8 96.7 112.7" transform="rotate(-87 60 60)"/></svg><div class="c"><span>CYCLE</span><b>2/3</b></div></div>
+                  <div class="s1q-chips"><span class="ch done">&#10003; Cycle 1</span><span class="ch on">Cycle 2</span><span class="ch lk"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1" y="5" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> Cycle 3</span></div>
+                  <div class="s1q-cc">
+                    <div class="h2">Cycle 2</div>
+                    <div class="rd"><span>Readings</span><b>4/5</b></div>
+                    <div class="segs"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+                    <div class="bonus"><div class="bt">BONUS REWARDS</div><div class="bv"><span><img src="assets/s1-coin.webp" alt="">20 coins</span><span><img src="assets/s1-xp.webp" alt="">100 XP</span></div></div>
+                  </div>
+                </div>
+                <div class="s1q-pane" data-pane="activities" hidden>
+                  <div class="s1q-act"><div><div class="at">Daily Reading Log</div><div class="ap"><span class="pc"><img src="assets/s1-coin.webp" alt="">+20</span><span class="px"><img src="assets/s1-xp.webp" alt="">+100</span></div></div><svg width="10" height="18" viewBox="0 0 10 18" aria-hidden="true"><path d="M1.5 1.5 8.5 9l-7 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="s1q-hint">Scroll inside the phone, and tap the mission to open it.</p>
+      </div>
   </section>
 
   <section class="cs-section reveal" style="display:block;padding-top:0;border-top:none">
@@ -240,18 +503,18 @@
           </div>
         <figure class="sol-media"><img decoding="async" src="assets/nlb-missions.png" alt="ReadSG Challenge quest page showing stats and the All missions card grid" loading="lazy" /></figure>
         <div class="sol-copy" style="display:none">
-          <p class="sol-body"><strong>Design approach:</strong> A scannable 2-column card grid. Each card is designed to answer three questions at a glance — what is this, how far along am I, and what do I get for finishing. I used visual cues rather than text to communicate status fast: a circular progress ring wrapped around the icon for habit-style objectives, a map-pin badge for location-based ones, and a lock icon for anything not yet unlocked. A linear progress bar and reward line sit at the bottom of every card so comparison across objectives is consistent regardless of type.</p>
+          <p class="sol-body"><strong>Design approach:</strong> A scannable 2-column card grid. Each card is designed to answer three questions at a glance: what is this, how far along am I, and what do I get for finishing. I used visual cues rather than text to communicate status fast: a circular progress ring wrapped around the icon for habit-style objectives, a map-pin badge for location-based ones, and a lock icon for anything not yet unlocked. A linear progress bar and reward line sit at the bottom of every card so comparison across objectives is consistent regardless of type.</p>
         </div>
       </div>
       <div class="sol">
         <div class="sol-copy">
           <span class="sol-num">02</span>
           <h3 class="sol-title">Objective bottom sheet</h3>
-          <p class="sol-body">Once a user taps into an objective, they need more depth (why should I care, what's my progress, what do I need to do) without leaving their place in the quest flow. A full page navigation would break momentum, so I used a bottom sheet — a lightweight modal that keeps context of what triggered it.</p>
+          <p class="sol-body">Once a user taps into an objective, they need more depth (why should I care, what's my progress, what do I need to do) without leaving their place in the quest flow. A full page navigation would break momentum, so I used a bottom sheet, a lightweight modal that keeps context of what triggered it.</p>
           </div>
-        <figure class="sol-media"><img decoding="async" src="assets/nlb-bottom-sheet.png" alt="Objective bottom sheet — Progress tab across three cycle states" loading="lazy" /></figure>
+        <figure class="sol-media"><img decoding="async" src="assets/nlb-bottom-sheet.png" alt="Objective bottom sheet: Progress tab across three cycle states" loading="lazy" /></figure>
         <div class="sol-copy" style="display:none">
-          <p class="sol-body"><strong>Design approach:</strong> One reusable sheet component serves both objective types, with the same shell (gradient header, close affordance, tabbed body) but different content underneath — this keeps the interaction pattern predictable across the whole quest experience even as content varies. I split the content into tabs (About / Progress / Activities, or About / Activities for map objectives) because these represent genuinely different user intents: understanding the challenge, checking status, and taking action. Defaulting to the Progress tab for recurring objectives and Activities for map objectives reflects what returning users actually want first — habit-trackers check their streak, explorers check what's left to do.</p>
+          <p class="sol-body"><strong>Design approach:</strong> One reusable sheet component serves both objective types, with the same shell (gradient header, close affordance, tabbed body) but different content underneath. This keeps the interaction pattern predictable across the whole quest experience even as content varies. I split the content into tabs (About / Progress / Activities, or About / Activities for map objectives) because these represent genuinely different user intents: understanding the challenge, checking status, and taking action. Defaulting to the Progress tab for recurring objectives and Activities for map objectives reflects what returning users actually want first: habit-trackers check their streak, explorers check what's left to do.</p>
         </div>
       </div>
       <div class="sol">
@@ -260,7 +523,7 @@
           <h3 class="sol-title">Different types of cycles</h3>
           <p class="sol-body">How cycles with an end date vs. cycles without an end date differ.</p>
         </div>
-        <figure class="sol-media"><img decoding="async" src="assets/nlb-cycles.png" alt="Cycle states — locked upcoming cycle and an active cycle with progress and bonus rewards" loading="lazy" /></figure>
+        <figure class="sol-media"><img decoding="async" src="assets/nlb-cycles.png" alt="Cycle states: locked upcoming cycle and an active cycle with progress and bonus rewards" loading="lazy" /></figure>
       </div>
     </div>
   </section>
@@ -271,10 +534,17 @@
       <ul>
         <li><strong>Designing the vision first made scoping easier.</strong> Once the team could see the full platform in a clickable prototype, deciding what to cut for the NLB launch became a conversation about sequence rather than a debate about value.</li>
         <li><strong>Prototypes move stakeholders faster than decks.</strong> Putting something tappable in front of NLB surfaced real questions in one session that written specs had left ambiguous for weeks.</li>
-        <li><strong>Speed isn't the same as thinking it through.</strong> Claude got us to a working prototype fast, but it only builds the happy path — the empty, locked, expired and error states still had to be reasoned through and designed by hand. The time saved on building went straight into edge cases.</li>
+        <li><strong>Speed isn't the same as thinking it through.</strong> Claude got us to a working prototype fast, but it only builds the happy path. The empty, locked, expired and error states still had to be reasoned through and designed by hand. The time saved on building went straight into edge cases.</li>
 
       </ul>
     </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block;padding-top:48px;padding-bottom:48px">
+    <a class="cs-next" href="readsg-season-2.html">
+      <div><small>What came next &middot; Part 2</small><b>ReadSG Season 2.0</b><span class="d">Readers signed up but didn&rsquo;t keep reading. Season 2 gives them a simple weekly goal.</span></div>
+      <span class="arr" aria-hidden="true">&rarr;</span>
+    </a>
   </section>
 </main>
 
@@ -323,5 +593,14 @@
 </script>
 <script>(function(){function mark(i){i.classList.add("ld")}document.querySelectorAll("img.case-slot,img.cs-cover-slot,.sol-media img,.cs-figure img").forEach(function(i){if(i.complete&&i.naturalWidth)mark(i);else i.addEventListener("load",function(){mark(i)},{once:true});i.addEventListener("error",function(){mark(i)},{once:true})})})();</script>
 <script src="project-gate.js"></script>
+<script>
+(function(){document.querySelectorAll('.s1q-phone').forEach(function(ph){var last=null;
+function close(){ph.querySelectorAll('[data-sheet-wrap]').forEach(function(w){w.hidden=true;});if(last){last.focus();last=null;}}
+ph.querySelectorAll('.s1q-open').forEach(function(b){b.addEventListener('click',function(){var w=ph.querySelector('[data-sheet-wrap="'+b.dataset.sheet+'"]');if(!w)return;last=b;w.hidden=false;var t=w.querySelector('[data-tab="progress"]');if(t)t.click();var x=w.querySelector('.s1q-x');if(x)x.focus();});});
+ph.querySelectorAll('[data-close]').forEach(function(c){c.addEventListener('click',close);});
+ph.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ph.querySelectorAll('.s1q-tabs').forEach(function(tl){var tabs=tl.querySelectorAll('[data-tab]');var sheet=tl.closest('.s1q-sheet');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);});sheet.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab;});sheet.querySelector('.s1q-panes').scrollTop=0;});});});
+});})();
+</script>
 </body>
 </html>
