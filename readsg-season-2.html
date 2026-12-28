@@ -278,6 +278,17 @@
   .cs-next b { display: block; font-family: var(--font-head); font-weight: 500; font-size: clamp(18px,2vw,22px); }
   .cs-next span.d { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-soft); }
   .cs-next .arr { flex: none; font-size: 22px; }
+  .cs-prose .ps-head { margin: 0 0 20px; font-family: var(--font-head); font-weight: 500; font-size: clamp(19px, 1.9vw, 24px); line-height: 1.25; letter-spacing: -0.015em; color: var(--ink); max-width: none; text-wrap: balance; }
+  .ps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 18px); }
+  .ps-card { border: 1px solid var(--line); border-radius: 16px; background: var(--surface, var(--bg-2)); padding: clamp(18px, 2vw, 24px); display: flex; flex-direction: column; gap: 8px; }
+  .ps-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-press); }
+  .ps-title { display: flex; gap: 8px; font-family: var(--font-head); font-weight: 500; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.3; color: var(--ink); text-wrap: pretty; }
+  .ps-title span { flex: none; font-variant-numeric: tabular-nums; }
+  .ps-stat { padding-left: 22px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+  .cs-prose .ps-mhead { margin: clamp(28px, 3.5vw, 40px) 0 12px; font-family: var(--font-head); font-weight: 500; font-size: clamp(18px, 1.7vw, 22px); color: var(--ink); }
+  .ps-missions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+  .ps-missions img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; opacity: 1 !important; }
+  @media (max-width: 700px) { .ps-grid, .ps-missions { grid-template-columns: 1fr; } .ps-missions img { max-width: 420px; } }
 </style>
 <template id="__bundler_thumbnail" data-bg-color="#3a1414">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
@@ -339,19 +350,21 @@
 </header>
 
 <main class="wrap">
-  <section class="cs-section reveal">
-    <div class="cs-label"><span class="dot"></span>Problem statement</div>
-    <div class="cs-prose">
-      <p>Readers signed up, but they didn't keep reading.</p>
-      <div class="ps-hero">
-        <p class="ps-num">33% <span class="ps-arrow" aria-hidden="true">→</span><span class="sr-only"> to </span> <em>18%</em></p>
-        <p class="ps-lbl">readers logging on 3 or more days a week, in the first four weeks</p>
+  <section class="cs-section reveal" style="display:block">
+    <div class="cs-label" style="position:static;margin-bottom:16px"><span class="dot"></span>Problem statement</div>
+    <div class="cs-prose" style="max-width:none;min-width:0">
+      <div class="ps-head">Users drop off, and nothing hooks them back to read daily.</div>
+      <div class="ps-grid">
+        <div class="ps-card"><div class="ps-tag">Mechanic</div><div class="ps-title"><span>1.</span>Current missions don&rsquo;t encourage daily reading.</div><div class="ps-stat">The share of new readers who logged their first session fell from 68% to 8%.</div></div>
+        <div class="ps-card"><div class="ps-tag">Motivation</div><div class="ps-title"><span>2.</span>Missions don&rsquo;t feel exciting, so retention drops every week.</div><div class="ps-stat">The share of readers logging 3 or more days a week fell from 33% to 9%.</div></div>
+        <div class="ps-card"><div class="ps-tag">Usability</div><div class="ps-title"><span>3.</span>Users don&rsquo;t know where to log their daily reading, and it takes too many steps.</div></div>
+        <div class="ps-card"><div class="ps-tag">Motivation</div><div class="ps-title"><span>4.</span>Ang Ku Kueh and Tang Yuan readers are dropping off fast.</div></div>
       </div>
-      <ol class="ps-list">
-        <li><strong>There was no weekly goal.</strong> Season 1 missions were just a count of reading days, at any pace. Readers could log any time, so there was no reason to read this week instead of later.</li>
-        <li><strong>Logging didn't feel rewarding.</strong> Nothing happened when you logged, so there was little reason to come back.</li>
-        <li><strong>Logging was hard to find.</strong> Readers didn't know where to log, and it took too many steps.</li>
-      </ol>
+      <div class="ps-mhead">Season 1 has two missions. Neither is a streak.</div>
+      <div class="ps-missions">
+        <img src="assets/s1-mission-1.webp" width="822" height="805" loading="lazy" decoding="async" alt="Mission 1, Read 15 mins for 15 sessions: 5 reading days done 3 times at any pace, with coins that increase each cycle. A count goal with 3 stages.">
+        <img src="assets/s1-mission-2.webp" width="819" height="804" loading="lazy" decoding="async" alt="Mission 2, Keep reading, make it a habit: 15 reading days that repeat forever at any pace, with the same coins every cycle. A repeating count goal.">
+      </div>
     </div>
   </section>
 
