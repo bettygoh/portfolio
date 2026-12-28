@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Side quests — abide.clo — Betty Goh</title>
+<title>Side quests: abide.clo | Betty Goh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..700&display=swap" rel="stylesheet" />
@@ -23,8 +23,8 @@
 /* ---- Instagram profile + photo grid ---- */
 .igp{max-width:880px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(22px,3vw,32px)}
 .igp-head{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);flex-wrap:wrap}
-.igp-av{position:relative;flex:0 0 auto;width:clamp(72px,9vw,96px);aspect-ratio:1;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34);text-decoration:none}
-.igp-av-in{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface);border:3px solid var(--bg);font-family:var(--font-head);font-weight:500;font-size:clamp(26px,3vw,34px);color:var(--ink);letter-spacing:-.02em}
+.igp-av{position:relative;flex:0 0 auto;width:clamp(96px,12vw,128px);aspect-ratio:1;border-radius:50%;padding:0;background:none;text-decoration:none}
+.igp-av-in{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface);border:0;font-family:var(--font-head);font-weight:500;font-size:clamp(26px,3vw,34px);color:var(--ink);letter-spacing:-.02em}
 .igp-av-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .igp-id{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 220px}
 .igp-handle{font-family:var(--font-head);font-weight:500;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
@@ -41,7 +41,15 @@
 .igp-ov{position:absolute;inset:0;z-index:2;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.32);opacity:0;transition:opacity .35s var(--ease)}
 .igp-tile:hover .igp-ov,.igp-tile:focus-visible .igp-ov{opacity:1}
 .igp-tile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.igp-foot{display:flex;justify-content:center}
+.ab-made{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,16px)}
+.ab-item{padding:clamp(16px,1.8vw,20px);border:1px solid var(--line);border-radius:16px;background:var(--bg-2)}
+.ab-k{display:block;font-family:var(--font-head);font-weight:500;font-size:16px;color:var(--ink);margin-bottom:6px}
+.ab-item p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-soft);text-wrap:pretty}
+@media (max-width:640px){.ab-made{grid-template-columns:1fr;gap:8px}.ab-item{padding:14px 16px}}
+.igp-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:28px 12px 10px;font-size:13px;line-height:1.3;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0));opacity:0;transform:translateY(6px);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none}
+.igp-tile:hover .igp-cap,.igp-tile:focus-visible .igp-cap{opacity:1;transform:none}
+.igp-tile:hover .igp-ov,.igp-tile:focus-visible .igp-ov{opacity:0}
+@media (hover:none){.igp-cap{display:none}}
 @media (prefers-reduced-motion:no-preference){.igp-tile img{transition:transform .8s var(--ease)}.igp-tile:hover img{transform:scale(1.04)}}
 @media (max-width:560px){.igp-grid{border-radius:12px}.igp-actions{width:100%}.igp-btn{flex:1 1 auto;justify-content:center}}
 </style>
@@ -52,7 +60,7 @@
     <rect x="600" y="230" width="160" height="150" rx="14" fill="#E86AA6" opacity="0.5"/>
     <circle cx="500" cy="320" r="34" fill="#3A6DF0" opacity="0.5"/>
     <text x="600" y="560" font-family="Georgia, serif" font-size="92" font-style="italic" fill="#ffffff" text-anchor="middle">Side quests.</text>
-    <text x="600" y="620" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#8a90a0" text-anchor="middle">BETTY GOH — PHOTOGRAPHY</text>
+    <text x="600" y="620" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#8a90a0" text-anchor="middle">BETTY GOH · PHOTOGRAPHY</text>
   </svg>
 </template>
 </head>
@@ -68,12 +76,15 @@
         <a href="work.html" class="nav-drop-trigger">Work <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav-drop">
           <a href="work.html" class="nav-drop-all">All work <span class="arrow">→</span></a>
+          <a href="readsg-season-2.html">ReadSG Season 2.0</a>
           <a href="readsg-challenge.html">Growing a daily reading habit with the ReadSG Challenge.</a>
+          <a href="personality-quiz.html">Building a personality quiz feature for agencies.</a>
+          <a href="bulk-image-download.html">Letting agencies self-serve image downloads.</a>
 
 
           <a href="app-store-previews.html">Increasing app downloads with redesigned app store previews.</a>
           <a href="product-discovery.html">Enhancing product discovery for investors.</a>
-          <a href="design-system.html">Design System 2.0 — interface foundations.</a>
+          <a href="design-system.html">Design System 2.0: interface foundations.</a>
         </div>
       </div>
       <a href="side-quests.html">Side quests</a>
@@ -93,7 +104,7 @@
   <div class="wrap">
     <a class="back load-up" href="index.html" style="--ld:0ms">← Back home</a>
     <h1 class="load-up" style="--ld:80ms">Side <span class="em">quests</span></h1>
-    <p class="load-up" style="--ld:160ms">I started a Christian apparel brand inspired by scripture, with pieces made as everyday reminders to abide in Christ and remain in His Word.</p>
+    <p class="load-up" style="--ld:160ms">Outside of design, I run a small Christian apparel brand called abide.clo.</p>
   </div>
 </header>
 
@@ -105,7 +116,7 @@
     <div class="igp reveal" id="igFeed" data-feed="https://feeds.behold.so/fvN55ae12sOVk7Npjg3o">
       <div class="igp-head">
         <a class="igp-av" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram">
-          <span class="igp-av-in"><span aria-hidden="true">a</span><img src="assets/abide/avatar.jpg" alt="" onerror="this.remove()" /></span>
+          <span class="igp-av-in"><span aria-hidden="true">a</span><img src="assets/abide/avatar.jpg" alt="abide.clo logo" onerror="this.remove()" /></span>
         </a>
         <div class="igp-id">
           <a class="igp-handle" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener">@abide.clo</a>
@@ -116,14 +127,13 @@
         </div>
       </div>
       <div class="igp-grid">
-        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 1"><span class="igp-ph" aria-hidden="true">Photo 1</span><img src="assets/abide/ig-1.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
-        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 2"><span class="igp-ph" aria-hidden="true">Photo 2</span><img src="assets/abide/ig-2.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
-        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 3"><span class="igp-ph" aria-hidden="true">Photo 3</span><img src="assets/abide/ig-3.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
-        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 4"><span class="igp-ph" aria-hidden="true">Photo 4</span><img src="assets/abide/ig-4.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
-        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 5"><span class="igp-ph" aria-hidden="true">Photo 5</span><img src="assets/abide/ig-5.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
-        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 6"><span class="igp-ph" aria-hidden="true">Photo 6</span><img src="assets/abide/ig-6.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 1"><span class="igp-ph" aria-hidden="true">Photo 1</span><img src="assets/abide/ig-1.jpg" alt="Royal blue cap embroidered with my cup runneth over, resting on a deck chair" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span><span class="igp-cap">my cup runneth over cap</span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 2"><span class="igp-ph" aria-hidden="true">Photo 2</span><img src="assets/abide/ig-2.jpg" alt="Invite to the abide.clo pop-up at Lau Pa Sat, The Atrium, Sunday 20 December, 11am to 8pm" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span><span class="igp-cap">Lau Pa Sat pop-up, 20 Dec</span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 3"><span class="igp-ph" aria-hidden="true">Photo 3</span><img src="assets/abide/ig-3.jpg" alt="Black abide cap on the bonnet of a white car" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span><span class="igp-cap">abide cap in black</span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 4"><span class="igp-ph" aria-hidden="true">Photo 4</span><img src="assets/abide/ig-4.jpg" alt="Red abide cap, ABIDE 001, John 15:4" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span><span class="igp-cap">abide cap, John 15:4</span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 5"><span class="igp-ph" aria-hidden="true">Photo 5</span><img src="assets/abide/ig-5.jpg" alt="Christmas Market by the Sea poster: abide.clo with o.shaped and thebasicproduct at Little Island Brewing Co, Changi Village, Sunday 13 December 2026" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span><span class="igp-cap">Christmas Market by the Sea, 13 Dec</span></a>
+        <a class="igp-tile" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener" aria-label="abide.clo on Instagram, post 6"><span class="igp-ph" aria-hidden="true">Photo 6</span><img src="assets/abide/ig-6.jpg" alt="Brown cap embroidered with green pastures" loading="lazy" onerror="this.remove()" /><span class="igp-ov" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg></span><span class="igp-cap">green pastures cap</span></a>
       </div>
-      <div class="igp-foot"><a class="igp-btn" href="https://www.instagram.com/abide.clo/" target="_blank" rel="noopener">See more on Instagram ↗</a></div>
     </div>
   </div>
 </section>
@@ -230,6 +240,7 @@
         img.onerror = null; img.src = src; img.alt = '';
         if (p.permalink) tile.href = p.permalink;
         var cap = (p.prunedCaption || p.caption || '').trim();
+        var capEl = tile.querySelector('.igp-cap'); if (capEl) { var first = cap.split('\n')[0]; if (first) capEl.textContent = first.length > 48 ? first.slice(0, 46) + '…' : first; else capEl.remove(); }
         tile.setAttribute('aria-label', cap ? 'abide.clo on Instagram: ' + cap.slice(0, 120) : 'abide.clo on Instagram, post ' + (i + 1));
       });
     }).catch(function () {});

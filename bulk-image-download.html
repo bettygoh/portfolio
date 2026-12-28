@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Reducing agency image-export time on CrowdTaskSG — Betty Goh</title>
+<title>Letting agencies self-serve image downloads on CrowdTaskSG | Betty Goh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..700&display=swap" rel="stylesheet" />
@@ -29,12 +29,231 @@
 
   img.case-slot, img.cs-cover-slot, .sol-media img, .cs-figure img { opacity: 0; transition: opacity .5s ease; }
   img.case-slot.ld, img.cs-cover-slot.ld, .sol-media img.ld, .cs-figure img.ld { opacity: 1; }
+  /* ---- Case study blocks ---- */
+  .h4 { margin: 0 0 6px; font-family: var(--font-head); font-weight: 500; font-size: 1.05rem; color: var(--ink); }
+  .stack { display: flex; flex-direction: column; gap: 20px; }
+  .stack ul { margin: 0; padding-left: 1.1em; }
+  .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2vw, 24px); }
+  .metric { border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; background: var(--bg-2); }
+  .metric b { display: block; font-family: var(--font-head); font-weight: 500; font-size: 1.05rem; color: var(--ink); margin-bottom: 4px; }
+  .metric p { margin: 0; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+  .hmw { margin: 0; padding: clamp(20px, 2.4vw, 28px); border-left: 3px solid var(--accent); background: var(--bg-2); border-radius: 0 16px 16px 0; font-family: var(--font-head); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+  .sol-list { display: flex; flex-direction: column; gap: clamp(48px, 6vw, 88px); }
+  .sol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .sol:nth-child(even) { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }
+  .sol:nth-child(even) .sol-media { order: -1; }
+  .sol-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sol-num { font-family: var(--font-head); font-weight: 500; font-size: 13px; letter-spacing: 0.14em; color: var(--accent-press); }
+  .sol-title { font-family: var(--font-head); font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.18; letter-spacing: -0.01em; margin: 0; color: var(--ink); }
+  .sol-body { margin: 0; color: var(--ink-soft); font-size: 17px; line-height: 1.6; max-width: 60ch; text-wrap: pretty; }
+  .sol-media { margin: 0; border: 1px solid var(--line); border-radius: clamp(14px, 1.6vw, 20px); background: var(--bg-2); overflow: hidden; padding: clamp(14px, 2vw, 22px); }
+  .sol-media img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .v1-mock { flex: 1; display: flex; flex-direction: column; background: #fff; border: 1px solid #c8ced6; border-radius: 4px; box-shadow: 0 8px 22px -12px rgba(0,0,0,.25); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color: #1b2733; }
+  .v1-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #d9dee5; font-size: 15px; font-weight: 600; }
+  .v1-h svg { flex: 0 0 auto; color: #3c4650; }
+  .v1-b { flex: 1; display: flex; flex-direction: column; padding: 16px 16px 18px; font-size: 13px; }
+  .v1-q { font-weight: 600; margin-bottom: 10px; }
+  .v1-r { display: flex; align-items: center; gap: 10px; padding: 3px 0; color: #3c4650; }
+  .v1-r i { flex: 0 0 14px; height: 14px; border-radius: 50%; border: 1.5px solid #8f98a3; box-sizing: border-box; }
+  .v1-r.on i { border: 4px solid #0a50f0; }
+  .v1-btns { display: flex; gap: 10px; margin-top: auto; padding-top: 16px; }
+  .v1-btn { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 4px; border: 1px solid #5b6672; font-size: 13.5px; }
+  .v1-btn.pri { background: #0a50f0; border-color: #0a50f0; color: #fff; }
+  .v1-s { font-size: 12px; color: #5b6672; margin-bottom: 8px; }
+  .ver-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+  .ver-col { display: flex; flex-direction: column; min-width: 0; }
+  @media (max-width: 700px) { .ver-grid { grid-template-columns: 1fr; } }
+  .sol-media .ver-lbl { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--ink-soft); }
+  .todo { background: color-mix(in oklab, #f5c518 30%, transparent); border-radius: 4px; padding: 0 4px; color: var(--ink); }
+  @media (max-width: 760px) {
+    .metric-grid { grid-template-columns: 1fr; }
+    .sol, .sol:nth-child(even) { grid-template-columns: 1fr; }
+    .sol:nth-child(even) .sol-media { order: 0; }
+    .sol-media { max-width: 320px; }
+  }
+  .ph-visual { margin: 0; display: grid; place-items: center; text-align: center; aspect-ratio: 16 / 9; padding: 24px; border: 1.5px dashed color-mix(in oklab, var(--ink) 22%, var(--line)); border-radius: clamp(14px, 1.6vw, 20px); background: var(--bg-2); color: var(--ink-soft); font-size: 14.5px; line-height: 1.5; }
+  .ph-visual b { display: block; font-family: var(--font-head); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .sol-media.ph-visual { border-style: dashed; }
+  @media (max-width: 760px) { .ph-visual { aspect-ratio: 4 / 3; } }
+  .bulk-sols .sol, .bulk-sols .sol:nth-child(even) { grid-template-columns: 1fr; max-width: 920px; }
+  .bulk-sols .sol:nth-child(even) .sol-media { order: 0; }
+  .tree { margin: 0; padding: clamp(18px, 2.2vw, 26px); border: 1px solid var(--line); border-radius: clamp(14px, 1.6vw, 20px); background: var(--bg-2); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); }
+  .tree h5 { margin: 0 0 10px; font-family: var(--font-head); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .tree ul { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 1px solid var(--line); }
+  .tree > div > ul { padding-left: 0; border-left: none; }
+  .tree li { position: relative; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.9; color: var(--ink); }
+  .tree ul ul li::before { content: ""; position: absolute; left: -18px; top: 0.95em; width: 12px; border-top: 1px solid var(--line); }
+  .tree .f { color: var(--ink-soft); }
+  .tree .ic { display: inline-block; width: 1.3em; }
+  @media (max-width: 760px) { .tree { grid-template-columns: 1fr; } }
+  .quote { margin: 8px 0 4px; padding: clamp(20px, 2.4vw, 28px) clamp(22px, 2.6vw, 32px); border-left: 3px solid var(--accent); background: var(--bg-2); border-radius: 0 16px 16px 0; }
+  .quote p { margin: 0 0 12px; font-family: var(--font-head); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+  .quote cite { font-style: normal; font-size: 14px; letter-spacing: .04em; color: var(--ink-soft); }
+  .bulk-sols .sol-body, .bulk-sols .sol-copy { max-width: none; width: 100%; }
+  /* ---- Sticky bar prototype (Solution 01) ---- */
+  .proto-track { position: relative; height: 160vh; }
+  .proto-pin { position: sticky; top: 96px; }
+  .proto-frame { position: relative; height: min(60vh, 540px); overflow: hidden; border: 1px solid var(--line); border-radius: clamp(14px, 1.6vw, 20px); background: #fff; }
+  .proto-frame img { display: block; width: 100%; height: auto; }
+  .proto-bar { position: sticky; top: 0; z-index: 2; background: #fff; transition: box-shadow .25s ease; }
+  .proto-bar.stuck { box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .35); }
+  .proto-hint { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--ink-soft); }
+  .proto-track.static { height: auto; }
+  .proto-track.static .proto-pin { position: static; }
+  .proto-track.static .proto-frame { overflow-y: auto; }
+  /* ---- Download images prototype ("Try it") ---- */
+  .dp { --dp-blue: #0a50f0; --dp-ink: #1b2733; --dp-soft: #5b6672; --dp-line: #d9dee5; --dp-red: #c62828; --dp-green: #1a7f37; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+  .dp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); }
+  .dp-controls .lbl { font-weight: 500; color: var(--ink); margin-right: 2px; }
+  .dp-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; cursor: pointer; }
+  .dp-chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .dp-selwrap { position: relative; display: inline-flex; align-items: center; }
+  .dp-sel { appearance: none; -webkit-appearance: none; padding-right: 34px; }
+  .dp-selwrap svg { position: absolute; right: 14px; pointer-events: none; color: var(--ink); }
+  .dp-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dp-frame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: clamp(14px, 1.6vw, 20px); background: #fff; color: var(--dp-ink); min-height: 470px; }
+  .dp-frame > img, .dp-bar img { display: block; width: 100%; height: auto; }
+  .dp-bar { position: relative; }
+  .dp-hot { position: absolute; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; border-radius: 4px; }
+  .dp-hot:hover, .dp-hot:focus-visible { outline: 2px solid var(--dp-blue); outline-offset: 2px; }
+  .dp-hot.is-disabled { cursor: not-allowed; background: rgba(255,255,255,.62); }
+  .dp-hot.is-disabled:hover { outline: none; }
+  .dp-dl { left: 78.72%; top: 57.9%; width: 14.51%; height: 30.53%; border-radius: 3px; mix-blend-mode: multiply; transition: background-color .15s ease, box-shadow .15s ease; }
+  .dp-dl:not(.is-disabled):hover { outline: none; background: rgba(17, 24, 39, .045); box-shadow: inset 0 0 0 1.5px #1f2a44; }
+  .dp-dl:focus-visible { outline: 2px solid var(--dp-blue); outline-offset: 2px; }
+  .dp-dl.is-disabled { mix-blend-mode: normal; }
+  .dp-info { left: 93.9%; top: 64%; width: 1.9%; height: 18%; border-radius: 50%; cursor: help; }
+  .dp-tip { position: absolute; z-index: 30; max-width: 260px; padding: 8px 10px; border-radius: 6px; background: #1b2733; color: #fff; font-size: 12.5px; line-height: 1.4; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s ease, transform .15s ease; }
+  .dp-tip.show { opacity: 1; transform: none; }
+  .dp-hint { position: absolute; z-index: 5; left: 50%; top: 12px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: rgba(10,80,240,.1); color: var(--dp-blue); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+  /* modal */
+  .dp-backdrop { position: absolute; inset: 0; z-index: 20; display: none; place-items: center; padding: 16px; background: rgba(27,39,51,.45); }
+  .dp-backdrop.open { display: grid; }
+  .dp-modal { width: min(440px, 100%); background: #fff; border-radius: 6px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); }
+  .dp-mh { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--dp-line); }
+  .dp-mh h4 { margin: 0; font-size: 16px; font-weight: 600; color: var(--dp-ink); }
+  .dp-x { width: 32px; height: 32px; border: 0; background: transparent; border-radius: 4px; font-size: 20px; line-height: 1; color: var(--dp-soft); cursor: pointer; }
+  .dp-x:hover { background: #f1f3f6; }
+  .dp-mb { padding: 16px 18px; font-size: 13.5px; color: var(--dp-ink); }
+  .dp-mb p { margin: 0 0 4px; }
+  .dp-sub { color: var(--dp-soft); font-size: 12.5px; margin-bottom: 14px !important; }
+  .dp-q { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 4px; border: 1px solid var(--dp-soft); border-radius: 50%; font-size: 10px; color: var(--dp-soft); cursor: help; vertical-align: 1px; background: none; padding: 0; }
+  .dp-range { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .dp-range input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--dp-line); border-radius: 4px; color: var(--dp-ink); background: #fff; }
+  .dp-range input:focus { outline: 2px solid var(--dp-blue); outline-offset: 0; border-color: var(--dp-blue); }
+  .dp-range input[aria-invalid="true"] { border-color: var(--dp-red); }
+  .dp-err { min-height: 18px; margin: 6px 0 0 !important; color: var(--dp-red); font-size: 12.5px; }
+  .dp-alert { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 4px; background: #fdecea; color: #8a1c1c; font-size: 12.5px; line-height: 1.45; }
+  .dp-alert.show { display: block; }
+  .dp-mf { display: flex; gap: 8px; padding: 0 18px 18px; }
+  .dp-btn { min-height: 36px; padding: 0 16px; border-radius: 4px; font: inherit; font-size: 13.5px; cursor: pointer; border: 1px solid var(--dp-blue); }
+  .dp-btn.primary { background: var(--dp-blue); color: #fff; }
+  .dp-btn.primary:disabled { background: #e4e7eb; border-color: #e4e7eb; color: #9aa3ad; cursor: not-allowed; }
+  .dp-btn.ghost { background: #fff; color: var(--dp-ink); border-color: var(--dp-line); }
+  /* toast */
+  .dp-toast { position: absolute; z-index: 25; right: 14px; top: 56px; width: min(270px, calc(100% - 28px)); padding: 10px 12px 12px 14px; border-radius: 2px; background: #fff; border-left: 4px solid #c8372d; box-shadow: 0 4px 16px -4px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.04); color: var(--dp-ink); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+  .dp-toast.show { opacity: 1; transform: none; pointer-events: auto; }
+  .dp-th { display: flex; align-items: flex-start; gap: 8px; }
+  .dp-th .ic { flex: 0 0 16px; height: 18px; display: grid; place-items: center; color: #c8372d; }
+  .dp-th b { flex: 1; font-size: 13px; font-weight: 700; line-height: 18px; color: #c8372d; }
+  .dp-tx { flex: 0 0 22px; height: 22px; margin: -2px -4px 0 0; display: grid; place-items: center; border: 0; border-radius: 4px; background: none; color: #3c4650; cursor: pointer; }
+  .dp-tx:hover { background: #f1f3f6; }
+  .dp-tx:focus-visible { outline: 2px solid var(--dp-blue); outline-offset: 1px; }
+  .dp-tb { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: #3c4650; }
+  .dp-tb a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  /* panel */
+  .dp-panel { position: absolute; z-index: 15; right: 16px; bottom: 16px; width: min(420px, calc(100% - 32px)); max-height: 264px; display: none; flex-direction: column; background: #fff; border: 1px solid var(--dp-line); border-radius: 6px; box-shadow: 0 14px 30px -18px rgba(0,0,0,.4); overflow: hidden; }
+  .dp-panel.open { display: flex; }
+  .dp-ph { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 11px 14px; border: 0; background: #f5f6f8; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--dp-ink); cursor: pointer; text-align: left; }
+  .dp-ph svg { transition: transform .2s ease; }
+  .dp-panel.collapsed .dp-ph svg { transform: rotate(180deg); }
+  .dp-list { list-style: none; margin: 0; padding: 4px 0; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .dp-panel.collapsed .dp-list { display: none; }
+  .dp-row { display: flex; align-items: center; gap: 10px; padding: 8px 14px; font-size: 13px; }
+  .dp-row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dp-ink); }
+  .dp-row .pct { font-size: 11.5px; color: var(--dp-soft); font-variant-numeric: tabular-nums; min-width: 30px; text-align: right; }
+  .dp-st { position: relative; flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center; border: 0; padding: 0; background: none; border-radius: 50%; }
+  button.dp-st { cursor: pointer; }
+  .dp-st .ring-bg { stroke: #e4e7eb; }
+  .dp-st .ring { stroke: var(--dp-blue); transition: stroke-dashoffset .2s linear; }
+  .dp-st .cancel { position: absolute; inset: 0; display: none; place-items: center; border-radius: 50%; background: #fff; color: var(--dp-ink); font-size: 15px; line-height: 1; }
+  button.dp-st:hover .cancel, button.dp-st:focus-visible .cancel { display: grid; }
+  button.dp-st:focus-visible { outline: 2px solid var(--dp-blue); outline-offset: 1px; }
+  .dp-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dp-note { margin: 12px 0 0; font-size: 14px; color: var(--ink-soft); text-align: center; }
+  @media (max-width: 560px) { .dp-frame { min-height: 420px; } .dp-hint { white-space: normal; text-align: center; width: 80%; } }
+  @media (prefers-reduced-motion: reduce) { .dp-tip, .dp-toast, .dp-ph svg, .dp-st .ring { transition: none; } }
+  /* keep case-study prose styles out of the prototype UI */
+  .cs-prose .dp .dp-frame p, .cs-prose .dp .dp-note { font-size: 13.5px; line-height: 1.45; margin: 0 0 4px; color: var(--dp-ink); }
+  .cs-prose .dp .dp-frame .dp-sub { color: var(--dp-soft); font-size: 12.5px; margin-bottom: 14px; }
+  .cs-prose .dp .dp-frame .dp-err { color: var(--dp-red); font-size: 12.5px; margin: 6px 0 0; min-height: 18px; }
+  .cs-prose .dp .dp-note { margin: 12px 0 0; font-size: 14px; color: var(--ink-soft); text-align: center; }
+  .cs-prose .dp ul.dp-list { margin: 0; padding: 4px 0; gap: 0; display: block; }
+  .cs-prose .dp .dp-panel.collapsed ul.dp-list { display: none; }
+  .cs-prose .dp li.dp-row { padding: 8px 14px; font-size: 13px; line-height: 1.3; color: var(--dp-ink); }
+  .cs-prose .dp li.dp-row::before { content: none; }
+  /* browser chrome + downloads */
+  .dp-chrome { position: relative; z-index: 16; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px 0 14px; background: #eef0f3; border-bottom: 1px solid var(--dp-line); }
+  .dp-dots { display: flex; gap: 6px; flex: 0 0 auto; }
+  .dp-dots i { display: block; width: 10px; height: 10px; border-radius: 50%; background: #d3d7dd; }
+  .dp-url { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: #fff; color: var(--dp-soft); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dp-dlbtn { position: relative; flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #3c4650; cursor: pointer; }
+  .dp-dlbtn:hover, .dp-dlbtn[aria-expanded="true"] { background: #dde1e6; }
+  .dp-dlbtn:focus-visible { outline: 2px solid var(--dp-blue); outline-offset: 1px; }
+  .dp-dlbtn.has { color: var(--dp-blue); }
+  .dp-dlbtn.pulse { animation: dp-pulse .6s ease; }
+  @keyframes dp-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  .dp-badge { position: absolute; top: 2px; right: 1px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 999px; background: var(--dp-blue); color: #fff; font-size: 10px; font-weight: 600; line-height: 15px; text-align: center; display: none; }
+  .dp-dlbtn.has .dp-badge { display: block; }
+  .dp-dlpop { position: absolute; z-index: 26; top: 48px; right: 10px; width: min(300px, calc(100% - 20px)); background: #fff; border: 1px solid var(--dp-line); border-radius: 10px; box-shadow: 0 16px 34px -18px rgba(0,0,0,.45); display: none; }
+  .dp-dlpop.open { display: block; }
+  .dp-dlpop h5 { margin: 0; padding: 12px 14px 8px; font-size: 13px; font-weight: 600; color: var(--dp-ink); }
+  .dp-dlpop .empty { padding: 4px 14px 14px; font-size: 12.5px; color: var(--dp-soft); }
+  .dp-dlitem { display: flex; align-items: center; gap: 10px; padding: 8px 14px 12px; }
+  .dp-dlitem + .dp-dlitem { border-top: 1px solid #eef0f3; padding-top: 10px; }
+  .dp-zip { flex: 0 0 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; background: #eaf1ff; color: var(--dp-blue); font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+  .dp-dlmeta { min-width: 0; flex: 1; }
+  .dp-dlmeta b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 500; color: var(--dp-ink); }
+  .dp-dlmeta span { font-size: 11.5px; color: var(--dp-soft); }
+  .dp-fly { position: absolute; z-index: 40; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; background: #eaf1ff; color: var(--dp-blue); font-size: 9px; font-weight: 700; box-shadow: 0 6px 16px -6px rgba(10,80,240,.5); pointer-events: none; }
+  .dp-frame .dp-hint { top: 56px; }
+  @media (prefers-reduced-motion: reduce) { .dp-dlbtn.pulse { animation: none; } }
+  /* custom date range picker */
+  .dp-backdrop.open { align-items: center; padding-top: 0; }
+  .dp-frame { min-height: 640px; }   /* room for the centred modal and its open calendar */
+  @media (max-width: 560px) { .dp-frame { min-height: 680px; } }
+  .dp-dr { position: relative; margin-top: 6px; }
+  .dp-field { display: inline-flex; align-items: stretch; max-width: 100%; height: 34px; padding: 0; border: 1px solid #8f98a3; border-radius: 4px; background: #fff; font: inherit; font-size: 12.5px; color: var(--dp-ink); cursor: pointer; overflow: hidden; }
+  .dp-field[aria-expanded="true"] { border-color: var(--dp-blue); box-shadow: 0 0 0 1px var(--dp-blue); }
+  .dp-field:focus-visible { outline: 2px solid var(--dp-blue); outline-offset: 2px; }
+  .dp-field .seg { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; white-space: nowrap; font-variant-numeric: tabular-nums; color: #5b6672; }
+  .dp-field .seg i { font-style: normal; color: #a6aeb7; min-width: 18px; text-align: center; }
+  .dp-field .seg.set i { color: var(--dp-ink); }
+  .dp-field .arr { display: inline-flex; align-items: center; padding: 0 2px; color: var(--dp-ink); }
+  .dp-field .cal-ic { display: grid; place-items: center; width: 32px; border-left: 1px solid #8f98a3; background: #f3f4f6; color: #3c4650; }
+  .dp-field[aria-expanded="true"] .cal-ic { background: #eaf1ff; color: var(--dp-blue); border-left-color: var(--dp-blue); }
+  .dp-cal { position: absolute; z-index: 5; left: 0; top: calc(100% + 6px); width: 256px; padding: 10px 10px 8px; background: #fff; border: 1px solid #c8ced6; border-radius: 4px; box-shadow: 0 14px 30px -16px rgba(0,0,0,.4); display: none; }
+  .dp-cal.open { display: block; }
+  .dp-calh { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .dp-calh select { flex: 1; min-width: 0; height: 28px; padding: 0 6px; border: 1px solid #c8ced6; border-radius: 4px; background: #fff; font: inherit; font-size: 12px; color: var(--dp-ink); }
+  .dp-nav { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 4px; background: transparent; color: var(--dp-ink); cursor: pointer; }
+  .dp-nav:hover { background: #f1f3f6; }
+  .dp-nav:disabled { color: #c8ced6; cursor: default; background: none; }
+  .dp-dow, .dp-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+  .dp-dow span { font-size: 11.5px; font-weight: 600; color: var(--dp-ink); padding: 4px 0; }
+  .dp-day { width: 30px; height: 30px; margin: 0 auto; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; font: inherit; font-size: 12px; color: var(--dp-ink); cursor: pointer; }
+  .dp-day:hover:not(:disabled) { background: #eaf1ff; }
+  .dp-day:disabled { color: #c3c9d0; cursor: default; }
+  .dp-day.preview { background: #eaf1ff; }
+  .dp-day.sel, .dp-day.inrange, .dp-day.sel:hover, .dp-day.inrange:hover { background: var(--dp-blue); color: #fff; }
+  .dp-day:focus-visible { outline: 2px solid var(--dp-blue); outline-offset: 1px; }
+  .cs-prose .dp .dp-frame .dp-calnote { margin: 8px 0 0; font-size: 11.5px; color: var(--dp-soft); text-align: center; }
 </style>
 <template id="__bundler_thumbnail" data-bg-color="#132A36">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
     <rect width="1200" height="800" fill="#132A36"/>
     <text x="600" y="380" font-family="Georgia, serif" font-size="60" font-style="italic" fill="#ffffff" text-anchor="middle">Image download.</text>
-    <text x="600" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#a9c9d6" text-anchor="middle">BETTY GOH — DEEP DIVE</text>
+    <text x="600" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#a9c9d6" text-anchor="middle">BETTY GOH · DEEP DIVE</text>
   </svg>
 </template>
 </head>
@@ -49,12 +268,15 @@
         <a href="work.html" class="nav-drop-trigger">Work <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav-drop">
           <a href="work.html" class="nav-drop-all">All work <span class="arrow">→</span></a>
+          <a href="readsg-season-2.html">ReadSG Season 2.0</a>
           <a href="readsg-challenge.html">Growing a daily reading habit with the ReadSG Challenge.</a>
+          <a href="personality-quiz.html">Building a personality quiz feature for agencies.</a>
+          <a href="bulk-image-download.html">Letting agencies self-serve image downloads.</a>
 
 
           <a href="app-store-previews.html">Increasing app downloads with redesigned app store previews.</a>
           <a href="product-discovery.html">Enhancing product discovery for investors.</a>
-          <a href="design-system.html">Design System 2.0 — interface foundations.</a>
+          <a href="design-system.html">Design System 2.0: interface foundations.</a>
         </div>
       </div>
       <a href="side-quests.html">Side quests</a>
@@ -72,40 +294,378 @@
 <header class="cs-hero">
   <div class="wrap">
     <a class="back load-up" href="work.html" style="--ld:0ms">← All work</a>
-    <div style="text-align:center; margin-top:0"><span class="launched-pill">Launched</span></div>
+    <div style="text-align:center; margin-top:0"><span class="launched-pill">Launched in Apr 2026</span></div>
     <span class="cs-eyebrow load-up" style="--ld:60ms; margin-top:4px">CrowdTaskSG, 2026</span>
-    <h1 class="cs-title load-up" style="--ld:120ms">Reducing agency image-export time on CrowdTaskSG</h1>
-    <p class="cs-lede load-up" style="--ld:200ms">Agency users running campaigns on CrowdTaskSG had to save submitted images one by one, which slowed down reporting and creative reuse. This feature lets them select and bulk-download campaign photos directly from the dashboard, cutting export time from minutes per image to seconds for a whole batch.</p>
+    <h1 class="cs-title load-up" style="--ld:120ms">Letting agencies self-serve image downloads on CrowdTaskSG</h1>
+    <p class="cs-lede load-up" style="--ld:200ms">Agencies on CrowdTaskSG couldn’t download citizens’ submitted images themselves. I designed a way for them to download all of a task’s images at once, with a simple panel that shows progress and handles errors, so users never have to think about what’s happening behind the scenes.</p>
     <div class="cs-meta load-up" style="--ld:280ms">
-      <div class="m"><span class="k">Timeline</span><span class="v">April 2026 (2 weeks)</span></div>
-      <div class="m"><span class="k">Team</span><span class="v">1 PM · 1 SWE · 1 Product Designer (myself)</span></div>
-      <div class="m"><span class="k">Tools</span><span class="v">Figma</span></div>
+      <div class="m"><span class="k">Timeline</span><span class="v">Apr 2026 (2 weeks)</span></div>
+      <div class="m"><span class="k">Team</span><span class="v">1 PM · 1 SWE · 1 Designer (myself)</span></div>
+      <div class="m"><span class="k">Tools</span><span class="v">Figma · Slack · Jira</span></div>
     </div>
     <img decoding="async" src="assets/agency-portal-cover.png" alt="Preparing-download panels showing per-file progress, success and error states" class="cs-cover-slot load-up" style="--ld:340ms" />
   </div>
 </header>
 
 <main class="wrap">
+  <!-- Highlighted .todo text marks deta<main class="wrap">
+  <!-- Highlighted .todo text marks details to confirm or fill in. -->
   <section class="cs-section reveal">
     <div class="cs-label"><span class="dot"></span>Problem statement</div>
     <div class="cs-prose">
-      <p>Placeholder — describe what agency users struggle with when trying to retrieve campaign images from CrowdTaskSG.</p>
+      <p>Agencies on CrowdTaskSG collect images from citizens through crowdsourced tasks. To work with that data, they need to download it in bulk, often across a date range and sometimes thousands of images at once.</p>
+      <p>But the agency portal had <strong>no way to download images at all</strong>. To get them, agencies had to email us. Then an engineer or our Lead PM had to go into our file storage (AWS S3), download all the images, go through them in a spreadsheet to pick out the right ones, sort them into folders, and send them over. Every single time. It was slow for agencies, and it took the team away from their real work.</p>
+    </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block;padding-top:0;border-top:none">
+    <figure class="sol-media" style="margin:0"><img decoding="async" src="assets/agency-results-before.png" alt="Before: a task’s Results tab in the agency portal. It previews only the 5 most recent of 120 submitted images, with a link to send a request for the full set." loading="lazy" /><figcaption style="margin-top:12px;font-size:14.5px;color:var(--ink-soft);text-align:center">Before: agencies could only preview the 5 most recent images, and had to send us a request for the full set.</figcaption></figure>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Some things we had to consider</div>
+    <div class="cs-prose">
+      <p>Downloading a few images is simple. Downloading thousands at once is not. A few things can happen along the way:</p>
+      <ul>
+        <li><strong>It takes a while.</strong> Images are bundled into a zip file first, which can take minutes, so users need to see that something is happening.</li>
+        <li><strong>The file can get too big.</strong> Anything over 1GB has to be split into smaller files.</li>
+        <li><strong>Two people might download at the same time</strong> from the same task.</li>
+        <li><strong>It can fail halfway</strong> while the zip file is being prepared.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Design challenge</div>
+    <div class="cs-prose">
+      <p class="hmw">How might we let agencies download thousands of images at once, while keeping them informed and the experience simple, even when things go wrong?</p>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Objectives</div>
+    <div class="cs-prose">
+      <div class="stack">
+        <div>
+          <h4 class="h4">For agency users</h4>
+          <ul>
+            <li>Download all submitted images for a task directly from its results, without having to email us.</li>
+            <li>Choose which images to export, by date range.</li>
+            <li>Get files that are organised and easy to review.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="h4">For the platform</h4>
+          <ul>
+            <li>Remove manual image retrieval from the workload of engineers and delivery managers (DMs).</li>
+            <li>Handle large exports and many users safely, without broken or duplicate downloads.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block">
+    <div class="cs-label" style="position:static;margin-bottom:16px"><span class="dot"></span>Success metrics</div>
+    <div class="cs-prose" style="max-width:none">
+      <div class="metric-grid">
+        <div class="metric"><b>Self-serve</b><p>All 5 to 6 new agencies who launched tasks since have downloaded images on their own, with no problems.</p></div>
+        <div class="metric"><b>Engineering time</b><p>Zero. No one on the team has to pull images by hand anymore.</p></div>
+      </div>
     </div>
   </section>
 
   <section class="cs-section reveal">
     <div class="cs-label"><span class="dot"></span>Process</div>
     <div class="cs-prose">
-      <p>Placeholder — walk through the selection and bulk-download flow, edge cases and iterations.</p>
+      <p>I worked with my PM and engineer to agree on how the feature should work. For example, when the button shows, when it’s greyed out, how picking dates works, and how the folders are set up. We wrote these down so everyone was on the same page.</p>
+      <p>Before building, we also listed what could go wrong. For example, two people downloading at the same time, a download getting stuck, someone getting logged out halfway, or responses being deleted during a download. We decided how to handle each one upfront.</p>
+      <p>We also asked whether image download should just be part of the <strong>Export CSV</strong> button. We kept them separate. If they were combined, people might think the date filter also changes the CSV, which always includes all results.</p>
     </div>
   </section>
 
   <section class="cs-section reveal">
     <div class="cs-label"><span class="dot"></span>Solution</div>
     <div class="cs-prose">
-      <p>Placeholder — show the final download experience.</p>
     </div>
   </section>
+
+  <section class="cs-section reveal" style="display:block;padding-top:0;border-top:none">
+    <div class="sol-list bulk-sols">
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">01</span>
+          <h3 class="sol-title">A Download images button where results live</h3>
+          <p class="sol-body">A <strong>Download images</strong> button sits next to Export CSV in the task’s Results tab, and stays visible as users scroll.</p>
+          <p class="sol-body">If a download can’t start yet, the button is greyed out with a tooltip saying why: no responses yet, the task was only published today, or a download is already being prepared. Tasks without image questions don’t show the button at all.</p>
+        </div>
+        <div class="proto-track" id="protoTrack">
+          <div class="proto-pin">
+            <div class="proto-frame" id="protoFrame" role="img" aria-label="Prototype of the task Results page. As the page scrolls, the bar with Export CSV and Download images sticks to the top.">
+              <img src="assets/proto-top.png" alt="" decoding="async" />
+              <div class="proto-bar"><img src="assets/proto-bar.png" alt="" decoding="async" /></div>
+              <img src="assets/proto-q.png" alt="" decoding="async" />
+              <img src="assets/proto-q.png" alt="" decoding="async" />
+              <img src="assets/proto-q.png" alt="" decoding="async" />
+            </div>
+            <p class="proto-hint">Keep scrolling: the bar with <strong>Download images</strong> sticks to the top.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">02</span>
+          <h3 class="sol-title">Pick exact dates, not presets</h3>
+          <p class="sol-body">This took three tries. The first version was the easiest to build: pick the latest 50 images, the latest 100, or all of them. But agencies think about their photos by date, not by how many there are.</p>
+          <p class="sol-body">The second version had date presets: week to date, last full week, last full month, and all images. But if no photos came in last week, agencies would wait for an empty download. And if they needed a specific period, like the two weeks a campaign ran, their only option was to download everything.</p>
+          <p class="sol-body">So I challenged engineering to build a custom date picker, which goes up to yesterday. With exact dates, agencies get just what they need.</p>
+        </div>
+        <figure class="sol-media">
+          <div class="ver-grid">
+            <div class="ver-col">
+              <p class="ver-lbl">Version 1: pick by number of images</p>
+              <div class="v1-mock" role="img" aria-label="The first version of the Select image export range modal, step 1 of 2, with options for the latest 50 images, the latest 100 images, or all images. Latest 50 images is selected.">
+                <div class="v1-h"><span>Step 1 of 2: Select image export range</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+                <div class="v1-b">
+                  <div class="v1-q">Select the range of images to export</div>
+                  <div class="v1-r on"><i></i>Latest 50 images</div>
+                  <div class="v1-r"><i></i>Latest 100 images</div>
+                  <div class="v1-r"><i></i>All images</div>
+                  <div class="v1-btns"><span class="v1-btn pri">Next</span><span class="v1-btn">Cancel</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="ver-col">
+              <p class="ver-lbl">Version 2: pick a preset date range</p>
+              <div class="v1-mock" role="img" aria-label="The second version of the modal with preset options: week to date, last full week, last full month, and all images. Last full week is selected.">
+                <div class="v1-h"><span>Select image export range</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+                <div class="v1-b">
+                  <div class="v1-q" style="margin-bottom:4px">Select the range of images to export<svg width="12" height="12" viewBox="0 0 22 22" aria-hidden="true" style="vertical-align:-1px;margin-left:4px"><circle cx="11" cy="11" r="9" fill="none" stroke="#5b6672" stroke-width="1.6"/><path d="M11 10v6" stroke="#5b6672" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="6.6" r="1.1" fill="#5b6672"/></svg></div>
+                  <div class="v1-s">New uploads after 00:00 today will be available tomorrow.</div>
+                  <div class="v1-r"><i></i>Week to date (30 Mar 2026)</div>
+                  <div class="v1-r on"><i></i>Last full week (23 Mar 2026 - 29 Mar 2026)</div>
+                  <div class="v1-r"><i></i>Last full month (1 Feb 2026 - 28 Feb 2026)</div>
+                  <div class="v1-r"><i></i>All images</div>
+                  <div class="v1-btns"><span class="v1-btn pri">Download</span><span class="v1-btn">Cancel</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption style="margin-top:14px;font-size:14.5px;color:var(--ink-soft);text-align:center">Both early versions were cut. The final version is the custom date picker in the Try it prototype below.</figcaption>
+        </figure>
+      </div>
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">03</span>
+          <h3 class="sol-title">One icon that shows the status</h3>
+          <p class="sol-body">Each download in the panel has one icon that changes as things happen:</p>
+<ul class="sol-body" style="margin:0;padding-left:1.1em"><li><strong>Filling circle:</strong> the zip file is being prepared. The circle fills up as it goes.</li><li><strong>Green tick:</strong> ready. It disappears after 6 seconds.</li><li><strong>Exclamation:</strong> something went wrong. Hover to see what failed, and click it to try again.</li><li><strong>Hover on the circle:</strong> an X appears to cancel that download.</li></ul>
+          <p class="sol-body">Using one icon instead of separate buttons for each state kept the panel clean and easy to scan.</p>
+        </div>
+        <figure class="sol-media"><img decoding="async" src="assets/agency-portal-cover.png" alt="Preparing download panels showing collapsed, in-progress, success and error states for each file" loading="lazy" /></figure>
+      </div>
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">04</span>
+          <h3 class="sol-title">Cancel one download, not all of them</h3>
+          <p class="sol-body">An early version had an X at the top of the panel to cancel everything. During design review, we realised most people would read that X as “close the panel” instead.</p>
+          <p class="sol-body">So we removed it. To cancel, users hover over a download and click its X. The panel closes on its own once it’s empty, and users can collapse it any time with the arrow.</p>
+        </div>
+      </div>
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">05</span>
+          <h3 class="sol-title">One download, even when it’s split</h3>
+          <p class="sol-body">Files over 1GB are split into smaller parts behind the scenes. Engineering first wanted to show each part in the panel.</p>
+          <p class="sol-body">I pushed to show it as a single download, because that’s what the user asked for. They don’t need to know it was split. The browser downloads the parts automatically, and the panel stays simple.</p>
+        </div>
+      </div>
+      <div class="sol">
+        <div class="sol-copy">
+          <span class="sol-num">06</span>
+          <h3 class="sol-title">Folders that are easy to browse</h3>
+          <p class="sol-body">I grouped the photos the way agencies already think about them: first by question, then by time. So images in the zip file are grouped by question. If the export covers more than a month, each question also gets a folder per month. Smaller exports stay flat, so there are no extra folders to click through.</p>
+        </div>
+        <figure class="tree" aria-label="Folder structure of the exported zip file">
+          <div>
+            <h5>Under a month of images</h5>
+            <ul>
+              <li>Task images.zip
+                <ul>
+                  <li>Q1/
+                    <ul><li class="f">photo-001.jpg</li><li class="f">photo-002.jpg</li></ul>
+                  </li>
+                  <li>Q2/
+                    <ul><li class="f">photo-001.jpg</li></ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h5>More than a month of images</h5>
+            <ul>
+              <li>Task images.zip
+                <ul>
+                  <li>Q1/
+                    <ul>
+                      <li>2025-12/
+                        <ul><li class="f">photo-001.jpg</li></ul>
+                      </li>
+                      <li>2026-01/
+                        <ul><li class="f">photo-002.jpg</li></ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block">
+    <div class="cs-label" style="position:static;margin-bottom:16px"><span class="dot"></span>Try it</div>
+    <div class="cs-prose" style="max-width:none">
+      <p style="margin-bottom:18px">A working prototype of the shipped flow. Click <strong>Download images</strong>, pick a date range, then watch the panel. Finished files drop into the browser’s downloads. Hover over a download in progress to cancel it, and pick a scenario to see what happens when things go wrong. Let a download fail four times to see the message for repeated failures.</p>
+      <div class="dp" id="dp">
+        <div class="dp-controls" role="group" aria-label="Prototype scenarios">
+          <span class="lbl">Different scenarios:</span>
+          <span class="dp-selwrap">
+            <select class="dp-chip dp-sel" id="dpScenario" aria-label="Scenario">
+              <option value="ok">Happy flow</option>
+              <option value="fail">The download fails</option>
+              <option value="cancelok">Cancel a download</option>
+              <option value="cancel">Cancelling fails</option>
+              <option value="empty">No images in the range</option>
+              <option value="conflict">Another user is already downloading</option>
+            </select>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+          <button type="button" class="dp-chip" id="dpMore">Add downloads from other tasks</button>
+          <button type="button" class="dp-chip" id="dpReset">Reset</button>
+        </div>
+        <div class="dp-frame" id="dpFrame">
+          <div class="dp-chrome">
+            <span class="dp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="dp-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>crowdtask.gov.sg/agency/tasks/SSG-E93493284932JD/results</span>
+            <button type="button" class="dp-dlbtn" id="dpDlBtn" aria-label="Browser downloads" aria-expanded="false" aria-controls="dpDlPop">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+              <span class="dp-badge" id="dpBadge">0</span>
+            </button>
+          </div>
+          <div class="dp-dlpop" id="dpDlPop" role="dialog" aria-label="Browser downloads">
+            <h5>Recent downloads</h5>
+            <div class="empty" id="dpDlEmpty">Files you download will appear here.</div>
+            <div id="dpDlList"></div>
+          </div>
+          <div class="dp-bar">
+            <img src="assets/proto-bar.png" alt="Results tab with Overall, Export CSV and Download images buttons" decoding="async" />
+            <button type="button" class="dp-hot dp-dl" id="dpOpen" aria-label="Download images" aria-haspopup="dialog"></button>
+            <button type="button" class="dp-hot dp-info" id="dpInfo" aria-label="About downloading images"></button>
+          </div>
+          <img src="assets/proto-q.png" alt="" decoding="async" />
+          <span class="dp-hint" id="dpHint">Click Download images to try it</span>
+          <div class="dp-tip" id="dpTip" role="tooltip"></div>
+
+          <div class="dp-toast" id="dpToast" role="alert">
+            <div class="dp-th">
+              <span class="ic"><svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 6.5v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="11" cy="15.2" r="1.1" fill="currentColor"/></svg></span>
+              <b id="dpToastT">File preparation failed</b>
+              <button type="button" class="dp-tx" id="dpToastX" aria-label="Dismiss">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <div class="dp-tb" id="dpToastB">Please try again.</div>
+          </div>
+
+          <div class="dp-backdrop" id="dpBackdrop">
+            <div class="dp-modal" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+              <div class="dp-mh">
+                <h4 id="dpTitle">Select image export range</h4>
+                <button type="button" class="dp-x" id="dpClose" aria-label="Close">&times;</button>
+              </div>
+              <div class="dp-mb">
+                <p>Select a date range to export images<button type="button" class="dp-q" id="dpQ" aria-label="More info">i</button></p>
+                <p class="dp-sub">New uploads after 00:00 today will be available tomorrow.</p>
+                <p style="font-weight:500">Custom date range</p>
+                <div class="dp-dr" id="dpDr">
+                  <button type="button" class="dp-field" id="dpField" aria-haspopup="dialog" aria-expanded="false" aria-controls="dpCal">
+                    <span class="seg" id="dpS"><i>DD</i>/<i>MM</i>/<i>YYYY</i></span>
+                    <span class="arr" aria-hidden="true">&rarr;</span>
+                    <span class="seg" id="dpE"><i>DD</i>/<i>MM</i>/<i>YYYY</i></span>
+                    <span class="cal-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+                  </button>
+                  <div class="dp-cal" id="dpCal" role="dialog" aria-label="Choose a date range">
+                    <div class="dp-calh">
+                      <button type="button" class="dp-nav" id="dpPrev" aria-label="Previous month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                      <select id="dpMonth" aria-label="Month"></select>
+                      <select id="dpYear" aria-label="Year"></select>
+                      <button type="button" class="dp-nav" id="dpNext" aria-label="Next month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                    <div class="dp-dow" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+                    <div class="dp-days" id="dpDays"></div>
+                    <p class="dp-calnote" id="dpCalNote">Select a start date</p>
+                  </div>
+                </div>
+                <p class="dp-err" id="dpErr" aria-live="polite"></p>
+              </div>
+              <div class="dp-mf">
+                <button type="button" class="dp-btn primary" id="dpGo" disabled>Download</button>
+                <button type="button" class="dp-btn ghost" id="dpCancel">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dp-panel" id="dpPanel">
+            <button type="button" class="dp-ph" id="dpToggle" aria-expanded="true">
+              <span>Preparing download</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="dp-list" id="dpList"></ul>
+          </div>
+          <div class="dp-live" id="dpLive" aria-live="polite"></div>
+        </div>
+        <p class="dp-note">Prototype for illustration. No real files are downloaded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Ideas we cut</div>
+    <div class="cs-prose">
+      <p>Some ideas didn’t make it into the final design:</p>
+      <ul>
+        <li><strong>A separate retry button.</strong> Users could keep retrying something that would only fail again. Instead, clicking the error icon tries again, and if it keeps failing, we point users to a support form.</li>
+        <li><strong>An X to cancel all downloads.</strong> In design review, people thought it would just close the panel.</li>
+        <li><strong>One error message per failed file.</strong> Three failures meant three messages piling up. Now there’s only one at a time.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Outcome</div>
+    <div class="cs-prose">
+      <p>Agency users can now download submitted images for their tasks on their own, straight from the results page, with no emails and no waiting on engineering.</p>
+      <p>Since launch, 5 to 6 new agencies have launched tasks on CrowdTaskSG, and all of them have used this feature with no problems. The team now spends zero time on image requests.</p>
+      <p>Shortly after launch, the feature was already in use, and our Lead PM mentioned it in the team channel:</p>
+      <figure class="sol-media" style="margin:8px 0 0"><img decoding="async" src="assets/slack-shoutout.png" alt="Slack message from the Lead PM: “Morning Teamies! Most of the buzz from ytd has pretty much been about the launch of Invisible City, but I wanna do a quick shoutout to the Image Download feature that is now put to use. Not the rara type of features we shout about, but not forgetting we’re solving problems for public officers to not just create the engagement but making good use of these data.” It has 3 screenshots attached and 11 clap reactions." loading="lazy" /><figcaption style="margin-top:12px;font-size:14.5px;color:var(--ink-soft);text-align:center">Message from the Lead PM, CrowdTaskSG.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>What I’ve learnt</div>
+    <div class="cs-prose">
+      <ul>
+        <li><strong>Users don’t need to see how it works behind the scenes.</strong> Big files get split, two people can download at once, and things can fail. Those are our problems to solve, not the user’s. The best decisions here kept all of that off the screen.</li>
+        <li><strong>Work together and challenge each other.</strong> The best solutions came from pushing back on each other. Engineering wanted to show every split file, and I pushed for one download. Design review spotted that my cancel-all X looked like “close”. We got to a better answer together.</li>
+        <li><strong>Cutting ideas is part of design.</strong> Not every idea makes it in. Knowing what to leave out, and why, keeps the design simple.</li>
+      </ul>
+    </div>
+  </section>
+
 </main>
 
 <section class="section-pad" style="padding-top:0">
@@ -153,5 +713,374 @@
 </script>
 <script>(function(){function mark(i){i.classList.add("ld")}document.querySelectorAll("img.case-slot,img.cs-cover-slot,.sol-media img,.cs-figure img").forEach(function(i){if(i.complete&&i.naturalWidth)mark(i);else i.addEventListener("load",function(){mark(i)},{once:true});i.addEventListener("error",function(){mark(i)},{once:true})})})();</script>
 <script src="project-gate.js"></script>
+<script>
+  // Sticky bar prototype: scrolling the page scrolls the mock task page, so the Results bar sticks to its top.
+  (function () {
+    var track = document.getElementById('protoTrack');
+    var frame = document.getElementById('protoFrame');
+    if (!track || !frame) return;
+    var bar = frame.querySelector('.proto-bar');
+    var pin = track.querySelector('.proto-pin');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      track.classList.add('static');
+      track.querySelector('.proto-hint').textContent = 'Scroll inside the frame: the bar with Download images sticks to the top.';
+      return;
+    }
+    var range = 0, queued = false;
+    function update() {
+      var top = parseFloat(getComputedStyle(pin).top) || 0;
+      var r = track.getBoundingClientRect();
+      var p = range ? Math.min(Math.max((top - r.top) / range, 0), 1) : 0;
+      frame.scrollTop = p * range;
+      bar.classList.toggle('stuck', frame.scrollTop > bar.previousElementSibling.offsetHeight);
+    }
+    function size() {
+      range = Math.max(frame.scrollHeight - frame.clientHeight, 0);
+      track.style.height = (pin.offsetHeight + range) + 'px';
+      update();
+    }
+    window.addEventListener('scroll', function () {
+      if (queued) return; queued = true;
+      requestAnimationFrame(function () { queued = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', size);
+    frame.querySelectorAll('img').forEach(function (img) { if (!img.complete) img.addEventListener('load', size); });
+    size();
+  })();
+</script>
+<script>
+  // "Try it" prototype of the Download images flow (illustration only; nothing is downloaded).
+  (function () {
+    var root = document.getElementById('dp');
+    if (!root) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var frame = $('dpFrame'), openBtn = $('dpOpen'), info = $('dpInfo'), tip = $('dpTip'), hint = $('dpHint');
+    var backdrop = $('dpBackdrop'), err = $('dpErr');
+    var go = $('dpGo'), cancel = $('dpCancel'), closeX = $('dpClose'), q = $('dpQ');
+    var toast = $('dpToast'), toastX = $('dpToastX'), panel = $('dpPanel'), toggle = $('dpToggle'), list = $('dpList'), live = $('dpLive');
+    var scenario = $('dpScenario'), moreBtn = $('dpMore'), resetBtn = $('dpReset');
+    var is = function (v) { return scenario.value === v; };
+    var toastT = $('dpToastT'), toastB = $('dpToastB');
+
+    var C = 2 * Math.PI * 9;
+    var entries = [], uid = 0, busy = false, toastTimer = null, toastKind = null, failCount = 0;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    var YESTERDAY = iso(y);
+
+    var ICON_FILE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6672" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 16.5h6"/></svg>';
+    var ICON_DONE = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#1a7f37" stroke-width="1.8"/><path d="M7 11.3l2.7 2.7L15 8.6" fill="none" stroke="#1a7f37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var ICON_FAIL = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#c62828" stroke-width="1.8"/><path d="M11 6.5v5.5" stroke="#c62828" stroke-width="1.9" stroke-linecap="round"/><circle cx="11" cy="15.2" r="1.1" fill="#c62828"/></svg>';
+    var ring = function (p) { return '<svg width="20" height="20" viewBox="0 0 22 22" style="transform:rotate(-90deg)" aria-hidden="true"><circle class="ring" cx="11" cy="11" r="9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + (C * (1 - p / 100)).toFixed(2) + '"/></svg>'; };
+
+    function say(msg) { live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 30); }
+
+    function showTip(target, text) {
+      tip.textContent = text;
+      var fr = frame.getBoundingClientRect(), r = target.getBoundingClientRect();
+      tip.style.left = '0px'; tip.style.top = '0px'; tip.classList.add('show');
+      var w = tip.offsetWidth;
+      var left = Math.min(Math.max(r.left - fr.left + r.width / 2 - w / 2, 8), fr.width - w - 8);
+      tip.style.left = left + 'px';
+      var below = r.bottom - fr.top + 8, above = r.top - fr.top - tip.offsetHeight - 8;
+      tip.style.top = (below + tip.offsetHeight > fr.height - 8 && above > 8 ? above : below) + 'px';   // flip above when there's no room below
+    }
+    function hideTip() { tip.classList.remove('show'); }
+
+    function setBusy(v) {
+      v = v || is('conflict') || entries.some(function (x) { return x.task && x.state !== 'done'; });   // greyed out while anyone's export for this task is running
+      busy = v;
+      openBtn.classList.toggle('is-disabled', v);
+      openBtn.setAttribute('aria-disabled', v ? 'true' : 'false');
+    }
+
+    // ---- tooltips on the Results bar
+    var infoText = 'Image download is unavailable if there are no responses, the task was published today, or a download is currently being prepared for this task.';
+    info.addEventListener('mouseenter', function () { showTip(info, infoText); });
+    info.addEventListener('focus', function () { showTip(info, infoText); });
+    info.addEventListener('mouseleave', hideTip); info.addEventListener('blur', hideTip);
+    var busyText = 'A download is already being prepared for this task.';
+    openBtn.addEventListener('mouseenter', function () { if (busy) showTip(openBtn, busyText); });
+    openBtn.addEventListener('mouseleave', hideTip); openBtn.addEventListener('blur', hideTip);
+    q.addEventListener('mouseenter', function () { showTip(q, 'Large exports may be split into multiple files.'); });
+    q.addEventListener('focus', function () { showTip(q, 'Large exports may be split into multiple files.'); });
+    q.addEventListener('mouseleave', hideTip); q.addEventListener('blur', hideTip);
+
+    // ---- modal with a custom date range picker
+    var field = $('dpField'), cal = $('dpCal'), daysEl = $('dpDays'), selM = $('dpMonth'), selY = $('dpYear');
+    var prevB = $('dpPrev'), nextB = $('dpNext'), segS = $('dpS'), segE = $('dpE'), calNote = $('dpCalNote');
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var dayOnly = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+    var MAXD = dayOnly(y);                                   // up to yesterday, 23:59
+    var MIND = dayOnly(new Date(MAXD.getTime() - 40 * 864e5)); // the day the task was published
+    var sD = null, eD = null, hoverD = null, viewY, viewM;
+    for (var mi = 0; mi < 12; mi++) selM.add(new Option(MONTHS[mi], mi));
+    for (var yy = MIND.getFullYear(); yy <= MAXD.getFullYear(); yy++) selY.add(new Option(yy, yy));
+    var same = function (a, b) { return a && b && a.getTime() === b.getTime(); };
+    var fmtSeg = function (d) { return '<i>' + pad(d.getDate()) + '</i>/<i>' + pad(d.getMonth() + 1) + '</i>/<i>' + d.getFullYear() + '</i>'; };
+    var EMPTY = '<i>DD</i>/<i>MM</i>/<i>YYYY</i>';
+    var ymd = function (d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); };
+
+    function paintField() {
+      segS.innerHTML = sD ? fmtSeg(sD) : EMPTY; segS.classList.toggle('set', !!sD);
+      segE.innerHTML = eD ? fmtSeg(eD) : EMPTY; segE.classList.toggle('set', !!eD);
+      field.setAttribute('aria-label', 'Custom date range: ' + (sD ? sD.toDateString() : 'no start date') + ' to ' + (eD ? eD.toDateString() : 'no end date'));
+      go.disabled = !(sD && eD);
+    }
+    function paintCal() {
+      selM.value = viewM; selY.value = viewY;
+      var first = new Date(viewY, viewM, 1), lead = first.getDay(), n = new Date(viewY, viewM + 1, 0).getDate();
+      prevB.disabled = new Date(viewY, viewM, 0) < MIND;
+      nextB.disabled = new Date(viewY, viewM + 1, 1) > MAXD;
+      var html = '';
+      for (var i = 0; i < lead; i++) html += '<span></span>';
+      for (var d = 1; d <= n; d++) {
+        var dt = new Date(viewY, viewM, d), off = dt < MIND || dt > MAXD;
+        html += '<button type="button" class="dp-day" data-t="' + dt.getTime() + '"' + (off ? ' disabled' : '') + '>' + d + '</button>';
+      }
+      daysEl.innerHTML = html;
+      classify();
+      calNote.textContent = !sD ? 'Select a start date' : !eD ? 'Now select an end date' : 'Images up to yesterday, 23:59';
+    }
+    function classify() {
+      daysEl.querySelectorAll('.dp-day').forEach(function (b) {
+        var dt = new Date(+b.getAttribute('data-t'));
+        var sel = same(dt, sD) || same(dt, eD);
+        b.classList.toggle('sel', !!sel);
+        b.classList.toggle('inrange', !!(sD && eD && dt > sD && dt < eD));
+        b.classList.toggle('preview', !!(sD && !eD && hoverD && dt > sD && dt <= hoverD));
+        b.setAttribute('aria-label', dt.toDateString() + (same(dt, sD) ? ', start date' : same(dt, eD) ? ', end date' : (sD && eD && dt > sD && dt < eD) ? ', in range' : ''));
+        b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      });
+    }
+    function openCal() {
+      var base = sD || MIND; viewY = base.getFullYear(); viewM = base.getMonth();
+      cal.classList.add('open'); field.setAttribute('aria-expanded', 'true'); paintCal();
+      var t = daysEl.querySelector('.sel') || daysEl.querySelector('.dp-day:not(:disabled)'); if (t) t.focus({ preventScroll: true });
+    }
+    function closeCal(refocus) { cal.classList.remove('open'); field.setAttribute('aria-expanded', 'false'); hoverD = null; if (refocus) field.focus({ preventScroll: true }); }
+    field.addEventListener('click', function () { if (cal.classList.contains('open')) closeCal(false); else openCal(); });
+    selM.addEventListener('change', function () { viewM = +selM.value; paintCal(); });
+    selY.addEventListener('change', function () { viewY = +selY.value; paintCal(); });
+    prevB.addEventListener('click', function () { viewM--; if (viewM < 0) { viewM = 11; viewY--; } paintCal(); });
+    nextB.addEventListener('click', function () { viewM++; if (viewM > 11) { viewM = 0; viewY++; } paintCal(); });
+    daysEl.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.dp-day'); if (!b || b.disabled) return;
+      var dt = new Date(+b.getAttribute('data-t'));
+      if (!sD || eD || dt < sD) { sD = dt; eD = null; }   // first pick, or starting over
+      else { eD = dt; }                                   // second pick completes the range
+      paintField(); hoverD = null; classify(); calNote.textContent = !eD ? 'Now select an end date' : 'Images up to yesterday, 23:59';
+      if (eD) { say('Date range selected'); setTimeout(function () { closeCal(false); go.focus({ preventScroll: true }); }, 260); }
+      else { var t = daysEl.querySelector('.sel'); if (t) t.focus({ preventScroll: true }); }
+    });
+    daysEl.addEventListener('mouseover', function (ev) {
+      var b = ev.target.closest('.dp-day'); if (!b || b.disabled || !sD || eD) return;
+      var dt = new Date(+b.getAttribute('data-t')); if (!same(dt, hoverD)) { hoverD = dt; classify(); }
+    });
+    daysEl.addEventListener('mouseleave', function () { if (hoverD) { hoverD = null; classify(); } });
+    cal.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { ev.stopPropagation(); closeCal(true); } });
+
+    function openModal() {
+      if (busy) { showTip(openBtn, busyText); return; }
+      hint.style.display = 'none'; hideTip();
+      sD = eD = hoverD = null; err.textContent = ''; paintField(); closeCal(false);
+      backdrop.classList.add('open'); field.focus({ preventScroll: true });
+    }
+    function closeModal() { closeCal(false); backdrop.classList.remove('open'); hideTip(); openBtn.focus({ preventScroll: true }); }
+    openBtn.addEventListener('click', openModal);
+    cancel.addEventListener('click', closeModal); closeX.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', function (ev) {
+      if (ev.target === backdrop) { closeModal(); return; }
+      if (cal.classList.contains('open') && !ev.target.closest('#dpDr')) closeCal(false);
+    });
+    backdrop.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
+    go.addEventListener('click', function () {
+      var name = 'SSG-E93493284932JD_images_' + ymd(sD) + '-' + ymd(eD) + '.zip';
+      closeModal();   // the modal always closes on Download; any problem shows as a toast
+      if (is('empty')) { showToast('empty'); return; }
+      addEntry(name, true, is('fail'));
+    });
+
+    // ---- panel
+    var short = function (n) { return n.length > 32 ? n.slice(0, 32) + '...' : n; };   // spec: more than 32 characters truncate
+    function render() {
+      panel.classList.toggle('open', entries.length > 0);
+      list.innerHTML = '';
+      entries.forEach(function (en) {
+        var li = document.createElement('li'); li.className = 'dp-row'; li.setAttribute('data-row', en.id);
+        var status;
+        if (en.state === 'done') status = '<span class="dp-st" title="Ready">' + ICON_DONE + '</span>';
+        else if (en.state === 'failed') status = '<button type="button" class="dp-st failed" data-id="' + en.id + '" aria-label="File preparation failed for ' + en.name + '. Try downloading again">' + ICON_FAIL + '</button>';
+        else status = '<button type="button" class="dp-st" data-id="' + en.id + '" aria-label="Cancel ' + en.name + ', ' + en.pct + '% prepared">' + ring(en.pct) + '<span class="cancel" aria-hidden="true">&times;</span></button>';
+        var pct = '';
+        li.innerHTML = ICON_FILE + '<span class="name" title="' + en.name + '">' + short(en.name) + '</span><span class="pct">' + pct + '</span>' + status;
+        list.appendChild(li);
+      });
+    }
+    function remove(id) {
+      var en = entries.filter(function (x) { return x.id === id; })[0];
+      if (!en) return;
+      clearInterval(en.timer); clearTimeout(en.gone);
+      entries = entries.filter(function (x) { return x.id !== id; });
+      if (en.task) setBusy(false);
+      settleToast();
+      render();
+    }
+    function addEntry(name, task, fail) {
+      var en = { id: ++uid, name: name, task: task, fail: fail, pct: 0, state: 'progress', speed: task ? 1 : 0.35 + Math.random() * 0.9 };   // other tasks finish at different times
+      if (task) setBusy(true);
+      entries.push(en); render(); list.scrollTop = list.scrollHeight; say('Preparing ' + name);
+      run(en);
+    }
+    function run(en) {
+      var name = en.name, failAt = 45 + Math.floor(Math.random() * 25);
+      en.timer = setInterval(function () {
+        en.pct = Math.min(100, en.pct + Math.max(1, Math.round((2 + Math.random() * 5) * en.speed)));
+        if (en.fail && en.pct >= failAt) {
+          clearInterval(en.timer); en.state = 'failed'; if (en.task) failCount++; render(); showToast(en.task && failCount > 3 ? 'generic' : 'failed');
+          return;
+        }
+        if (en.pct >= 100) {
+          clearInterval(en.timer); en.state = 'done'; render(); say(name + ' is ready and saved to your downloads'); toDownloads(en);
+          if (en.task) setBusy(false);
+          en.gone = setTimeout(function () { remove(en.id); }, 6000);
+          return;
+        }
+        render();
+      }, 260);
+    }
+    // cancel scenarios start with a few downloads already in the panel, like the Figma frames
+    function seed() {
+      if (entries.some(function (x) { return x.state === 'progress'; })) return;
+      [['SSG-f81a33d6-27cd-42d5-8c5f-9ff807f4_images.zip', 'done'],
+       ['SSG-bac08c78-ae1e-4b4c-90f3-e7f29d3_images.zip', 'progress'],
+       ['SSG-a7d2e5f1-9c3b-4d6a-b8e1-2f4c7a9d_images.zip', 'failed'],
+       ['SSG-5c1b9a7e-2d4f-4e8a-9b3c-6f1a2d7e_images.zip', 'progress'],
+       ['SSG-d4e7a1b3-6c9f-4a2d-8e5b-1c7f9a3e_images.zip', 'progress']].forEach(function (r) {
+        var en = { id: ++uid, name: r[0], task: false, fail: false, state: r[1], speed: 0.12 + Math.random() * 0.08,
+                   pct: r[1] === 'done' ? 100 : 15 + Math.floor(Math.random() * 30) };
+        entries.push(en);
+        if (en.state === 'progress') run(en);
+        if (en.state === 'done') en.gone = setTimeout(function () { remove(en.id); }, 6000);
+      });
+      hint.style.display = 'none'; render();
+      say('Several downloads are being prepared. Hover over a spinner to cancel one.');
+    }
+    scenario.addEventListener('change', function () {
+      if (is('conflict')) { backdrop.classList.remove('open'); hint.style.display = 'none'; }
+      setBusy(false);
+      if (is('cancelok') || is('cancel')) seed();
+    });
+    function retry(en) {   // clicking a failed file tries it again; it fails again while that scenario is on
+      en.state = 'progress'; en.pct = 0; en.fail = is('fail');
+      render(); settleToast(); say('Trying ' + en.name + ' again');
+      run(en);
+    }
+    list.addEventListener('mouseover', function (ev) {
+      var b = ev.target.closest('button.dp-st'); if (b) showTip(b, b.classList.contains('failed') ? 'File preparation failed. Please try downloading again.' : 'Cancel');
+    });
+    list.addEventListener('mouseout', function (ev) {
+      var b = ev.target.closest('button.dp-st'); if (b && !b.contains(ev.relatedTarget)) hideTip();
+    });
+    list.addEventListener('scroll', hideTip);
+    list.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button.dp-st'); if (!b) return;
+      hideTip();
+      var id = +b.getAttribute('data-id'), en = entries.filter(function (x) { return x.id === id; })[0];
+      if (en && en.state === 'failed') { retry(en); return; }
+      if (en && en.state === 'progress' && is('cancel')) { showToast('cancel'); return; }
+      remove(id); say('Download cancelled');
+    });
+    toggle.addEventListener('click', function () {
+      var c = panel.classList.toggle('collapsed');
+      toggle.setAttribute('aria-expanded', c ? 'false' : 'true');
+    });
+
+    // ---- browser downloads: finished files fly into the toolbar icon and land in the list
+    var dlBtn = $('dpDlBtn'), dlPop = $('dpDlPop'), dlList = $('dpDlList'), dlEmpty = $('dpDlEmpty'), badge = $('dpBadge');
+    var dlCount = 0, popTimer = null;
+    var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function openPop(auto) {
+      dlPop.classList.add('open'); dlBtn.setAttribute('aria-expanded', 'true');
+      clearTimeout(popTimer); if (auto) popTimer = setTimeout(closePop, 3500);
+    }
+    function closePop() { dlPop.classList.remove('open'); dlBtn.setAttribute('aria-expanded', 'false'); clearTimeout(popTimer); }
+    dlBtn.addEventListener('click', function () { if (dlPop.classList.contains('open')) closePop(); else openPop(false); });
+    function addToList(name) {
+      dlCount++; badge.textContent = dlCount; dlBtn.classList.add('has'); dlEmpty.style.display = 'none';
+      var mb = (8 + Math.random() * 60).toFixed(1);
+      var item = document.createElement('div'); item.className = 'dp-dlitem';
+      item.innerHTML = '<span class="dp-zip" aria-hidden="true">ZIP</span><span class="dp-dlmeta"><b title="' + name + '">' + name + '</b><span>' + mb + ' MB · Done</span></span>';
+      dlList.insertBefore(item, dlList.firstChild);
+      dlBtn.classList.remove('pulse'); void dlBtn.offsetWidth; dlBtn.classList.add('pulse');
+      openPop(true);
+    }
+    function toDownloads(en) {
+      var row = list.querySelector('[data-row="' + en.id + '"]');
+      if (RM || !row || !row.animate) { addToList(en.name); return; }
+      var fr = frame.getBoundingClientRect(), a = row.getBoundingClientRect(), b = dlBtn.getBoundingClientRect();
+      var fly = document.createElement('span'); fly.className = 'dp-fly'; fly.textContent = 'ZIP'; fly.setAttribute('aria-hidden', 'true');
+      var x0 = a.right - fr.left - 52, y0 = a.top - fr.top + (a.height - 30) / 2;
+      var x1 = b.left - fr.left + 1, y1 = b.top - fr.top + 1;
+      fly.style.left = x0 + 'px'; fly.style.top = y0 + 'px'; frame.appendChild(fly);
+      var dx = x1 - x0, dy = y1 - y0;
+      var anim = fly.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: 'translate(' + dx * 0.55 + 'px,' + (dy * 0.35 - 60) + 'px) scale(.9)', opacity: 1, offset: 0.55 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.45)', opacity: .2 }
+      ], { duration: 850, easing: 'cubic-bezier(.4,0,.2,1)' });
+      anim.onfinish = function () { fly.remove(); addToList(en.name); };
+    }
+    // ---- error toasts. Failure toasts stay one at a time and come back if dismissed while failures remain
+    var MSG = {
+      conflict: ['Unable to start download', 'An image export is already in progress for this task.'],
+      failed: ['File preparation failed', 'Please try again.'],
+      cancel: ['Unable to cancel download', 'Something went wrong. Please try again.'],
+      empty: ['No images found in this date range', 'Try selecting a different date range and download again.'],
+      generic: ['Something went wrong', 'Please try again. If issue persists, contact us <a href="#" id="dpHere">here</a>.']
+    };
+    var on = function (btn) { return btn.getAttribute('aria-pressed') === 'true'; };
+    var failing = function () { return entries.some(function (x) { return x.state === 'failed'; }); };
+    function showToast(kind) {
+      kind = kind || toastKind || 'failed';
+      clearTimeout(toastTimer); toastKind = kind;
+      toastT.textContent = MSG[kind][0]; toastB.innerHTML = MSG[kind][1];
+      toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show');
+      say(MSG[kind][0] + '. ' + toastB.textContent);
+      if (kind !== 'failed' && kind !== 'generic') toastTimer = setTimeout(function () { hideToast(true); }, 6000);
+    }
+    function hideToast(final) {
+      toast.classList.remove('show'); clearTimeout(toastTimer);
+      if (toastKind !== 'failed' && toastKind !== 'generic') final = true;
+      if (!final && failing()) toastTimer = setTimeout(function () { showToast(); }, 4000);
+    }
+    toastX.addEventListener('click', function () { hideToast(false); });
+    toastB.addEventListener('click', function (ev) {
+      if (ev.target.id !== 'dpHere') return;
+      ev.preventDefault();
+      showTip(ev.target, 'In the product, this opens a support form in a new tab.');
+    });
+    function settleToast() {   // after a cancel, hide a failure toast if nothing has failed any more
+      if ((toastKind === 'failed' || toastKind === 'generic') && !failing()) hideToast(true);
+    }
+
+    // ---- scenario controls
+    function press(btn) { btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }
+    moreBtn.addEventListener('click', function () {
+      addEntry('SSG-f81a33d6-27cd-42d5-8c5f-9ff807f4_images.zip', false, is('fail'));
+      addEntry('SSG-bac08c78-ae1e-4b4c-90f3-e7f29d3_images.zip', false, false);
+      addEntry('SSG-a7d2e5f1-9c3b-4d6a-b8e1-2f4c7a9d_images.zip', false, false);
+      addEntry('SSG-5c1b9a7e-2d4f-4e8a-9b3c-6f1a2d7e_images.zip', false, false);
+    });
+    resetBtn.addEventListener('click', function () {
+      entries.slice().forEach(function (x) { remove(x.id); });
+      scenario.value = 'ok';
+      failCount = 0; toastKind = null; hideToast(true); panel.classList.remove('collapsed'); toggle.setAttribute('aria-expanded', 'true');
+      backdrop.classList.remove('open'); hint.style.display = ''; setBusy(false);
+      dlCount = 0; badge.textContent = '0'; dlBtn.classList.remove('has'); dlList.innerHTML = ''; dlEmpty.style.display = ''; closePop();
+    });
+  })();
+</script>
 </body>
 </html>

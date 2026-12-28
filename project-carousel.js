@@ -1,9 +1,12 @@
 (function () {
   const PROJECTS = [
+    { href: 'readsg-season-2.html', title: 'ReadSG Season 2.0', img: 'assets/readsg-s2-cover.webp', pos: 'center' },
     { href: 'readsg-challenge.html', title: 'Growing a daily reading habit with the ReadSG Challenge', img: 'assets/readsg-cover.png', pos: 'center top' },
+    { href: 'personality-quiz.html', title: 'Building a personality quiz feature for agencies', img: 'assets/quiz-flow-cover.png', pos: 'center' },
+    { href: 'bulk-image-download.html', title: 'Letting agencies self-serve image downloads on CrowdTaskSG', img: 'assets/agency-portal-cover.png', pos: 'center' },
     { href: 'app-store-previews.html', title: 'Redesigning app store previews to increase downloads', img: 'assets/addx-appstore.png', pos: 'center top' },
     { href: 'product-discovery.html', title: 'Enhancing product discovery for investors', img: 'assets/addx-offerings.png', pos: 'center' },
-    { href: 'design-system.html', title: 'Design System 2.0 — interface foundations', img: 'assets/addx-buttons.png', pos: 'left top' }
+    { href: 'design-system.html', title: 'Design System 2.0: interface foundations', img: 'assets/addx-buttons.png', pos: 'left top' }
   ];
 
   const CSS = `

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Building a personality quiz feature for agencies — Betty Goh</title>
+<title>Building a personality quiz feature for agencies | Betty Goh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..700&family=Open+Sans:wght@400;600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="assets/betty-favicon-sans.svg" />
 <link rel="stylesheet" href="portfolio.css" />
 <style>
@@ -29,17 +29,112 @@
 
   img.case-slot, img.cs-cover-slot, .sol-media img, .cs-figure img { opacity: 0; transition: opacity .5s ease; }
   img.case-slot.ld, img.cs-cover-slot.ld, .sol-media img.ld, .cs-figure img.ld { opacity: 1; }
+  /* ---- Case study blocks ---- */
+  .h4 { margin: 0 0 6px; font-family: var(--font-head); font-weight: 500; font-size: 1.05rem; color: var(--ink); }
+  .stack { display: flex; flex-direction: column; gap: 20px; }
+  .stack ul { margin: 0; padding-left: 1.1em; }
+  .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); }
+  .metric { border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; background: var(--bg-2); }
+  .metric b { display: block; font-family: var(--font-head); font-weight: 500; font-size: 1.05rem; color: var(--ink); margin-bottom: 4px; }
+  .metric p { margin: 0; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+  .hmw { margin: 0; padding: clamp(20px, 2.4vw, 28px); border-left: 3px solid var(--accent); background: var(--bg-2); border-radius: 0 16px 16px 0; font-family: var(--font-head); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+  .sol-list { display: flex; flex-direction: column; gap: clamp(48px, 6vw, 88px); }
+  .sol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .sol:nth-child(even) { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }
+  .sol:nth-child(even) .sol-media { order: -1; }
+  .sol-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sol-num { font-family: var(--font-head); font-weight: 500; font-size: 13px; letter-spacing: 0.14em; color: var(--accent-press); }
+  .sol-title { font-family: var(--font-head); font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.18; letter-spacing: -0.01em; margin: 0; color: var(--ink); }
+  .sol-body { margin: 0; color: var(--ink-soft); font-size: 17px; line-height: 1.6; max-width: 60ch; text-wrap: pretty; }
+  .sol-media { margin: 0; border: 1px solid var(--line); border-radius: clamp(14px, 1.6vw, 20px); background: var(--bg-2); overflow: hidden; padding: clamp(14px, 2vw, 22px); }
+  .sol-media img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .todo { background: color-mix(in oklab, #f5c518 30%, transparent); border-radius: 4px; padding: 0 4px; color: var(--ink); }
+  @media (max-width: 760px) {
+    .metric-grid { grid-template-columns: 1fr; }
+    .sol, .sol:nth-child(even) { grid-template-columns: 1fr; }
+    .sol:nth-child(even) .sol-media { order: 0; }
+    .sol-media { max-width: 320px; }
+  }
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+  .flow-ph { margin: 0; }
+  .flow-ph img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); background: #eef1fb; }
+  .flow-ph figcaption { margin-top: 10px; font-size: 15px; color: var(--ink); font-weight: 500; text-align: center; }
+  @media (max-width: 760px) { .flow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } .flow-ph { flex: 0 0 62%; scroll-snap-align: start; } }
+  .sp { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .sp-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+  .sp-seg button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+  .sp-seg button[aria-selected="true"] { background: var(--bg, #fff); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .sp-seg button:focus-visible, .sp-link:focus-visible, .sp-btn:focus-visible, .sp-x:focus-visible, .sp-hot:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+  .sp-phone { position: relative; width: 300px; max-width: 100%; height: 600px; border: 1px solid var(--line); border-radius: 28px; background: #f1f5fe; overflow: hidden; }
+  .sp-screen { height: 100%; overflow-y: auto; padding: 26px 18px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; color: #0b2250; scrollbar-width: none; }
+  .sp-screen[hidden] { display: none; }
+  .cs-prose .sp-screen p { margin: 0; color: inherit; line-height: 1.4; }
+  .cs-prose .sp-kick { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 15px; }
+  .sp-char { width: 92px; height: auto; margin: 4px 0 0; border: 0; border-radius: 0; opacity: 1 !important; }
+  .cs-prose .sp-screen .sp-name { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 22px; color: #e07a1f; }
+  .cs-prose .sp-desc { font-family: "Open Sans", sans-serif; font-size: 12.5px; color: #1f2b44; }
+  .sp-link { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 13px; color: #1b3fae; background: none; border: 0; padding: 4px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .sp-row { display: flex; gap: 8px; justify-content: center; }
+  .sp-btn { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 12.5px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 2px solid #1b41af; color: #1b41af; background: #fff; box-shadow: 0 3px 0 #1b41af; cursor: pointer; }
+  .sp-btn-fill { background: #1b41af; color: #fff; box-shadow: 0 3px 0 #3b82f6; }
+  .sp-btn:active, .sp-cta:active { transform: translateY(2px); box-shadow: none; }
+  .cs-prose .sp-h { font-family: "Open Sans", sans-serif; font-weight: 700; font-size: 13px; margin-top: 6px !important; }
+  .sp-books { display: flex; gap: 12px; align-self: stretch; overflow: hidden; }
+  .sp-book { flex: 0 0 auto; white-space: nowrap; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 10px; color: #0b2250; }
+  .sp-book img { height: 96px; width: auto; border: 0; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.15); opacity: 1 !important; }
+  .sp-book u { text-underline-offset: 2px; }
+  .sp-book svg { display: inline; vertical-align: -2px; margin-left: 2px; }
+  .sp-book-cut { width: 30px; overflow: hidden; align-items: flex-start; }
+  .sp-book span { display: inline-flex; align-items: center; gap: 3px; }
+  .sp-cta { align-self: stretch; margin-top: 6px; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 14px; padding: 11px 0; border-radius: 999px; background: #1b41af; color: #fff; box-shadow: 0 3px 0 #3b82f6; }
+  .sp-modal { position: absolute; inset: 0; background: rgba(11, 34, 80, .45); display: flex; align-items: center; justify-content: center; padding: 16px 12px; animation: spIn .2s ease; }
+  .sp-modal[hidden] { display: none; }
+  .sp-sheet { position: relative; max-width: 100%; }
+  .sp-sheet img { display: block; width: auto; max-width: 100%; height: auto; max-height: 568px; border: 0; border-radius: 16px; opacity: 1 !important; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .sp-x { position: absolute; width: 12%; aspect-ratio: 1; border-radius: 50%; border: 0; background: transparent; cursor: pointer; }
+  .sp-hot { position: absolute; border: 0; background: transparent; cursor: pointer; border-radius: 6px; }
+  .sp-toast { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #0b2250; color: #fff; font-size: 12.5px; font-weight: 600; padding: 9px 14px; border-radius: 10px; white-space: nowrap; transition: opacity .2s, transform .2s; z-index: 3; }
+  .sp-toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .cs-prose .sp-hint { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  @keyframes spIn { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .sp-modal { animation: none; } .sp-toast { transition: none; } }
+  .tq { margin-top: 8px; }
+  .cs-prose .tq-h { margin: 22px 0 12px; font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: 0; }
+  .cs-prose .tq-h:first-child { margin-top: 4px; }
+  .tq-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tq-tabs button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink-soft); cursor: pointer; }
+  .tq-tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .tq-tabs button:focus-visible { outline: 2px solid var(--accent-press, var(--ink)); outline-offset: 2px; }
+  .tq-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; max-width: 100%; }
+  .tq-ph { flex: 0 0 max(150px, calc((100% - 32px) / 3)); max-width: 240px; margin: 0; scroll-snap-align: start; }
+  .tq-ph img { display: block; width: 100%; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid var(--line); background: #eef1fb; opacity: 1 !important; }
+  .tq-ph figcaption { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.35; }
+  .tq-ph figcaption b { color: var(--ink); font-weight: 600; }
+  .tq-ph figcaption span { color: var(--ink-soft); }
+  .cs-prose .tq-note { margin: 0 0 14px; font-size: 15px; color: var(--ink-soft); }
+  .sh-wrap { overflow-x: auto; margin-top: 4px; }
+  .sh-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+  .sh-table th { text-align: left; font-weight: 600; color: var(--ink); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+  .sh-table td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; }
+  .sh-table td:first-child { color: var(--ink); width: 52%; }
+  .ca { margin: 8px 0 28px; display: flex; flex-direction: column; gap: 26px; }
+  .cs-prose .ca-h { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: 0; }
+  .cs-prose .ca-take { margin: 0 0 12px; font-size: 15px; color: var(--ink-soft); }
+  .ca-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; align-items: flex-start; }
+  .ca-ph { flex: 0 0 max(118px, calc((100% - 28px) / 3)); max-width: 300px; margin: 0; }
+  .ca-ph img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); opacity: 1 !important; }
+  .ca-ph figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+  .cs-prose .ca-src { margin: -10px 0 0; font-size: 13px; color: var(--muted, var(--ink-soft)); }
 </style>
 <template id="__bundler_thumbnail" data-bg-color="#241539">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
     <rect width="1200" height="800" fill="#241539"/>
     <text x="600" y="380" font-family="Georgia, serif" font-size="72" font-style="italic" fill="#ffffff" text-anchor="middle">CrowdTaskSG.</text>
-    <text x="600" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#c6b3e6" text-anchor="middle">BETTY GOH — DEEP DIVE</text>
+    <text x="600" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#c6b3e6" text-anchor="middle">BETTY GOH · DEEP DIVE</text>
   </svg>
 </template>
 </head>
 <body>
-
 
 <nav class="nav scrolled" id="nav">
   <a class="brand" href="index.html"><span class="brand-text">Betty</span></a>
@@ -49,12 +144,14 @@
         <a href="work.html" class="nav-drop-trigger">Work <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav-drop">
           <a href="work.html" class="nav-drop-all">All work <span class="arrow">→</span></a>
+          <a href="readsg-season-2.html">ReadSG Season 2.0</a>
           <a href="readsg-challenge.html">Growing a daily reading habit with the ReadSG Challenge.</a>
-
+          <a href="personality-quiz.html">Building a personality quiz feature for agencies.</a>
+          <a href="bulk-image-download.html">Letting agencies self-serve image downloads.</a>
 
           <a href="app-store-previews.html">Increasing app downloads with redesigned app store previews.</a>
           <a href="product-discovery.html">Enhancing product discovery for investors.</a>
-          <a href="design-system.html">Design System 2.0 — interface foundations.</a>
+          <a href="design-system.html">Design System 2.0: interface foundations.</a>
         </div>
       </div>
       <a href="side-quests.html">Side quests</a>
@@ -75,35 +172,187 @@
     <div style="text-align:center; margin-top:0"><span class="launched-pill">Launched</span></div>
     <span class="cs-eyebrow load-up" style="--ld:60ms; margin-top:4px">CrowdTaskSG, 2026</span>
     <h1 class="cs-title load-up" style="--ld:120ms; max-width:46ch; font-size:34px">Building a personality quiz feature for agencies to run more engaging campaigns</h1>
-    <p class="cs-lede load-up" style="--ld:200ms">A new personality quiz feature is introduced within the CrowdTaskSG experience to engage users through a guided, multi-step questionnaire. Users progress through a series of single-choice questions, receive a computed persona/archetype at the end, and are prompted with follow-up actions such as starting a quest or sharing their result.</p>
+    <p class="cs-lede load-up" style="--ld:200ms">A quiz feature for CrowdTaskSG quests. It started as the ReadSG reader type quiz, and became the base that agencies like LTA, NLB and IMDA now use to run quizzes in their own quests.</p>
     <div class="cs-meta load-up" style="--ld:280ms">
       <div class="m"><span class="k">Timeline</span><span class="v">Jun 2026 (2 weeks)</span></div>
-      <div class="m"><span class="k">Team</span><span class="v">1 PM · 1 SWE · 1 Product Designer (myself)</span></div>
+      <div class="m"><span class="k">Team</span><span class="v">1 PM · 1 SWE · 1 Designer (myself)</span></div>
       <div class="m"><span class="k">Tools</span><span class="v">Figma</span></div>
     </div>
-    <img decoding="async" src="assets/quiz-flow-cover.png" alt="Personality quiz flow — intro, question, loading, and Ang Ku Kueh result screens" class="cs-cover-slot load-up" style="--ld:340ms" />
+    <img decoding="async" src="assets/quiz-flow-cover.png" alt="Personality quiz flow: intro, question, loading, and Ang Ku Kueh result screens" class="cs-cover-slot load-up" style="--ld:340ms" />
   </div>
 </header>
 
 <main class="wrap">
+  <!-- Highlighted .todo text marks details to confirm or fill in before this page goes live. -->
   <section class="cs-section reveal">
     <div class="cs-label"><span class="dot"></span>Problem statement</div>
     <div class="cs-prose">
-      <p>Placeholder — describe what agency users struggle with when trying to make campaign pages more engaging.</p>
+      <p>CrowdTaskSG helps government agencies run public campaigns. Most campaign pages followed the same pattern: read the brief, complete a task, done. That works for getting things done, but it gives participants little reason to linger, come back or bring a friend along.</p>
+      <p>Agencies wanted a lighter, more playful way to draw people in before asking them to act, something that felt personal to each participant, without needing a custom build for every campaign.</p>
+      <p>On our side, we also wanted to find a way to increase user engagement on CrowdTaskSG, giving participants a reason to stay longer, take part in more and keep coming back.</p>
     </div>
   </section>
 
   <section class="cs-section reveal">
-    <div class="cs-label"><span class="dot"></span>Process</div>
+    <div class="cs-label"><span class="dot"></span>Design challenge</div>
     <div class="cs-prose">
-      <p>Placeholder — walk through the quiz flow design, question types and archetype logic.</p>
+      <p class="hmw">How might we give agencies a reusable, playful way to engage participants, one that feels personal and leads naturally into the campaign’s next step?</p>
     </div>
   </section>
 
   <section class="cs-section reveal">
-    <div class="cs-label"><span class="dot"></span>Solution</div>
+    <div class="cs-label"><span class="dot"></span>Objectives</div>
     <div class="cs-prose">
-      <p>Placeholder — show the final quiz builder and player experience.</p>
+      <div class="stack">
+        <div>
+          <h4 class="h4">For participants</h4>
+          <ul>
+            <li>Make it quick and fun to finish, with one simple choice per screen.</li>
+            <li>Give a result that feels personal and is worth sharing.</li>
+            <li>Lead straight into the next action, such as starting a quest.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="h4">For agencies and the platform</h4>
+          <ul>
+            <li>Build the quiz as a reusable feature that any agency campaign can use.</li>
+            <li>Let agencies tailor the questions, personas and follow-up action to their campaign.</li>
+            <li>Increase user engagement on CrowdTaskSG with a new pattern that goes beyond one-off tasks.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block">
+    <div class="cs-label" style="position:static;margin-bottom:16px"><span class="dot"></span>Success metrics</div>
+    <div class="cs-prose" style="max-width:none">
+      <div class="metric-grid">
+        <div class="metric"><b>Completion rate</b><p>Share of people who start the quiz and reach their result.</p></div>
+        <div class="metric"><b>Shares</b><p>How often participants share their reader type.</p></div>
+        <div class="metric"><b>Click-through</b><p>How many go on to tap “Continue quest” after their result.</p></div>
+      </div>
+      <p style="margin-top:20px">In the ReadSG Challenge, 85% of readers took the quiz. Readers who took it logged about 14 reading sessions each, compared with about 4 for readers who skipped it.</p>
+    </div>
+  </section>
+
+  <section class="cs-section reveal" style="display:block">
+    <div class="cs-label" style="position:static;margin-bottom:16px"><span class="dot"></span>Process</div>
+    <div class="cs-prose" style="max-width:none;min-width:0">
+      <p><strong>Phase 1: the quiz.</strong> I started with a competitive analysis of personality quizzes on other platforms. Then I mapped out a template for each screen, so every quiz follows the same flow: <strong>intro → questions → loading → result</strong>.</p>
+      <div class="ca">
+        <div class="ca-group"><h3 class="ca-h">Intro</h3><p class="ca-take">A fun picture and one clear button set the mood before the first question.</p><div class="ca-row"><figure class="ca-ph"><img src="assets/ca-intro-veg.webp" loading="lazy" decoding="async" alt="Intro of a What vegetable are you? quiz: a hand-drawn group of vegetables and a Start button."><figcaption>Vegetable quiz</figcaption></figure><figure class="ca-ph"><img src="assets/ca-intro-veg-q.webp" loading="lazy" decoding="async" alt="Question from the same quiz: you are in a grocery bag, with three story answers."><figcaption>Vegetable quiz</figcaption></figure></div></div>
+        <div class="ca-group"><h3 class="ca-h">Questions</h3><p class="ca-take">One question per screen, big answer cards, and quick feedback on right or wrong.</p><div class="ca-row"><figure class="ca-ph"><img src="assets/ca-q-nibble.webp" loading="lazy" decoding="async" alt="Nibble: a picture question with two answer choices and a progress bar."><figcaption>Nibble</figcaption></figure><figure class="ca-ph"><img src="assets/ca-q-lookup.webp" loading="lazy" decoding="async" alt="LookUp: a word question with an Incorrect Answer banner showing the right answer."><figcaption>LookUp</figcaption></figure><figure class="ca-ph"><img src="assets/ca-q-duolingo.webp" loading="lazy" decoding="async" alt="Duolingo: an Incorrect panel with the correct answer, its meaning, and a Got it button."><figcaption>Duolingo</figcaption></figure></div></div>
+        <div class="ca-group"><h3 class="ca-h">Loading</h3><p class="ca-take">A friendly character and short copy make the wait feel shorter.</p><div class="ca-row"><figure class="ca-ph"><img src="assets/ca-load-speak.webp" loading="lazy" decoding="async" alt="Speak: a mascot peeks over a card with Creating lessons just for you."><figcaption>Speak</figcaption></figure><figure class="ca-ph"><img src="assets/ca-load-kakao.webp" loading="lazy" decoding="async" alt="KakaoTalk: a character writing a letter above a progress bar."><figcaption>KakaoTalk</figcaption></figure><figure class="ca-ph"><img src="assets/ca-load-duolingo.webp" loading="lazy" decoding="async" alt="Duolingo: the owl mascot with Signing you in."><figcaption>Duolingo</figcaption></figure></div></div>
+        <p class="ca-src">App screens via Mobbin.</p>
+      </div>
+      <p>The first quiz using these templates was for the <strong>ReadSG Challenge</strong>: a &ldquo;reader type&rdquo; quiz that matches each reader to a local delight and recommends books.</p>
+      <div class="flow">
+        <figure class="flow-ph"><img src="assets/quiz-01-intro.png" alt="Quiz intro screen: Discover your reader type, with mystery food silhouettes and a Start quiz button" loading="lazy" decoding="async" /><figcaption>Intro</figcaption></figure>
+        <figure class="flow-ph"><img src="assets/quiz-02-question.png" alt="Question screen with four answer cards and one selected" loading="lazy" decoding="async" /><figcaption>Question</figcaption></figure>
+        <figure class="flow-ph"><img src="assets/quiz-03-loading.png" alt="Loading screen with Ollie the owl" loading="lazy" decoding="async" /><figcaption>Loading</figcaption></figure>
+        <figure class="flow-ph"><img src="assets/quiz-04-result.png" alt="Result screen for the Ang Ku Kueh reader type, with a Share button and book recommendations" loading="lazy" decoding="async" /><figcaption>Result</figcaption></figure>
+      </div>
+      <p><strong>Phase 2: sharing.</strong> Next, we made sharing simpler, so it was easier for people to send the quiz to friends.</p>
+    </div>
+  </section>
+
+
+  <section class="cs-section reveal" style="display:block">
+    <div class="cs-label" style="position:static;margin-bottom:16px"><span class="dot"></span>A feature, not a one-off</div>
+    <div class="cs-prose" style="max-width:none;min-width:0">
+      <ul>
+        <li><strong>One template for every agency.</strong> ReadSG was the first to use it. Other agencies fill in the same template with their own words, pictures and tone, instead of designing a new quiz page each time.</li>
+        <li><strong>Real demand.</strong> Many personality quizzes were coming out elsewhere as one-off pages. That showed people like the format, so it made sense to offer it as a ready-made feature.</li>
+        <li><strong>Flexible parts.</strong> Each screen works with more or fewer questions, answers and results. Parts can be shown or hidden, like the follow-up button or the book recommendations, and the layout still holds together.</li>
+        <li><strong>Two kinds of quiz.</strong> Personality quizzes match people to a type, like ReadSG&rsquo;s reader types or LTA&rsquo;s transport styles. Competency quizzes, like SG Digital Office&rsquo;s Gen AI quiz, check each answer and explain the right one.</li>
+      </ul>
+      <div class="tq">
+        <h3 class="tq-h">Intro</h3>
+        <div class="tq-row"><figure class="tq-ph"><img src="assets/readsg-quiz-intro.png" loading="lazy" decoding="async" alt="ReadSG intro: Discover your reader type, with mystery food silhouettes."><figcaption><b>ReadSG</b><span>NLB · Personality</span></figcaption></figure><figure class="tq-ph"><img src="assets/lta-quiz-intro.webp" loading="lazy" decoding="async" alt="LTA intro: What's your transport style? 6 questions."><figcaption><b>Transport style</b><span>LTA · Personality</span></figcaption></figure><figure class="tq-ph"><img src="assets/sgdo-quiz-intro.webp" loading="lazy" decoding="async" alt="SG Digital Office intro: How much do you know about Gen AI? 3 questions."><figcaption><b>Gen AI quiz</b><span>SG Digital Office · Competency</span></figcaption></figure></div>
+        <h3 class="tq-h">Result</h3>
+        <div class="tq-row"><figure class="tq-ph"><img src="assets/readsg-quiz-result.png" loading="lazy" decoding="async" alt="ReadSG result: Ang Ku Kueh reader type, with a Share button and book recommendations."><figcaption><b>ReadSG</b><span>NLB · Personality</span></figcaption></figure><figure class="tq-ph"><img src="assets/sgdo-quiz-result.webp" loading="lazy" decoding="async" alt="SG Digital Office result: Expert In Progress, with a Continue quest button."><figcaption><b>Gen AI quiz</b><span>SG Digital Office · Competency</span></figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Enhancement: sharing results</div>
+    <div class="cs-prose">
+      <p>In the first version, the result page had two small links: <strong>Share result</strong> and <strong>Share quiz</strong>. Share result opened a long modal with the result image, a download link and share buttons. Share quiz opened a second modal to invite friends. Two links that sound alike, opening two different modals, confused people.</p>
+      <p>So we combined them. The result page now has two clear buttons:</p>
+      <ul>
+        <li><strong>Download results.</strong> Saves the result image straight to the phone, with the reader type, book picks and a QR code to the quiz. No modal in between.</li>
+        <li><strong>Share.</strong> Opens one share modal, with a link to copy and buttons for WhatsApp, Telegram, Facebook, X, Reddit and email.</li>
+        <li><strong>Good link previews.</strong> Shared links show the quiz&rsquo;s own title, picture and description.</li>
+        <li><strong>Built on what we had.</strong> We reused the existing share modal component, so it took less development effort.</li>
+      </ul>
+      <div class="sp" id="sp">
+        <div class="sp-seg" role="tablist" aria-label="Show the result screen before or after">
+          <button type="button" role="tab" aria-selected="true" data-v="before">Before</button>
+          <button type="button" role="tab" aria-selected="false" data-v="after">After</button>
+        </div>
+        <div class="sp-phone">
+          <div class="sp-screen" data-screen="before">
+            <p class="sp-kick">Based on your answers, we think that you are</p>
+              <img class="sp-char" src="assets/sp-kulfi.webp" width="144" height="153" alt="Kulfi reader type character, a yellow kulfi reading a book">
+              <p class="sp-name">Kulfi</p>
+              <p class="sp-desc">Aspirational, a little chaotic. Every flavour of life calls to you, which is why the book is still half-finished!</p>
+            <button type="button" class="sp-link" data-open="results">Share result</button>
+            <p class="sp-h">Find Books for Your Reader Type</p>
+              <div class="sp-books" aria-hidden="true">
+                <span class="sp-book"><img src="assets/sp-book1.webp" alt=""><span><u>10 ways to share</u><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span>
+                <span class="sp-book"><img src="assets/sp-book2.webp" alt=""><span><u>indistractable</u><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span>
+                <span class="sp-book sp-book-cut"><img src="assets/sp-book3.webp" alt=""><u>Show your work!</u></span>
+              </div>
+            <span class="sp-cta">Continue quest</span>
+            <button type="button" class="sp-link" data-open="share">Share quiz</button>
+          </div>
+          <div class="sp-screen" data-screen="after" hidden>
+            <p class="sp-kick">Based on your answers, we think that you are</p>
+              <img class="sp-char" src="assets/sp-kulfi.webp" width="144" height="153" alt="Kulfi reader type character, a yellow kulfi reading a book">
+              <p class="sp-name">Kulfi</p>
+              <p class="sp-desc">Aspirational, a little chaotic. Every flavour of life calls to you, which is why the book is still half-finished!</p>
+            <div class="sp-row">
+              <button type="button" class="sp-btn" data-toast="1">Download results</button>
+              <button type="button" class="sp-btn sp-btn-fill" data-open="share">Share <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+            </div>
+            <p class="sp-h">Find Books for Your Reader Type</p>
+              <div class="sp-books" aria-hidden="true">
+                <span class="sp-book"><img src="assets/sp-book1.webp" alt=""><span><u>10 ways to share</u><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span>
+                <span class="sp-book"><img src="assets/sp-book2.webp" alt=""><span><u>indistractable</u><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span>
+                <span class="sp-book sp-book-cut"><img src="assets/sp-book3.webp" alt=""><u>Show your work!</u></span>
+              </div>
+            <span class="sp-cta">Continue quest</span>
+          </div>
+          <div class="sp-modal" data-modal="results" hidden role="dialog" aria-modal="true" aria-label="Your results">
+            <div class="sp-sheet"><img src="assets/sp-modal-results.webp" width="456" height="1177" alt="Results modal: Kulfi, book suggestions, a QR code, a Download image link, a quiz link and share icons."><button type="button" class="sp-x" style="left:84%;top:1.6%" aria-label="Close"></button><button type="button" class="sp-hot" data-toast="1" style="left:27%;top:63.9%;width:46%;height:3%" aria-label="Download image"></button></div>
+          </div>
+          <div class="sp-modal" data-modal="share" hidden role="dialog" aria-modal="true" aria-label="Share quiz">
+            <div class="sp-sheet"><img src="assets/sp-modal-share.webp" width="529" height="755" alt="Share quiz modal: copy link field and share icons for WhatsApp, Telegram, Facebook, X, Reddit and email."><button type="button" class="sp-x" style="left:85.5%;top:3%" aria-label="Close"></button></div>
+          </div>
+          <div class="sp-toast" role="status" aria-live="polite"></div>
+        </div>
+        <p class="sp-hint">Tap the share links and buttons to try it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>Outcome</div>
+    <div class="cs-prose">
+      <p>The quiz launched with the ReadSG Challenge, and it didn't stay a one-off. Agencies like LTA, NLB and IMDA have since used the same feature to run competency quizzes as part of their quests, to get citizens involved.</p>
+      <p>It became the foundation for engagement in quests on CrowdTaskSG: a way to draw people in before asking them to act, without a custom build for every campaign.</p>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <div class="cs-label"><span class="dot"></span>What I’ve learnt</div>
+    <div class="cs-prose">
+      <ul>
+        <li><strong>Design with scalability in mind.</strong> Starting with ReadSG kept decisions concrete, while shared rules kept the feature reusable.</li>
+        <li><strong>Reuse before you build.</strong> Reusing the share modal saved development time. Now I check what already exists before designing something new.</li>
+      </ul>
     </div>
   </section>
 </main>
@@ -153,5 +402,17 @@
 </script>
 <script>(function(){function mark(i){i.classList.add("ld")}document.querySelectorAll("img.case-slot,img.cs-cover-slot,.sol-media img,.cs-figure img").forEach(function(i){if(i.complete&&i.naturalWidth)mark(i);else i.addEventListener("load",function(){mark(i)},{once:true});i.addEventListener("error",function(){mark(i)},{once:true})})})();</script>
 <script src="project-gate.js"></script>
+<script>
+(function(){var w=document.getElementById('sp');if(!w)return;var tabs=w.querySelectorAll('.sp-seg button'),scr=w.querySelectorAll('.sp-screen'),mods=w.querySelectorAll('.sp-modal'),toast=w.querySelector('.sp-toast'),tt,last=null;
+function closeAll(){mods.forEach(function(m){m.hidden=true;});if(last){last.focus();last=null;}}
+function open(n,from){closeAll();var m=w.querySelector('[data-modal="'+n+'"]');m.hidden=false;m.scrollTop=0;last=from;m.querySelector('.sp-x').focus();}
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);});scr.forEach(function(s){s.hidden=s.dataset.screen!==t.dataset.v;s.scrollTop=0;});mods.forEach(function(m){m.hidden=true;});last=null;});});
+w.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.open,b);});});
+w.querySelectorAll('.sp-x').forEach(function(b){b.addEventListener('click',closeAll);});
+mods.forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)closeAll();});});
+w.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+w.querySelectorAll('[data-toast]').forEach(function(b){b.addEventListener('click',function(){toast.textContent='Image downloaded';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on');},2500);});});
+})();
+</script>
 </body>
 </html>
