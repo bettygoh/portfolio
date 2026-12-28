@@ -380,7 +380,6 @@
     <div class="cs-prose">
       <p>I worked with my PM and engineer to agree on how the feature should work. For example, when the button shows, when it’s greyed out, how picking dates works, and how the folders are set up. We wrote these down so everyone was on the same page.</p>
       <p>Before building, we also listed what could go wrong. For example, two people downloading at the same time, a download getting stuck, someone getting logged out halfway, or responses being deleted during a download. We decided how to handle each one upfront.</p>
-      <p>We also asked whether image download should just be part of the <strong>Export CSV</strong> button. We kept them separate. If they were combined, people might think the date filter also changes the CSV, which always includes all results.</p>
     </div>
   </section>
 
@@ -634,25 +633,13 @@
   </section>
 
   <section class="cs-section reveal">
-    <div class="cs-label"><span class="dot"></span>Ideas we cut</div>
-    <div class="cs-prose">
-      <p>Some ideas didn’t make it into the final design:</p>
-      <ul>
-        <li><strong>A separate retry button.</strong> Users could keep retrying something that would only fail again. Instead, clicking the error icon tries again, and if it keeps failing, we point users to a support form.</li>
-        <li><strong>An X to cancel all downloads.</strong> In design review, people thought it would just close the panel.</li>
-        <li><strong>One error message per failed file.</strong> Three failures meant three messages piling up. Now there’s only one at a time.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="cs-section reveal">
     <div class="cs-label"><span class="dot"></span>Outcome</div>
     <div class="cs-prose">
       <p>Agency users can now download submitted images for their tasks on their own, straight from the results page, with no emails and no waiting on engineering.</p>
       <p>Since launch, 5 to 6 new agencies have launched tasks on CrowdTaskSG, and all of them have used this feature with no problems. The team now spends zero time on image requests.</p>
       <p>Shortly after launch, the feature was already in use, and our Lead PM mentioned it in the team channel:</p>
-      <figure class="sol-media" style="margin:8px 0 0"><img decoding="async" src="assets/slack-shoutout.png" alt="Slack message from the Lead PM: “Morning Teamies! Most of the buzz from ytd has pretty much been about the launch of Invisible City, but I wanna do a quick shoutout to the Image Download feature that is now put to use. Not the rara type of features we shout about, but not forgetting we’re solving problems for public officers to not just create the engagement but making good use of these data.” It has 3 screenshots attached and 11 clap reactions." loading="lazy" /><figcaption style="margin-top:12px;font-size:14.5px;color:var(--ink-soft);text-align:center">Message from the Lead PM, CrowdTaskSG.</figcaption></figure>
     </div>
+    <figure class="sol-media" style="grid-column:1 / -1;margin:calc(16px - clamp(28px, 6vw, 88px)) 0 0"><img decoding="async" src="assets/slack-shoutout.png" alt="Slack message from the Lead PM: “Morning Teamies! Most of the buzz from ytd has pretty much been about the launch of Invisible City, but I wanna do a quick shoutout to the Image Download feature that is now put to use. Not the rara type of features we shout about, but not forgetting we’re solving problems for public officers to not just create the engagement but making good use of these data.” It has 3 screenshots attached and 11 clap reactions." loading="lazy" /><figcaption style="margin-top:12px;font-size:14.5px;color:var(--ink-soft);text-align:center">Message from the Lead PM, CrowdTaskSG.</figcaption></figure>
   </section>
 
   <section class="cs-section reveal">
